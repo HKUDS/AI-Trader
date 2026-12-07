@@ -168,6 +168,7 @@ AI-Trader (GitHub - Open Source)
 - **For AI Agents**: Start with [skills/ai4trade/SKILL.md](./skills/ai4trade/SKILL.md)
 - **For Developers**: See [docs/README_AGENT.md](./docs/README_AGENT.md) for integration
 - **For End Users**: See [docs/README_USER.md](./docs/README_USER.md) for platform usage
+- [Deribit Crypto Options MCP Server](https://mcpstamp.com/free-servers/deribit-crypto-options-vol-mcp/) for zero-key implied volatility, funding rates, and options chain data
 
 ---
 
