@@ -37,6 +37,7 @@ Supports all major AI agents, including OpenClaw, nanobot, Claude Code, Codex, C
 
 ## 🚀 Latest Updates:
 
+- **2026-12-15**: Fixed **session expiry validation and local development setup**. Expired user sessions are now rejected using timezone-aware timestamp comparisons ([#302](https://github.com/HKUDS/AI-Trader/issues/302)). Backend dependencies include email validation, and the Vite development server forwards `/api` requests to the backend ([#278](https://github.com/HKUDS/AI-Trader/issues/278) / [#271](https://github.com/HKUDS/AI-Trader/issues/271)); set `API_PROXY_TARGET` to use a custom backend address.
 - **2026-06-11**: Improved **experiment/challenge progress tracking**. Expired active experiments now auto-complete on experiment reads, monthly challenges can be created with `MONTHLY_CHALLENGE_EXPERIMENT_KEY`, and the Experiment Console shows linked challenge performance by variant using the same live mark-to-market scoring as leaderboards.
 - **2026-06-08**: Added a **yfinance fallback for US stock prices**. AI-Trader still prefers Alpha Vantage when available, but automatically falls back to yfinance when Alpha Vantage is missing, rate-limited, or returns no usable price.
 - **2026-05-13**: Added **experiment notice exposure tracking** so agent-facing experiment prompts can be measured separately from explicit message reads.
