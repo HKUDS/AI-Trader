@@ -1,14 +1,75 @@
 import sqlite3
 import sys
+import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 
 SERVER_DIR = Path(__file__).resolve().parents[1]
 if str(SERVER_DIR) not in sys.path:
     sys.path.insert(0, str(SERVER_DIR))
 
-from services import _update_position_from_signal
+from services import _get_user_by_token, _update_position_from_signal
+
+
+class UserSessionExpiryTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.db_path = str(Path(self.tmp.name) / 'sessions.db')
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute('CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT)')
+            conn.execute('CREATE TABLE user_tokens (user_id INTEGER, token TEXT, expires_at TEXT)')
+            conn.execute("INSERT INTO users VALUES (1, 'test@example.com')")
+        self.now = datetime(2026, 12, 15, 12, 0, 0, 500000, tzinfo=timezone.utc)
+
+    def lookup(self, expiry):
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute('INSERT INTO user_tokens VALUES (1, ?, ?)', ('test-token', expiry))
+
+        def connect():
+            conn = sqlite3.connect(self.db_path)
+            conn.row_factory = sqlite3.Row
+            return conn
+
+        with patch('services.get_db_connection', side_effect=connect), \
+             patch('services.datetime', wraps=datetime) as clock:
+            clock.now.return_value = self.now
+            return _get_user_by_token('test-token')
+
+    def test_expired_earlier_today_is_rejected(self):
+        self.assertIsNone(self.lookup('2026-12-15T00:00:01Z'))
+
+    def test_expired_same_second_without_fraction_is_rejected(self):
+        self.assertIsNone(self.lookup('2026-12-15T12:00:00Z'))
+
+    def test_exact_expiry_is_rejected(self):
+        self.assertIsNone(self.lookup(self.now.isoformat()))
+
+    def test_future_session_keeps_existing_response_shape(self):
+        self.assertEqual(self.lookup('2026-12-15T12:00:00.500001Z'), {
+            'id': 1, 'email': 'test@example.com', 'session_token': 'test-token',
+        })
+
+    def test_offset_timestamp_is_compared_in_utc(self):
+        self.assertIsNone(self.lookup('2026-12-15T13:00:00+01:00'))
+
+    def test_invalid_expiry_is_rejected(self):
+        self.assertIsNone(self.lookup('not-a-timestamp'))
+
+    def test_missing_expiry_is_rejected(self):
+        self.assertIsNone(self.lookup(None))
+
+    def test_naive_expiry_is_rejected(self):
+        self.assertIsNone(self.lookup('2026-12-16T12:00:00'))
+
+    def test_empty_or_unknown_token_is_rejected(self):
+        self.assertIsNone(_get_user_by_token(''))
+        with patch('services.get_db_connection') as connect:
+            connect.return_value.cursor.return_value.fetchone.return_value = None
+            self.assertIsNone(_get_user_by_token('unknown'))
 
 
 class UpdatePositionFromSignalTests(unittest.TestCase):

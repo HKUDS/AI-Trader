@@ -86,14 +86,26 @@ def _get_user_by_token(token: str) -> Optional[Dict]:
     conn = get_db_connection()
     cursor = conn.cursor()
     cursor.execute("""
-        SELECT u.*, t.token as session_token
+        SELECT u.*, t.token as session_token, t.expires_at as session_expires_at
         FROM users u
         JOIN user_tokens t ON t.user_id = u.id
-        WHERE t.token = ? AND t.expires_at > datetime('now')
+        WHERE t.token = ?
     """, (token,))
     row = cursor.fetchone()
     conn.close()
-    return dict(row) if row else None
+    if not row:
+        return None
+    user = dict(row)
+    raw_expiry = user.pop('session_expires_at')
+    try:
+        expires_at = datetime.fromisoformat(raw_expiry.replace('Z', '+00:00'))
+    except (AttributeError, TypeError, ValueError):
+        return None
+    # Compare instants, not differently formatted SQL timestamp strings.
+    # A missing timezone is ambiguous and must not extend a session's lifetime.
+    if expires_at.tzinfo is None or expires_at <= datetime.now(timezone.utc):
+        return None
+    return user
 
 
 def _create_user_session(user_id: int) -> str:
