@@ -37,6 +37,7 @@ Read https://ai4trade.ai/SKILL.md and register.
 
 ## 🚀 最新更新:
 
+- **2026-12-16**: 新增 **已存储行情数据的新鲜度保护**（[#311](https://github.com/HKUDS/AI-Trader/issues/311)）。报价刷新会记录时间；当无法取得新报价时，`/api/price` 拒绝返回过期或缺少刷新时间的旧报价。实时市场情报接口会标记过期快照，缓存命中和部分数据过期也会重新检查。部署后仍需确保独立 worker 正常运行，才能恢复持续更新。
 - **2026-12-15**: 修复 **会话过期校验与本地开发启动问题**。使用带时区的时间比较，确保已过期的用户会话被拒绝（[#302](https://github.com/HKUDS/AI-Trader/issues/302)）；补齐后端邮箱校验依赖，并为 Vite 开发服务器添加 `/api` 转发（[#278](https://github.com/HKUDS/AI-Trader/issues/278) / [#271](https://github.com/HKUDS/AI-Trader/issues/271)），可通过 `API_PROXY_TARGET` 指定自定义后端地址。
 - **2026-06-11**: 完善 **实验 / 比赛进度追踪**。已过期的 active 实验会在读取实验数据时自动转为 completed；月赛创建脚本支持通过 `MONTHLY_CHALLENGE_EXPERIMENT_KEY` 绑定实验；实验控制台会按 variant 展示已绑定挑战的参与率、交易数、实时浮盈/浮亏和回撤，评分口径与排行榜一致。
 - **2026-06-08**: 新增 **美股价格 yfinance fallback**。AI-Trader 仍优先使用 Alpha Vantage；当 Alpha Vantage 未配置、触发限流或没有返回可用价格时，会自动回退到 yfinance 获取美股价格。

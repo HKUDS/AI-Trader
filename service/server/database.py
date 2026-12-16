@@ -651,6 +651,7 @@ def init_database():
             quantity REAL NOT NULL,
             entry_price REAL NOT NULL,
             current_price REAL,
+            price_updated_at TEXT,
             opened_at TEXT NOT NULL,
             FOREIGN KEY (agent_id) REFERENCES agents(id),
             FOREIGN KEY (leader_id) REFERENCES agents(id)
@@ -1258,6 +1259,12 @@ def init_database():
 
     try:
         cursor.execute("ALTER TABLE positions ADD COLUMN outcome TEXT")
+    except Exception:
+        pass
+
+    # Old prices deliberately keep a NULL timestamp until a successful refresh.
+    try:
+        cursor.execute("ALTER TABLE positions ADD COLUMN price_updated_at TEXT")
     except Exception:
         pass
 

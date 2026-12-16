@@ -113,7 +113,7 @@ MACRO_SYMBOLS = {
     "dollar": "UUP",
 }
 
-MARKET_INTEL_CACHE_PREFIX = "market_intel"
+MARKET_INTEL_CACHE_PREFIX = "market_intel:v2"
 
 
 def _cache_key(*parts: object) -> str:
@@ -1878,6 +1878,11 @@ def get_market_intel_overview() -> dict[str, Any]:
             default=None,
         ),
         "macro_verdict": macro_payload.get("verdict"),
+        "component_updated_at": {
+            "macro_signals": macro_payload.get("created_at"),
+            "etf_flows": etf_payload.get("created_at"),
+            **{f"stock:{item['symbol']}": item.get("created_at") for item in stock_payload.get("items", [])},
+        },
         "macro_bullish_count": macro_payload.get("bullish_count", 0),
         "macro_total_count": macro_payload.get("total_count", 0),
         "macro_summary": (macro_payload.get("meta") or {}).get("summary"),

@@ -594,12 +594,13 @@ async def update_position_prices():
                     "outcome": outcome,
                     "key": key,
                     "price": price,
+                    "price_updated_at": datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'),
                 }
 
             # Fetch prices in parallel, then write them back in one short transaction.
             results = await asyncio.gather(*[fetch_price(row) for row in candidates])
             updates = [
-                (item["price"], item["symbol"], item["db_market"], item["token_id"])
+                (item["price"], item["price_updated_at"], item["symbol"], item["db_market"], item["token_id"])
                 for item in results
                 if item["price"] is not None
             ]
@@ -622,7 +623,7 @@ async def update_position_prices():
                     cursor = conn.cursor()
                     cursor.executemany("""
                         UPDATE positions
-                        SET current_price = ?
+                        SET current_price = ?, price_updated_at = ?
                         WHERE symbol = ? AND market = ? AND COALESCE(token_id, '') = COALESCE(?, '')
                     """, updates)
                     conn.commit()
