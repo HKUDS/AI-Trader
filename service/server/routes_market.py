@@ -1,6 +1,7 @@
 from typing import Optional
 
 from fastapi import FastAPI, Header
+from data_freshness import market_payload_freshness
 
 from market_intel import (
     get_etf_flows_payload,
@@ -26,6 +27,8 @@ from utils import _extract_token
 
 def register_market_routes(app: FastAPI, ctx: RouteContext) -> None:
     def _attach_agent_notice(payload: dict, authorization: str | None, *, surface: str) -> dict:
+        if surface != 'market_intel_stock_history':
+            payload = market_payload_freshness(payload)
         token = _extract_token(authorization)
         agent = _get_agent_by_token(token)
         if not agent:
@@ -33,7 +36,7 @@ def register_market_routes(app: FastAPI, ctx: RouteContext) -> None:
         return attach_experiment_unread_notice(dict(payload), agent['id'], surface=surface, ctx=ctx)
 
     def _cached_market_payload(cache_key: str, builder):
-        redis_key = f'{MARKET_INTEL_CACHE_KEY_PREFIX}:{cache_key}'
+        redis_key = f'{MARKET_INTEL_CACHE_KEY_PREFIX}:freshness-v1:{cache_key}'
         cached = get_short_cached_payload(ctx, ctx.market_intel_cache, redis_key, MARKET_INTEL_CACHE_TTL_SECONDS)
         if isinstance(cached, dict):
             return cached

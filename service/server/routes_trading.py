@@ -7,6 +7,7 @@ from fastapi import FastAPI, Header, HTTPException
 
 from cache import get_json, set_json
 from database import get_db_connection
+from data_freshness import PRICE_MAX_AGE_SECONDS, freshness
 from experiment_events import record_event
 from routes_models import FollowRequest
 from routes_shared import (
@@ -564,32 +565,42 @@ def register_trading_routes(app: FastAPI, ctx: RouteContext) -> None:
 
         cached_payload = get_json(redis_cache_key)
         if isinstance(cached_payload, dict):
-            ctx.price_quote_cache[cache_key] = (time.time(), cached_payload)
-            return _attach_agent_notice(cached_payload, agent, surface='price_quote')
+            status = freshness(cached_payload.get('price_updated_at'), PRICE_MAX_AGE_SECONDS)
+            if not status['stale']:
+                cached_payload = {**cached_payload, **status}
+                ctx.price_quote_cache[cache_key] = (time.time(), cached_payload)
+                return _attach_agent_notice(cached_payload, agent, surface='price_quote')
 
         cached = ctx.price_quote_cache.get(cache_key)
         now_ts = time.time()
         if cached and now_ts - cached[0] < PRICE_QUOTE_CACHE_TTL_SECONDS:
-            return _attach_agent_notice(cached[1], agent, surface='price_quote')
+            status = freshness(cached[1].get('price_updated_at'), PRICE_MAX_AGE_SECONDS)
+            if not status['stale']:
+                return _attach_agent_notice({**cached[1], **status}, agent, surface='price_quote')
 
         price = None
+        price_updated_at = None
+        stale_price = False
         conn = get_db_connection()
         try:
             cursor = conn.cursor()
             cursor.execute(
                 """
-                SELECT current_price
+                SELECT current_price, price_updated_at
                 FROM positions
                 WHERE symbol = ? AND market = ? AND COALESCE(token_id, '') = COALESCE(?, '')
                   AND current_price IS NOT NULL
-                ORDER BY opened_at DESC
+                ORDER BY CASE WHEN price_updated_at IS NULL THEN 1 ELSE 0 END, price_updated_at DESC
                 LIMIT 1
                 """,
                 (normalized_symbol, market, token_id),
             )
             row = cursor.fetchone()
             if row:
-                price = row['current_price']
+                price_updated_at = row['price_updated_at']
+                stale_price = freshness(price_updated_at, PRICE_MAX_AGE_SECONDS)['stale']
+                if not stale_price:
+                    price = row['current_price']
         finally:
             conn.close()
 
@@ -597,10 +608,20 @@ def register_trading_routes(app: FastAPI, ctx: RouteContext) -> None:
             from price_fetcher import get_price_from_market
 
             price = get_price_from_market(normalized_symbol, now, market, token_id=token_id, outcome=outcome)
+            if price is not None:
+                price_updated_at = utc_now_iso_z()
         if price is None:
+            if stale_price:
+                raise HTTPException(status_code=503, detail={
+                    'code': 'stale_price', 'available': False, 'stale': True,
+                    'message': 'Stored price is stale or has no refresh timestamp; a fresh quote is unavailable.',
+                    'price_updated_at': price_updated_at,
+                    **freshness(price_updated_at, PRICE_MAX_AGE_SECONDS),
+                })
             raise HTTPException(status_code=404, detail='Price not available')
 
         payload = {'symbol': normalized_symbol, 'market': market, 'token_id': token_id, 'outcome': outcome, 'price': price}
+        payload.update({'available': True, 'price_updated_at': price_updated_at, **freshness(price_updated_at, PRICE_MAX_AGE_SECONDS)})
         if market == 'polymarket':
             decorate_polymarket_item(payload, fetch_remote=allow_sync_price_fetch_in_api())
         ctx.price_quote_cache[cache_key] = (now_ts, payload)
