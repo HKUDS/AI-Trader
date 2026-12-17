@@ -22,8 +22,10 @@ class RealtimeOppositeSideGuardTests(unittest.TestCase):
 
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
-        database.DATABASE_URL = ""
-        database._SQLITE_DB_PATH = os.path.join(self.tmp.name, "test.db")
+        for name, value in [('DATABASE_URL', ''), ('_SQLITE_DB_PATH', os.path.join(self.tmp.name, 'test.db'))]:
+            patcher = patch.object(database, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
         database.init_database()
         self.agent_id = self._create_agent()
         self.client = TestClient(create_app())
@@ -101,17 +103,29 @@ class RealtimeOppositeSideGuardTests(unittest.TestCase):
         conn.close()
         return rows
 
-    def _cash(self) -> float:
+    def _cash(self, agent_id=None) -> float:
         conn = database.get_db_connection()
         cursor = conn.cursor()
-        cursor.execute("SELECT cash FROM agents WHERE id = ?", (self.agent_id,))
+        cursor.execute("SELECT cash FROM agents WHERE id = ?", (agent_id or self.agent_id,))
         cash = float(cursor.fetchone()["cash"])
         conn.close()
         return cash
 
+    def _ledger_state(self, agent_id=None):
+        conn = database.get_db_connection()
+        cursor = conn.cursor()
+        agent_id = agent_id or self.agent_id
+        cursor.execute('SELECT cash, points FROM agents WHERE id = ?', (agent_id,))
+        account = dict(cursor.fetchone())
+        cursor.execute('SELECT * FROM signals WHERE agent_id = ? ORDER BY id', (agent_id,))
+        signals = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        return account, signals, self._positions(agent_id)
+
     def test_buy_while_short_is_rejected_and_leaves_one_row(self) -> None:
         self.assertEqual(self._trade("short", 10, 100.0).status_code, 200)
         cash_after_short = self._cash()
+        state_before = self._ledger_state()
 
         response = self._trade("buy", 10, 120.0)
 
@@ -119,10 +133,12 @@ class RealtimeOppositeSideGuardTests(unittest.TestCase):
         self.assertIn("short position is open", response.json()["detail"])
         self.assertEqual(self._positions(), [{"side": "short", "quantity": -10.0}])
         self.assertEqual(self._cash(), cash_after_short)
+        self.assertEqual(self._ledger_state(), state_before)
 
     def test_short_while_long_is_rejected_and_leaves_one_row(self) -> None:
         self.assertEqual(self._trade("buy", 10, 100.0).status_code, 200)
         cash_after_buy = self._cash()
+        state_before = self._ledger_state()
 
         response = self._trade("short", 10, 120.0)
 
@@ -130,6 +146,7 @@ class RealtimeOppositeSideGuardTests(unittest.TestCase):
         self.assertIn("long position is open", response.json()["detail"])
         self.assertEqual(self._positions(), [{"side": "long", "quantity": 10.0}])
         self.assertEqual(self._cash(), cash_after_buy)
+        self.assertEqual(self._ledger_state(), state_before)
 
     def test_buy_without_an_opposite_position_still_succeeds(self) -> None:
         self.assertEqual(self._trade("buy", 10, 100.0).status_code, 200)
@@ -143,6 +160,7 @@ class RealtimeOppositeSideGuardTests(unittest.TestCase):
         follower_id = self._create_follower()
         self._subscribe(follower_id)
         self.assertEqual(self._trade("buy", 10, 100.0, token="token-follower").status_code, 200)
+        follower_before = self._ledger_state(follower_id)
 
         response = self._trade("short", 10, 120.0)
 
@@ -150,6 +168,21 @@ class RealtimeOppositeSideGuardTests(unittest.TestCase):
         self.assertEqual(response.json()["follower_count"], 0)
         self.assertEqual(self._positions(), [{"side": "short", "quantity": -10.0}])
         self.assertEqual(self._positions(follower_id), [{"side": "long", "quantity": 10.0}])
+        self.assertEqual(self._ledger_state(follower_id), follower_before)
+
+    def test_cover_then_buy_can_change_direction(self):
+        for action in ('short', 'cover', 'buy'):
+            response = self._trade(action, 10, 100.0)
+            self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(self._positions(), [{'side': 'long', 'quantity': 10.0}])
+        self.assertAlmostEqual(self._cash(), 98997.0)
+
+    def test_sell_then_short_can_change_direction(self):
+        for action in ('buy', 'sell', 'short'):
+            response = self._trade(action, 10, 100.0)
+            self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(self._positions(), [{'side': 'short', 'quantity': -10.0}])
+        self.assertAlmostEqual(self._cash(), 98997.0)
 
 
 if __name__ == "__main__":
