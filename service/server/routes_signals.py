@@ -253,11 +253,17 @@ def register_signal_routes(app: FastAPI, ctx: RouteContext) -> None:
             begin_write_transaction(cursor)
             signal_id = _reserve_signal_id(cursor)
 
-            if action_lower in ('sell', 'cover'):
+            if action_lower in ('buy', 'sell', 'short', 'cover'):
                 pos = get_position_snapshot(cursor, agent_id, market, symbol, polymarket_token_id)
                 current_qty = float(pos['quantity']) if pos else 0.0
                 position_entry_price = float(pos['entry_price']) if pos and pos['entry_price'] is not None else None
-                if action_lower == 'sell':
+                if action_lower == 'buy':
+                    if current_qty < 0:
+                        raise HTTPException(status_code=400, detail='Cannot buy while a short position is open; cover it first')
+                elif action_lower == 'short':
+                    if current_qty > 0:
+                        raise HTTPException(status_code=400, detail='Cannot short while a long position is open; sell it first')
+                elif action_lower == 'sell':
                     if current_qty <= 0:
                         raise HTTPException(status_code=400, detail='No long position to sell')
                     if qty > current_qty + 1e-12:
@@ -941,12 +947,12 @@ def register_signal_routes(app: FastAPI, ctx: RouteContext) -> None:
             for pos_row in position_rows:
                 current_price = pos_row['current_price']
                 pnl = None
-                if current_price and pos_row['entry_price']:
+                if current_price is not None and pos_row['entry_price'] is not None:
                     if pos_row['side'] == 'long':
                         pnl = (current_price - pos_row['entry_price']) * abs(pos_row['quantity'])
                     else:
                         pnl = (pos_row['entry_price'] - current_price) * abs(pos_row['quantity'])
-                if pnl:
+                if pnl is not None:
                     total_position_pnl += pnl
                 position_summary.append({
                     'symbol': pos_row['symbol'],
