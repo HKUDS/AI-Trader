@@ -3,6 +3,7 @@ fastapi>=0.109.0
 uvicorn[standard]>=0.27.0
 pydantic[email]>=2.5.3
 python-dotenv>=1.0.0
+tzdata>=2024.1
 web3>=6.15.1
 requests>=2.31.0
 aiohttp>=3.9.1

@@ -10,6 +10,20 @@ This directory contains the proprietary server implementation for AI-Trader.
 
 See deployment documentation for production setup.
 
+## Timezone data
+
+Install `service/requirements.txt` in the environment used by both the API and
+worker. It explicitly includes `tzdata`, which Python's `zoneinfo` uses when
+the host has no system timezone database (for example, some Windows or minimal
+container installations). US stock pricing, market hours, and market-intel
+timestamps use `America/New_York`, including daylight saving time; they must
+not fall back to a fixed UTC-5 offset. Crypto and Polymarket timestamp validation
+does not require conversion to New York time.
+
+If both system timezone data and the package are missing, reinstall the declared
+dependencies. This configuration error is not an invalid user timestamp. Restart
+API and worker processes after updating their dependencies.
+
 ## Stored market-data freshness
 
 Run `python service/server/worker.py` from the repository root as a separate
