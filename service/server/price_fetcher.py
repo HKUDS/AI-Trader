@@ -15,11 +15,7 @@ from typing import Optional, Dict, Tuple, Any
 import re
 import time
 import json
-try:
-    from zoneinfo import ZoneInfo
-    _ET_ZONEINFO = ZoneInfo("America/New_York")
-except ImportError:
-    _ET_ZONEINFO = None  # Python < 3.9 fallback: use fixed offset below
+from zoneinfo import ZoneInfo
 
 # Alpha Vantage API configuration
 ALPHA_VANTAGE_API_KEY = os.environ.get("ALPHA_VANTAGE_API_KEY", "demo")
@@ -41,11 +37,9 @@ HYPERLIQUID_SYMBOL_CACHE_TTL_SECONDS = max(60.0, float(os.environ.get("HYPERLIQU
 
 # 时区常量
 UTC = timezone.utc
-# ET_TZ resolves to America/New_York (DST-aware) when zoneinfo is available.
-# Falling back to a fixed UTC-5 (EST) offset is conservative — it will be 1 hour
-# off during EDT (summer) but at least correct during the longer EST winter period.
-# The zoneinfo path is always preferred and available on Python 3.9+.
-ET_TZ = _ET_ZONEINFO if _ET_ZONEINFO is not None else timezone(timedelta(hours=-5))
+# zoneinfo uses the declared tzdata dependency when no system database exists.
+# Keep DST-aware rules: a fixed UTC-5 fallback misprices summer timestamps.
+ET_TZ = ZoneInfo("America/New_York")
 
 _POLYMARKET_CONDITION_ID_RE = re.compile(r"^0x[a-fA-F0-9]{64}$")
 _POLYMARKET_TOKEN_ID_RE = re.compile(r"^\d+$")

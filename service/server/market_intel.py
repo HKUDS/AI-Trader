@@ -23,10 +23,7 @@ try:
     from openrouter import OpenRouter
 except ImportError:  # pragma: no cover - optional dependency in some environments
     OpenRouter = None
-try:
-    from zoneinfo import ZoneInfo
-except ImportError:  # pragma: no cover - Python < 3.9 fallback
-    ZoneInfo = None
+from zoneinfo import ZoneInfo
 
 from cache import delete_pattern, get_json, set_json
 from config import ADANOS_API_BASE_URL, ADANOS_API_KEY, ALPHA_VANTAGE_API_KEY
@@ -133,7 +130,7 @@ BTC_ETF_SYMBOLS = [
 US_STOCK_SYMBOL_RE = re.compile(r"^[A-Z][A-Z0-9.\-]{0,9}$")
 US_MARKET_OPEN_TIME = datetime_time(9, 30)
 US_MARKET_CLOSE_TIME = datetime_time(16, 0)
-US_EASTERN_TZ = ZoneInfo("America/New_York") if ZoneInfo is not None else timezone(timedelta(hours=-5))
+US_EASTERN_TZ = ZoneInfo("America/New_York")
 _stock_quote_cache_lock = threading.Lock()
 _stock_quote_cache_local: dict[str, tuple[float, Optional[dict[str, Any]]]] = {}
 

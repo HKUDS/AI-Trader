@@ -169,10 +169,10 @@ def register_signal_routes(app: FastAPI, ctx: RouteContext) -> None:
         if data.executed_at.lower() == 'now':
             now_utc = datetime.now(timezone.utc)
             executed_at = now_utc.strftime('%Y-%m-%dT%H:%M:%SZ')
-            now_et = now_utc.astimezone(ZoneInfo('America/New_York'))
 
             if not is_market_open(market):
                 if market == 'us-stock':
+                    now_et = now_utc.astimezone(ZoneInfo('America/New_York'))
                     raise HTTPException(
                         status_code=400,
                         detail=(
