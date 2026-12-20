@@ -9,7 +9,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 
-from challenge_scoring import score_agent_trades, score_challenge_results
+from challenge_scoring import parse_live_mark, score_agent_trades, score_challenge_results
 from database import begin_write_transaction, get_db_connection
 from experiment_events import record_event
 from experiments import experiment_accepts_unit, normalize_variants, stable_bucket
@@ -132,10 +132,10 @@ def _fetch_live_mark_prices(scored_results: list[dict[str, Any]], mark_timestamp
                     token_id=token_id or None,
                     outcome=outcome or None,
                 )
-                parsed = float(price) if price is not None else 0.0
+                parsed = parse_live_mark(market, price)
             except Exception:
                 continue
-            if math.isfinite(parsed) and parsed > 0:
+            if parsed is not None:
                 mark_prices[(market, symbol, token_id, outcome)] = parsed
     return mark_prices
 
