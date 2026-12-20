@@ -749,7 +749,9 @@ def _download_yfinance_history(symbol: str, start_date: str, end_date: str, inte
     )
 
 
-def _extract_yfinance_close_price(frame: Any, symbol: str, target_utc: datetime) -> Optional[float]:
+def _extract_yfinance_close_price(
+    frame: Any, symbol: str, target_utc: datetime, *, daily: bool = False
+) -> Optional[float]:
     if frame is None or getattr(frame, "empty", True):
         return None
 
@@ -790,6 +792,9 @@ def _extract_yfinance_close_price(frame: Any, symbol: str, target_utc: datetime)
             return None
 
         index = pd.DatetimeIndex(pd.to_datetime(series.index))
+        if daily:
+            # Daily bars are labeled by session date. The close is available at 16:00 Eastern.
+            index = index.tz_localize(None).normalize() + pd.Timedelta(hours=16)
         if getattr(index, "tz", None) is None:
             index = index.tz_localize(ET_TZ)
         index = index.tz_convert(UTC)
@@ -832,7 +837,7 @@ def _get_yfinance_us_stock_price(symbol: str, executed_at: str) -> Optional[floa
         daily_start = (target_utc - timedelta(days=10)).date().isoformat()
         daily_end = (target_utc + timedelta(days=1)).date().isoformat()
         frame = _download_yfinance_history(yf_symbol, daily_start, daily_end, "1d")
-        price = _extract_yfinance_close_price(frame, yf_symbol, target_utc)
+        price = _extract_yfinance_close_price(frame, yf_symbol, target_utc, daily=True)
         if price is not None:
             _price_log(f"[Price API] yfinance daily fallback fetched {yf_symbol}: ${price}")
         return price

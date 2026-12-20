@@ -3,6 +3,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import pandas as pd
+
 
 SERVER_DIR = Path(__file__).resolve().parents[1]
 if str(SERVER_DIR) not in sys.path:
@@ -95,6 +97,39 @@ class UsStockPriceTimezoneTests(unittest.TestCase):
         self.assertEqual(price, 124.0)
         mock_alpha.assert_not_called()
         mock_yfinance.assert_called_once_with("AAPL", "2025-08-01T14:30:00Z")
+
+    def test_yfinance_daily_fallback_waits_for_the_eastern_close(self) -> None:
+        # The first Monday after each US daylight saving time change.
+        for day, before_close, at_close in (
+            ("2026-03-09", "19:59:59", "20:00:00"),
+            ("2026-11-02", "20:59:59", "21:00:00"),
+        ):
+            daily = pd.DataFrame({"Close": [100.0, 120.0]}, index=pd.bdate_range(end=day, periods=2))
+            for clock, expected in ((before_close, 100.0), (at_close, 120.0)):
+                stamp = f"{day}T{clock}Z"
+                with self.subTest(stamp=stamp), patch.object(
+                    price_fetcher, "_download_yfinance_history", side_effect=[pd.DataFrame(), daily]
+                ):
+                    self.assertEqual(price_fetcher._get_yfinance_us_stock_price("AAPL", stamp), expected)
+
+    def test_yfinance_daily_fallback_without_a_completed_session_returns_none(self) -> None:
+        daily = pd.DataFrame({"Close": [120.0]}, index=pd.DatetimeIndex(["2026-07-15"], tz="America/New_York"))
+        with patch.object(price_fetcher, "_download_yfinance_history", side_effect=[pd.DataFrame(), daily]):
+            price = price_fetcher._get_yfinance_us_stock_price("AAPL", "2026-07-15T14:30:00Z")
+
+        self.assertIsNone(price)
+
+    def test_yfinance_minute_quotes_keep_their_intraday_timestamps(self) -> None:
+        minutes = pd.DataFrame(
+            {"Close": [101.0, 102.0]},
+            index=pd.DatetimeIndex(["2026-07-15 10:29", "2026-07-15 10:31"], tz="America/New_York"),
+        )
+        with patch.object(price_fetcher, "_download_yfinance_history", return_value=minutes) as download:
+            price = price_fetcher._get_yfinance_us_stock_price("AAPL", "2026-07-15T14:30:00Z")
+
+        self.assertEqual(price, 101.0)
+        download.assert_called_once()
+        self.assertEqual(download.call_args.args[-1], "1m")
 
     def test_polymarket_mid_price_uses_best_bid_and_ask_from_unsorted_book(self) -> None:
         book = {
