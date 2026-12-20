@@ -170,6 +170,65 @@ class RealtimeOppositeSideGuardTests(unittest.TestCase):
         self.assertEqual(self._positions(follower_id), [{"side": "long", "quantity": 10.0}])
         self.assertEqual(self._ledger_state(follower_id), follower_before)
 
+    def test_fractional_sell_after_partial_close(self) -> None:
+        for action, quantity in (("buy", 0.3), ("sell", 0.1), ("sell", 0.2)):
+            response = self._trade(action, quantity, 100.0)
+            self.assertEqual(response.status_code, 200, response.text)
+
+        self.assertEqual(self._positions(), [])
+        self.assertAlmostEqual(self._cash(), 99999.94)
+
+    def test_fractional_cover_after_partial_close(self) -> None:
+        for action, quantity in (("short", 0.3), ("cover", 0.1), ("cover", 0.2)):
+            response = self._trade(action, quantity, 100.0)
+            self.assertEqual(response.status_code, 200, response.text)
+
+        self.assertEqual(self._positions(), [])
+        self.assertAlmostEqual(self._cash(), 99999.94)
+
+    def test_fractional_closes_leave_no_dust_when_changing_direction(self) -> None:
+        for opening, closing in (("buy", "sell"), ("short", "cover")):
+            for action, quantity in ((opening, 0.1), (opening, 0.2), (closing, 0.3)):
+                response = self._trade(action, quantity, 100.0)
+                self.assertEqual(response.status_code, 200, response.text)
+            self.assertEqual(self._positions(), [])
+
+    def test_copied_sell_closes_fractional_remainder_for_follower(self) -> None:
+        follower_id = self._create_follower()
+        self.assertEqual(self._trade("buy", 0.3, 100.0, token="token-follower").status_code, 200)
+        self.assertEqual(self._trade("sell", 0.1, 100.0, token="token-follower").status_code, 200)
+        self.assertEqual(self._trade("buy", 0.2, 100.0).status_code, 200)
+        self._subscribe(follower_id)
+
+        response = self._trade("sell", 0.2, 100.0)
+
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["follower_count"], 1)
+        self.assertEqual(self._positions(follower_id), [])
+        self.assertAlmostEqual(self._cash(follower_id), 99999.94)
+
+    def test_tiny_partial_close_preserves_balance_and_rejects_overselling(self) -> None:
+        self.assertEqual(self._trade("buy", 2e-13, 100.0).status_code, 200)
+        self.assertEqual(self._trade("sell", 1e-13, 100.0).status_code, 200)
+        self.assertEqual(self._positions(), [{"side": "long", "quantity": 1e-13}])
+        before = self._ledger_state()
+
+        response = self._trade("sell", 2e-13, 100.0)
+
+        self.assertEqual(response.status_code, 400, response.text)
+        self.assertIn("Insufficient long position quantity", response.json()["detail"])
+        self.assertEqual(self._ledger_state(), before)
+
+    def test_oversized_cover_is_rejected_even_for_a_large_position(self) -> None:
+        self.assertEqual(self._trade("short", 100, 100.0).status_code, 200)
+        before = self._ledger_state()
+
+        response = self._trade("cover", 100 + 5e-11, 100.0)
+
+        self.assertEqual(response.status_code, 400, response.text)
+        self.assertIn("Insufficient short position quantity", response.json()["detail"])
+        self.assertEqual(self._ledger_state(), before)
+
     def test_cover_then_buy_can_change_direction(self):
         for action in ('short', 'cover', 'buy'):
             response = self._trade(action, 10, 100.0)
