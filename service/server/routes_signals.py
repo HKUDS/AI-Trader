@@ -44,7 +44,13 @@ from routes_shared import (
     validate_executed_at,
     validate_market,
 )
-from services import _add_agent_points, _get_agent_by_token, _reserve_signal_id, _update_position_from_signal
+from services import (
+    _add_agent_points,
+    _get_agent_by_token,
+    _remaining_position_quantity,
+    _reserve_signal_id,
+    _update_position_from_signal,
+)
 from signal_quality import score_signal_quality
 from team_missions import TeamMissionError, record_team_message_from_signal, record_team_reply_from_parent_signal
 from utils import _extract_token
@@ -266,12 +272,12 @@ def register_signal_routes(app: FastAPI, ctx: RouteContext) -> None:
                 elif action_lower == 'sell':
                     if current_qty <= 0:
                         raise HTTPException(status_code=400, detail='No long position to sell')
-                    if qty > current_qty + 1e-12:
+                    if _remaining_position_quantity(current_qty, qty) < 0:
                         raise HTTPException(status_code=400, detail='Insufficient long position quantity')
                 else:
                     if current_qty >= 0:
                         raise HTTPException(status_code=400, detail='No short position to cover')
-                    if qty > abs(current_qty) + 1e-12:
+                    if _remaining_position_quantity(abs(current_qty), qty) < 0:
                         raise HTTPException(status_code=400, detail='Insufficient short position quantity')
 
             if action_lower in ['buy', 'short']:

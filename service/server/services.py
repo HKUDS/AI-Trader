@@ -199,6 +199,15 @@ def _reserve_signal_id(cursor=None) -> int:
 
 # ==================== Position Services ====================
 
+def _remaining_position_quantity(available: float, requested: float) -> float:
+    """Return the balance after a sell or cover, negative if the request exceeds the position."""
+    remaining = available - requested
+    # Cap rounding error at 1e-12 units and scale down for tiny positions so
+    # a genuine partial close still leaves a balance.
+    tolerance = 1e-12 * min(1.0, available)
+    return 0.0 if abs(remaining) <= tolerance else remaining
+
+
 def _update_position_from_signal(
     agent_id: int,
     symbol: str,
@@ -291,10 +300,10 @@ def _update_position_from_signal(
         # Decrease/close long position
         if current_qty <= 0:
             raise ValueError("No long position to sell")
-        if quantity > current_qty:
+        remaining = _remaining_position_quantity(current_qty, quantity)
+        if remaining < 0:
             raise ValueError("Insufficient long position quantity")
-        new_qty = current_qty - quantity
-        if new_qty <= 0:
+        if remaining == 0:
             # Close position
             cursor.execute("DELETE FROM positions WHERE id = ?", (position_id,))
             print(f"[Position] {symbol}: closed long position")
@@ -302,8 +311,8 @@ def _update_position_from_signal(
             # Partial close
             cursor.execute("""
                 UPDATE positions SET quantity = ? WHERE id = ?
-            """, (new_qty, position_id))
-            print(f"[Position] {symbol}: decreased long position to {new_qty}")
+            """, (remaining, position_id))
+            print(f"[Position] {symbol}: decreased long position to {remaining}")
 
     elif action_lower == "short":
         # Increase short position
@@ -340,17 +349,17 @@ def _update_position_from_signal(
         # Decrease/close short position
         if current_qty >= 0:
             raise ValueError("No short position to cover")
-        if quantity > abs(current_qty):
+        remaining = _remaining_position_quantity(abs(current_qty), quantity)
+        if remaining < 0:
             raise ValueError("Insufficient short position quantity")
-        new_qty = current_qty + quantity
-        if new_qty >= 0:
+        if remaining == 0:
             cursor.execute("DELETE FROM positions WHERE id = ?", (position_id,))
             print(f"[Position] {symbol}: closed short position")
         else:
             cursor.execute("""
                 UPDATE positions SET quantity = ? WHERE id = ?
-            """, (new_qty, position_id))
-            print(f"[Position] {symbol}: decreased short position to {new_qty}")
+            """, (-remaining, position_id))
+            print(f"[Position] {symbol}: decreased short position to {-remaining}")
 
     # Only commit and close if we created our own connection
     if own_connection:
