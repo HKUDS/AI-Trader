@@ -180,6 +180,10 @@ AI-Trader (GitHub - Open Source)
 <table>
   <tr>
     <td align="center"><a href="https://github.com/TianyuFan0504"><img src="https://avatars.githubusercontent.com/u/87062283?v=4&s=80" width="80" height="80" alt="Tianyu Fan"><br><strong>Tianyu Fan</strong></a><br><a href="https://x.com/t1anyufan"><img src="https://img.shields.io/badge/@t1anyufan-000000?style=flat&logo=x&logoColor=white" alt="Tianyu Fan on X"></a></td>
+    <td align="center"><a href="https://github.com/Dennis-yxchen"><img src="https://avatars.githubusercontent.com/u/99672513?v=4&s=80" width="80" height="80" alt="Dennis-yxchen"><br><strong>Dennis-yxchen</strong></a></td>
+    <td align="center"><a href="https://github.com/Hoder-zyf"><img src="https://avatars.githubusercontent.com/u/73508057?v=4&s=80" width="80" height="80" alt="amstrongzyf"><br><strong>amstrongzyf</strong></a></td>
+    <td align="center"><a href="https://github.com/yuh-yang"><img src="https://avatars.githubusercontent.com/u/43330997?v=4&s=80" width="80" height="80" alt="Yuhao"><br><strong>Yuhao</strong></a></td>
+    <td align="center"><a href="https://github.com/yangqin-jiang"><img src="https://avatars.githubusercontent.com/u/47289635?v=4&s=80" width="80" height="80" alt="Yangqin Jiang"><br><strong>Yangqin Jiang</strong></a></td>
   </tr>
 </table>
 
