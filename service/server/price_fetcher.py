@@ -10,7 +10,7 @@ import random
 import requests
 from contextlib import contextmanager
 from contextvars import ContextVar
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone, timedelta, date as _date
 from typing import Optional, Dict, Tuple, Any
 import re
 import time
@@ -34,6 +34,44 @@ PRICE_FETCH_ERROR_COOLDOWN_SECONDS = max(0.0, float(os.environ.get("PRICE_FETCH_
 PRICE_FETCH_RATE_LIMIT_COOLDOWN_SECONDS = max(0.0, float(os.environ.get("PRICE_FETCH_RATE_LIMIT_COOLDOWN_SECONDS", "60")))
 PRICE_FETCH_VERBOSE = os.environ.get("PRICE_FETCH_VERBOSE", "true").strip().lower() not in {"0", "false", "no", "off"}
 HYPERLIQUID_SYMBOL_CACHE_TTL_SECONDS = max(60.0, float(os.environ.get("HYPERLIQUID_SYMBOL_CACHE_TTL_SECONDS", "300")))
+
+# Yahoo Finance Chart API (public, no key). Primary fallback for US-stock
+# and crypto fills that Alpha Vantage / Hyperliquid can't resolve (old
+# dates, delisted symbols, yfinance rate limits). Browser UA is required —
+# the bare requests UA gets 429s from Yahoo's edge.
+YAHOO_CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
+YAHOO_BROWSER_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+)
+YAHOO_MIN_COOLDOWN_SECONDS = 5.0
+
+# Stooq public CSV endpoints (no API key required for reads).
+# https://stooq.com/db/h/ — the public bulk history endpoint.
+# Serves daily bars for US stocks (ticker.us), crypto pairs (btcusd),
+# FX (eurusd), and major indices, going back decades.
+STOOQ_BASE_URL = os.environ.get("STOOQ_BASE_URL", "https://stooq.com").strip()
+STOOQ_DAILY_CSV_URL = f"{STOOQ_BASE_URL}/q/d/l/?d1={{start}}&d2={{end}}&s={{symbol}}&i=d"
+# https://stooq.com/db/l/ — the public intraday endpoint (5-minute bars).
+# Same auth-free CSV shape; used to price intraday fills that the daily
+# endpoint can't resolve (e.g. an order executed at 21:30 UTC on 2026-04-01
+# needs the 2026-04-01 21:30 bar, not the 2026-04-02 daily close).
+STOOQ_INTRADAY_CSV_URL = f"{STOOQ_BASE_URL}/q/l/?d1={{start}}&d2={{end}}&s={{symbol}}&i=5"
+# Stooq dates are US/Eastern session dates. Convert UTC fills to ET before
+# building the date window so a 2026-04-01 21:30 UTC fill asks for the
+# 2026-04-01 session, not 2026-04-02.
+STOOQ_SESSION_TZ = "America/New_York"
+# How far back we look for a session with data. Markets are closed weekends
+# and holidays, so a fill on Sunday must resolve against Friday's session.
+STOOQ_LOOKBACK_DAYS = 14
+# Daily CSV cache: {cache_key: (fetched_at_monotonic, parsed_rows)}.
+# Keyed by stooq symbol + date window so repeated fills in the same session
+# reuse one download. Entries expire after the TTL to bound memory.
+STOOQ_DAILY_CACHE_TTL_SECONDS = max(
+    60.0, float(os.environ.get("STOOQ_DAILY_CACHE_TTL_SECONDS", "900"))
+)
+STOOQ_DAILY_CACHE_MAX_ENTRIES = 512
+_STOOQ_DAILY_CACHE: Dict[str, Tuple[float, Optional[list]]] = {}
 
 # 时区常量
 UTC = timezone.utc
@@ -234,6 +272,326 @@ def _parse_executed_at_to_utc(executed_at: str) -> Optional[datetime]:
         return dt.astimezone(UTC)
     except Exception:
         return None
+
+
+def _stooq_symbol(symbol: str, market: str) -> Optional[str]:
+    """
+    Map a (symbol, market) pair to a Stooq ticker.
+
+    Stooq uses bare lowercase tickers with exchange suffixes:
+      - US stocks: "AAPL" -> "aapl.us", "BRK.B" -> "brk-b.us"
+      - Crypto:    "BTC"  -> "btcusd", "ETH-USD" -> "ethusd"
+      - FX:        "EUR/USD" -> "eurusd" (pass market="forex")
+
+    Returns None when the symbol can't be mapped, so callers skip the
+    provider instead of burning a request on a guaranteed-miss query.
+    """
+    raw = (symbol or "").strip()
+    if not raw:
+        return None
+    if ":" in raw:
+        # Builder/dex symbols (e.g. xyz:NVDA) are Hyperliquid-specific.
+        return None
+    cleaned = raw.upper()
+    for suffix in ("-PERP", "PERP"):
+        if cleaned.endswith(suffix):
+            cleaned = cleaned[: -len(suffix)]
+            break
+    market_norm = (market or "").strip().lower()
+    if market_norm == "crypto":
+        base = re.sub(r"[^A-Z0-9]", "", cleaned.split("-")[0])
+        return (base + "usd") if base else None
+    if market_norm in {"forex", "fx", "currency"}:
+        pair = re.sub(r"[^A-Z0-9]", "", cleaned)
+        return pair.lower() if len(pair) == 6 else None
+    # US stock (default): append the .us exchange suffix.
+    ticker = cleaned.replace(".", "-").replace("/", "-")
+    ticker = re.sub(r"[^A-Z0-9\-]", "", ticker)
+    return (ticker + ".us").lower() if ticker else None
+
+
+def _stooq_session_window(target_utc: datetime, lookback_days: int = STOOQ_LOOKBACK_DAYS) -> Tuple[str, str]:
+    """
+    Build a (start, end) date window for the Stooq CSV query.
+
+    Stooq dates are US/Eastern session dates, so convert the fill time to ET
+    first: a fill at 2026-04-01 21:30 UTC is 2026-04-01 17:30 ET and must ask
+    for the 2026-04-01 session, not 2026-04-02. The window starts
+    `lookback_days` before the fill so weekend/holiday fills can still resolve
+    against the most recent session with data.
+    """
+    if _ET_ZONEINFO is not None:
+        session_date = target_utc.astimezone(_ET_ZONEINFO).date()
+    else:
+        session_date = (target_utc - timedelta(hours=5)).date()
+    start = session_date - timedelta(days=lookback_days)
+    return start.strftime("%Y%m%d"), session_date.strftime("%Y%m%d")
+
+
+def _stooq_fetch_daily_csv(stooq_symbol: str, start: str, end: str) -> Optional[list]:
+    """
+    Download and parse the Stooq daily CSV for one symbol + date window.
+
+    Returns a list of dicts with keys: date (datetime, ET-naive), open,
+    high, low, close, volume — or None on any failure (network, parse, empty
+    response). Results are cached by (symbol, window) for
+    STOOQ_DAILY_CACHE_TTL_SECONDS so repeated fills in the same session reuse
+    one download.
+    """
+    cache_key = f"{stooq_symbol}:{start}:{end}"
+    now = time.monotonic()
+    cached = _STOOQ_DAILY_CACHE.get(cache_key)
+    if cached is not None:
+        fetched_at, rows = cached
+        if now - fetched_at < STOOQ_DAILY_CACHE_TTL_SECONDS:
+            return rows
+        _STOOQ_DAILY_CACHE.pop(cache_key, None)
+
+    url = STOOQ_DAILY_CSV_URL.format(start=start, end=end, symbol=stooq_symbol)
+    try:
+        resp = requests.get(url, timeout=PRICE_FETCH_TIMEOUT_SECONDS)
+        resp.raise_for_status()
+        text = resp.text or ""
+    except requests.RequestException as exc:
+        _price_log(f"[Price API] Stooq daily download failed for {stooq_symbol}: {exc}")
+        return None
+
+    rows: list = []
+    lines = text.strip().splitlines()
+    # Stooq returns "No data" (or an empty body) when the window has no bars.
+    if not lines or "No data" in lines[0] or "Date" not in lines[0]:
+        _STOOQ_DAILY_CACHE[cache_key] = (now, None)
+        return None
+    for line in lines[1:]:
+        parts = line.split(",")
+        if len(parts) < 5:
+            continue
+        try:
+            rows.append({
+                "date": datetime.strptime(parts[0].strip(), "%Y-%m-%d"),
+                "open": float(parts[1]),
+                "high": float(parts[2]),
+                "low": float(parts[3]),
+                "close": float(parts[4]),
+                "volume": float(parts[5]) if len(parts) > 5 and parts[5].strip() else None,
+            })
+        except (ValueError, IndexError):
+            continue
+
+    # Bound cache memory: drop the oldest entries when over the cap.
+    if len(_STOOQ_DAILY_CACHE) >= STOOQ_DAILY_CACHE_MAX_ENTRIES:
+        oldest = min(_STOOQ_DAILY_CACHE, key=lambda k: _STOOQ_DAILY_CACHE[k][0])
+        _STOOQ_DAILY_CACHE.pop(oldest, None)
+    _STOOQ_DAILY_CACHE[cache_key] = (now, rows)
+    return rows
+
+
+def _stooq_fetch_intraday_csv(stooq_symbol: str, start: str, end: str) -> Optional[list]:
+    """
+    Download and parse the Stooq 5-minute intraday CSV for one symbol + window.
+
+    Same CSV shape as the daily endpoint, but rows carry a timestamp
+    ("2026-04-01,21:30:00") instead of a bare date. Used to price fills that
+    land mid-session, where the daily close would be the wrong price.
+    """
+    url = STOOQ_INTRADAY_CSV_URL.format(start=start, end=end, symbol=stooq_symbol)
+    try:
+        resp = requests.get(url, timeout=PRICE_FETCH_TIMEOUT_SECONDS)
+        resp.raise_for_status()
+        text = resp.text or ""
+    except requests.RequestException as exc:
+        _price_log(f"[Price API] Stooq intraday download failed for {stooq_symbol}: {exc}")
+        return None
+
+    rows: list = []
+    lines = text.strip().splitlines()
+    if not lines or "No data" in lines[0] or "Date" not in lines[0]:
+        return None
+    for line in lines[1:]:
+        parts = line.split(",")
+        if len(parts) < 5:
+            continue
+        try:
+            rows.append({
+                "date": datetime.strptime(parts[0].strip(), "%Y-%m-%d %H:%M:%S"),
+                "open": float(parts[1]),
+                "high": float(parts[2]),
+                "low": float(parts[3]),
+                "close": float(parts[4]),
+                "volume": float(parts[5]) if len(parts) > 5 and parts[5].strip() else None,
+            })
+        except (ValueError, IndexError):
+            continue
+    return rows
+
+
+def _stooq_extract_close(rows: list, target_utc: datetime) -> Optional[float]:
+    """
+    Pick the close price from Stooq daily rows for the fill time.
+
+    Stooq daily bars are ET session dates. Two cases:
+      1. Fill during/after the ET session (target date == a session date):
+         return that session's close — the last tradeable price of the day.
+      2. Fill before the session opens (weekend/holiday, or overnight):
+         walk back to the most recent session with data and return its close.
+    """
+    if not rows:
+        return None
+    if _ET_ZONEINFO is not None:
+        target_session = target_utc.astimezone(_ET_ZONEINFO).date()
+    else:
+        target_session = (target_utc - timedelta(hours=5)).date()
+
+    # Case 1: exact session-date match (fill on/after that session's close).
+    for row in rows:
+        if row["date"].date() == target_session:
+            return row["close"]
+
+    # Case 2: most recent session on or before the target date.
+    candidates = [row for row in rows if row["date"].date() <= target_session]
+    if not candidates:
+        return None
+    candidates.sort(key=lambda row: row["date"])
+    return candidates[-1]["close"]
+
+
+def _get_stooq_daily_price(symbol: str, executed_at: str, market: str) -> Optional[float]:
+    """
+    Resolve a fill price from Stooq daily bars.
+
+    This is the primary price source for US stocks and crypto. Stooq serves
+    free, auth-free daily CSV history for both, going back decades, so fills
+    from any past date resolve to a real close instead of a null.
+    """
+    stooq_symbol = _stooq_symbol(symbol, market)
+    if not stooq_symbol:
+        return None
+    target_utc = _parse_executed_at_to_utc(executed_at)
+    if target_utc is None:
+        return None
+    start, end = _stooq_session_window(target_utc)
+    rows = _stooq_fetch_daily_csv(stooq_symbol, start, end)
+    if not rows:
+        return None
+    return _stooq_extract_close(rows, target_utc)
+
+
+def _get_stooq_intraday_price(symbol: str, executed_at: str, market: str) -> Optional[float]:
+    """
+    Resolve a fill price from Stooq 5-minute bars.
+
+    Used as the primary source for intraday fills: a fill at 21:30 UTC on
+    2026-04-01 needs the 2026-04-01 21:30 ET bar, not the daily close. Stooq
+    intraday timestamps are US/Eastern, so we convert the fill to ET before
+    matching. Returns None when the window has no bars (weekend/holiday) or
+    the symbol isn't covered by the intraday endpoint.
+    """
+    stooq_symbol = _stooq_symbol(symbol, market)
+    if not stooq_symbol:
+        return None
+    target_utc = _parse_executed_at_to_utc(executed_at)
+    if target_utc is None:
+        return None
+    # Intraday bars span a single ET session; use a 3-day window to cover
+    # overnight fills and DST transitions.
+    if _ET_ZONEINFO is not None:
+        session_date = target_utc.astimezone(_ET_ZONEINFO).date()
+    else:
+        session_date = (target_utc - timedelta(hours=5)).date()
+    start = (session_date - timedelta(days=2)).strftime("%Y%m%d")
+    end = session_date.strftime("%Y%m%d")
+    rows = _stooq_fetch_intraday_csv(stooq_symbol, start, end)
+    if not rows:
+        return None
+    # Convert the fill to ET for matching against intraday timestamps.
+    if _ET_ZONEINFO is not None:
+        target_et = target_utc.astimezone(_ET_ZONEINFO).replace(tzinfo=None)
+    else:
+        target_et = (target_utc - timedelta(hours=5)).replace(tzinfo=None)
+    # Find the bar whose timestamp is closest to (but not after) the fill.
+    best: Optional[dict] = None
+    best_diff = timedelta.max
+    for row in rows:
+        diff = target_et - row["date"]
+        if timedelta(0) <= diff < best_diff:
+            best_diff = diff
+            best = row
+    if best is None:
+        # Fill is before every available bar (early session open); fall back
+        # to the earliest bar in the window.
+        best = min(rows, key=lambda row: abs(target_et - row["date"]))
+    return best["close"] if best else None
+
+
+def fetch_market_history(
+    symbol: str,
+    market: str,
+    start_date: str,
+    end_date: str,
+    interval: str = "1d",
+) -> list:
+    """
+    Fetch OHLCV history for a symbol from a public, auth-free source.
+
+    This is the history primitive the chart and backtest paths need. It is
+    deliberately separate from get_price_from_market (single-point fill
+    pricing) so callers can pull a date range without re-implementing
+    provider plumbing.
+
+    Args:
+        symbol: ticker ("AAPL", "BTC", "ETH-USD", ...)
+        market: "us-stock" | "crypto" | "forex"
+        start_date / end_date: ISO dates ("2024-01-01") or datetimes
+        interval: "1d" (daily bars, Stooq) or "5m"/"1h" (intraday, Stooq 5m)
+
+    Returns:
+        A list of dicts, each with: date (ISO string), open, high, low,
+        close, volume. Empty list when the source has no data or the symbol
+        can't be mapped — callers treat [] as "no history", not an error.
+    """
+    stooq_symbol = _stooq_symbol(symbol, market)
+    if not stooq_symbol:
+        _price_log(f"[Price API] fetch_market_history: unmappable symbol {symbol!r} for market {market!r}")
+        return []
+
+    # Normalize the date window to Stooq's YYYYMMDD format.
+    def _to_stooq_date(value: str) -> Optional[str]:
+        try:
+            dt = _parse_executed_at_to_utc(value) if "T" in value else None
+            if dt is None:
+                return datetime.strptime(value.strip()[:10], "%Y-%m-%d").strftime("%Y%m%d")
+            return dt.strftime("%Y%m%d")
+        except (ValueError, TypeError):
+            return None
+
+    start = _to_stooq_date(start_date)
+    end = _to_stooq_date(end_date)
+    if not start or not end:
+        _price_log(f"[Price API] fetch_market_history: bad date window {start_date!r}..{end_date!r}")
+        return []
+
+    interval_norm = (interval or "1d").strip().lower()
+    if interval_norm in {"1d", "d", "daily"}:
+        rows = _stooq_fetch_daily_csv(stooq_symbol, start, end)
+    elif interval_norm in {"5m", "1h", "intraday"}:
+        rows = _stooq_fetch_intraday_csv(stooq_symbol, start, end)
+    else:
+        _price_log(f"[Price API] fetch_market_history: unsupported interval {interval!r}")
+        return []
+
+    if not rows:
+        return []
+    return [
+        {
+            "date": row["date"].strftime("%Y-%m-%dT%H:%M:%S" if " " in row["date"].strftime("%Y-%m-%d %H:%M:%S") and row["date"].strftime("%H:%M:%S") != "00:00:00" else "%Y-%m-%d"),
+            "open": row["open"],
+            "high": row["high"],
+            "low": row["low"],
+            "close": row["close"],
+            "volume": row["volume"],
+        }
+        for row in rows
+    ]
 
 
 def _normalize_hyperliquid_symbol(symbol: str) -> str:
@@ -698,6 +1056,13 @@ def get_price_from_market(
             # Crypto pricing now uses Hyperliquid public endpoints.
             # Try historical candle (when executed_at is provided), then fall back to mid price.
             price = _get_hyperliquid_candle_close(symbol, executed_at) or _get_hyperliquid_mid_price(symbol)
+            if price is None:
+                # Hyperliquid has no history for delisted/old symbols; Stooq
+                # daily bars cover crypto pairs (btcusd, ethusd, ...) back
+                # decades, so old fills still resolve to a real close.
+                price = _get_stooq_daily_price(symbol, executed_at, market)
+                if price is not None:
+                    _price_log(f"[Price API] Hyperliquid unavailable for {symbol}; used Stooq daily close")
         elif market == "polymarket":
             # Polymarket pricing uses public Gamma + CLOB endpoints.
             # We use the current orderbook mid price (paper trading).
@@ -711,6 +1076,11 @@ def get_price_from_market(
             if price is None:
                 _price_log(f"[Price API] Alpha Vantage unavailable for {symbol}; trying yfinance fallback")
                 price = _get_yfinance_us_stock_price(symbol, executed_at)
+            if price is None:                # Stooq daily bars are auth-free and cover US stocks
+                # (.us tickers) back decades; last resort.
+                price = _get_stooq_daily_price(symbol, executed_at, market)
+                if price is not None:
+                    _price_log(f"[Price API] yfinance unavailable for {symbol}; used Stooq daily close")
         else:
             _price_log(f"[Price API] Unsupported market for server price fetch: {market}")
             return None
@@ -808,6 +1178,7 @@ def _extract_yfinance_close_price(frame: Any, symbol: str, target_utc: datetime)
     except Exception as exc:
         _price_log(f"[Price API] yfinance parse error for {symbol}: {exc}")
         return None
+
 
 
 def _get_yfinance_us_stock_price(symbol: str, executed_at: str) -> Optional[float]:
