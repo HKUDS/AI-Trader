@@ -436,6 +436,55 @@ class ChallengeTests(unittest.TestCase):
         self.assertEqual(mock_price.call_args_list[-1].kwargs["token_id"], "123456789")
         self.assertEqual(mock_price.call_args_list[-1].kwargs["outcome"], "Yes")
 
+    def _open_polymarket_challenge_position(self):
+        challenge = self._create_active_challenge(market="polymarket", symbol="btc-above-120k")
+        key = challenge["challenge_key"]
+        join_challenge(key, self.agent_2)
+        with patch("price_fetcher.describe_polymarket_contract", return_value={"token_id": "123", "outcome": "Yes"}), \
+             patch("price_fetcher.get_price_from_market", return_value=0.60):
+            create_challenge_trade(key, self.agent_2, {
+                "symbol": challenge["symbol"], "token_id": "123", "side": "buy", "price": 0.60, "quantity": 100,
+            })
+        return key
+
+    def test_zero_polymarket_mark_counts_as_a_loss_in_portfolio_and_leaderboard(self):
+        key = self._open_polymarket_challenge_position()
+
+        with patch("price_fetcher.get_price_from_market", return_value=0.0):
+            portfolio = get_agent_challenge_portfolio(key, self.agent_2)["portfolio"]
+            row = get_challenge_leaderboard(key)["leaderboard"][0]
+
+        for result in (portfolio, row):
+            self.assertAlmostEqual(result["ending_value"], 940.0)
+            self.assertAlmostEqual(result["return_pct"], -6.0)
+            self.assertAlmostEqual(result["max_drawdown"], 6.0)
+        self.assertTrue(portfolio["marked_to_market"])
+        self.assertEqual(portfolio["live_marks"][0]["price"], 0.0)
+        self.assertEqual(row["metrics"]["live_marks"][0]["token_id"], "123")
+        self.assertAlmostEqual(row["final_score"], -6.0)
+
+    def test_missing_or_invalid_polymarket_mark_keeps_last_trade_price(self):
+        key = self._open_polymarket_challenge_position()
+
+        for price in (None, -0.1, 1.1, float("nan"), float("inf")):
+            with self.subTest(price=price), patch("price_fetcher.get_price_from_market", return_value=price):
+                portfolio = get_agent_challenge_portfolio(key, self.agent_2)["portfolio"]
+                self.assertFalse(portfolio["marked_to_market"])
+                self.assertEqual(portfolio["live_marks"], [])
+                self.assertAlmostEqual(portfolio["ending_value"], 1000.0)
+
+    def test_zero_crypto_mark_is_still_ignored(self):
+        challenge = self._create_active_challenge()
+        key = challenge["challenge_key"]
+        join_challenge(key, self.agent_2)
+        self._submit_challenge_trade(key, self.agent_2, "buy", 100.0, 10.0)
+
+        with patch("price_fetcher.get_price_from_market", return_value=0.0):
+            portfolio = get_agent_challenge_portfolio(key, self.agent_2)["portfolio"]
+
+        self.assertFalse(portfolio["marked_to_market"])
+        self.assertAlmostEqual(portfolio["ending_value"], 1000.0)
+
     def test_active_leaderboard_marks_open_positions_to_market(self):
         challenge = self._create_active_challenge(challenge_key="live-mark-leaderboard")
         join_challenge(challenge["challenge_key"], self.agent_2)

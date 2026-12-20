@@ -51,17 +51,25 @@ def _position_key(market: str, symbol: str, token_id: Any = None, outcome: Any =
     return (market, symbol, token, resolved_outcome)
 
 
-def _mark_price(marks: dict[Any, float], key: PositionKey) -> float:
+def parse_live_mark(market: str, value: Any) -> float | None:
+    """A losing Polymarket token can be worth zero. Missing quotes must stay missing."""
+    price = _safe_float(value, math.nan)
+    if market == 'polymarket':
+        return price if 0 <= price <= 1 else None
+    return price if price > 0 else None
+
+
+def _mark_price(marks: dict[Any, float], key: PositionKey) -> float | None:
     mark = marks.get(key)
     if mark is None:
         mark = marks.get((key[0], key[1]))
-    return _safe_float(mark, 0.0)
+    return parse_live_mark(key[0], mark)
 
 
 def _portfolio_value(cash: float, positions: dict[PositionKey, dict[str, Any]], marks: dict[Any, float]) -> float:
     value = cash
     for key, position in positions.items():
-        mark_price = _mark_price(marks, key) or _safe_float(position.get('entry_price'))
+        mark_price = marks.get(key, position['entry_price'])
         value += _position_value(position, mark_price)
     return value
 
@@ -207,7 +215,10 @@ def score_agent_trades(
         update_drawdown(equity)
 
         if max_position_pct > 0 and equity > 0:
-            max_notional = max((abs(pos['quantity']) * (_mark_price(marks, pos_key) or pos['entry_price'])) for pos_key, pos in positions.items()) if positions else 0.0
+            max_notional = max(
+                (abs(pos['quantity']) * marks.get(pos_key, pos['entry_price']) for pos_key, pos in positions.items()),
+                default=0.0,
+            )
             if (max_notional / equity) * 100 > max_position_pct + 1e-9:
                 disqualified_reason = 'max_position_pct_exceeded'
                 break
@@ -216,7 +227,7 @@ def score_agent_trades(
     if mark_prices and positions:
         for key in positions:
             live_mark = _mark_price(mark_prices, key)
-            if live_mark <= 0:
+            if live_mark is None:
                 continue
             marks[key] = live_mark
             live_marks.append({
