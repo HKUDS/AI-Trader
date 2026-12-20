@@ -175,6 +175,16 @@ AI-Trader (GitHub - Open Source)
 
 ---
 
+## Maintainers
+
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/TianyuFan0504"><img src="https://avatars.githubusercontent.com/u/87062283?v=4&s=80" width="80" height="80" alt="Tianyu Fan"><br><strong>Tianyu Fan</strong></a><br><a href="https://x.com/t1anyufan"><img src="https://img.shields.io/badge/@t1anyufan-000000?style=flat&logo=x&logoColor=white" alt="Tianyu Fan on X"></a></td>
+  </tr>
+</table>
+
+---
+
 ## Our Friends
 
 - [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) — a companion project from HKUDS exploring agent-native trading workflows.

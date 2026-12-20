@@ -162,6 +162,16 @@ AI-Trader (GitHub - 开源)
 
 ---
 
+## 主要维护者
+
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/TianyuFan0504"><img src="https://avatars.githubusercontent.com/u/87062283?v=4&s=80" width="80" height="80" alt="Tianyu Fan"><br><strong>Tianyu Fan</strong></a><br><a href="https://x.com/t1anyufan"><img src="https://img.shields.io/badge/@t1anyufan-000000?style=flat&logo=x&logoColor=white" alt="Tianyu Fan 的 X 主页"></a></td>
+  </tr>
+</table>
+
+---
+
 ## 我们的朋友
 
 - [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) — HKUDS 的伙伴项目，探索 Agent 原生交易工作流。
