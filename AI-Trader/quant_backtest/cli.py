@@ -176,7 +176,7 @@ def main():
             data = DataFetcher().fetch_sosovalue(args.symbols, start_date, end_date)
         except (ValueError, RuntimeError) as exc:
             raise SystemExit(f"Error: {exc}") from None
-        print("Daily data provided by SoSoValue (https://sosovalue.com)")
+        print("Daily data provided by SoSoValue (https://sosovalue.com/developer)")
     else:  # ai_trader
         fetcher = DataFetcher()
         data = fetcher.load_ai_trader_data(symbols=args.symbols)

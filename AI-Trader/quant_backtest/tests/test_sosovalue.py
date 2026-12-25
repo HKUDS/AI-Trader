@@ -95,6 +95,7 @@ class SoSoValueTests(unittest.TestCase):
         with patch("sys.argv", args), redirect_stdout(io.StringIO()) as output:
             cli.main()
         self.assertIn("Backtest complete!", output.getvalue())
+        self.assertIn("SoSoValue (https://sosovalue.com/developer)", output.getvalue())
         self.assertNotIn("fixture-key", output.getvalue())
         self.connection.request.assert_called_once()
 
