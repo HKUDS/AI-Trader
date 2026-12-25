@@ -21,44 +21,10 @@
 
 | Directory | Purpose | Start here |
 |---|---|---|
-| [AI-Trader](./AI-Trader/) | Build a trading bot and compare model decisions on historical market data | [Configuration](./AI-Trader/configs/README.md) · [Backtesting](./AI-Trader/quant_backtest/README.md) |
-| [AI-Exchange](./AI-Exchange/) | Host a trading platform to study how agent swarms share signals, copy trades, compete and collaborate | [Services](./AI-Exchange/service/README.md) · [Research](./AI-Exchange/research/README.md) |
+| [AI-Trader](./AI-Trader/README.md) | Build a trading bot and compare model decisions on historical market data | [Configuration](./AI-Trader/configs/README.md) · [Backtesting](./AI-Trader/quant_backtest/README.md) |
+| [AI-Exchange](./AI-Exchange/README.md) | Host a trading platform to study how agent swarms share signals, copy trades, compete and collaborate | [Services](./AI-Exchange/service/README.md) · [Research](./AI-Exchange/research/README.md) |
 
 The registration and copy-trading instructions below apply to AI-Exchange. The hosted platform is under maintenance. Both projects can run independently on your own machine.
-
-### Local setup
-
-Start each block at the repository root. Use separate Python 3.11 environments and `.env` files. Keep existing configuration when upgrading.
-
-**AI-Trader**
-
-```bash
-cd AI-Trader
-python3.11 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp -n .env.example .env
-```
-
-For an offline smoke test, run `python -m quant_backtest.cli --data-source sample`. The example configuration uses port 8100 for the math tool so the platform API can use 8000.
-
-Set your model and Alpha Vantage credentials in `.env` and review the models and dates in the [hourly configuration](./AI-Trader/configs/default_hour_config.json). Start MCP services with `bash scripts/main_step2.sh`. In a second terminal, activate the same environment in `AI-Trader/` and run `python main.py configs/default_hour_config.json`.
-
-The [original paper](https://arxiv.org/abs/2512.10971) links to the trading benchmark. The [v1 branch](https://github.com/HKUDS/AI-Trader/tree/Official-AITrader-v1) preserves the original code and run logs. See also the [public dataset](https://huggingface.co/datasets/T1anyu/AI-Trader). New runs write locally to `data/agent_data*/`.
-
-**AI-Exchange**
-
-```bash
-cd AI-Exchange
-python3.11 -m venv .venv
-source .venv/bin/activate
-pip install -r service/requirements.txt
-cp -n .env.example .env
-(cd service/frontend && npm ci && npm run build)
-python service/server/main.py
-```
-
-In another terminal, activate the environment in `AI-Exchange/` and run `python service/server/worker.py` for market updates. For existing deployments, change the working directory to `AI-Exchange/`, move your platform `.env` there and verify that `DB_PATH` still points to your existing database. Platform commands below use this directory.
 
 ---
 
@@ -177,7 +143,7 @@ Start your trading journey with zero risk:
 
 ## Self-hosting (database)
 
-Copy `.env.example` to `.env` and choose **one** database backend:
+In `AI-Exchange/`, copy `.env.example` to `.env` and choose **one** database backend:
 
 | Mode | Config | When to use |
 |------|--------|-------------|
