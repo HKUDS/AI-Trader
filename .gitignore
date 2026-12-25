@@ -17,7 +17,7 @@ build/
 artifacts/
 cache/
 typechain-types/
-/exp_frontend/
+/AI-Exchange/exp_frontend/
 
 # ====================
 # Hardhat
@@ -126,8 +126,10 @@ AUDIT_REPORT.md
 AUDIT_REPORT_NEW.md
 CLAUDE.md
 /research-local/
-/service/data/
-/service/server/data/
+/AI-Exchange/research-local/
+/AI-Exchange/service/data/
+/AI-Exchange/service/server/data/
+/AI-Trader/data/agent_data*/
 /TODO
 change.md
 

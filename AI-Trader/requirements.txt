@@ -1,0 +1,16 @@
+langchain==1.0.2
+langchain-openai==1.0.1
+langchain-mcp-adapters==0.1.11
+# FastMCP 2.12 uses the pre-2.13 Pydantic typing API.
+pydantic>=2.11,<2.13
+python-dotenv
+requests
+ccxt
+filelock
+fastmcp==2.12.5
+
+# A_stock
+tushare
+efinance
+PyYAML
+yfinance
