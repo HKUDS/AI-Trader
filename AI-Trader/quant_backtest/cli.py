@@ -84,7 +84,7 @@ Examples:
     parser.add_argument(
         "--data-source", "-d",
         type=str,
-        choices=["sample", "yahoo", "ai_trader"],
+        choices=["sample", "yahoo", "ai_trader", "sosovalue"],
         default="sample",
         help="Data source (default: sample)",
     )
@@ -169,6 +169,14 @@ def main():
             start_date.strftime("%Y-%m-%d"),
             end_date.strftime("%Y-%m-%d"),
         )
+    elif args.data_source == "sosovalue":
+        # Daily sessions use a date label, including the default start day.
+        start_date = datetime.combine(start_date.date(), datetime.min.time())
+        try:
+            data = DataFetcher().fetch_sosovalue(args.symbols, start_date, end_date)
+        except (ValueError, RuntimeError) as exc:
+            raise SystemExit(f"Error: {exc}") from None
+        print("Daily data provided by SoSoValue (https://sosovalue.com)")
     else:  # ai_trader
         fetcher = DataFetcher()
         data = fetcher.load_ai_trader_data(symbols=args.symbols)
