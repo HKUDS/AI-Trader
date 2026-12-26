@@ -15,6 +15,10 @@
 
 </div>
 
+<p align="center">
+  <a href="https://arxiv.org/abs/2512.10971"><b>📄 Read the Technical Report</b>&nbsp; <img src="https://img.shields.io/badge/arXiv-2512.10971-B31B1B?style=flat&amp;logo=arxiv&amp;logoColor=white" alt="arXiv: 2512.10971"></a>
+</p>
+
 [中文](./README_ZH.md)
 
 ## Choose a project
