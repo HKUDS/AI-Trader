@@ -4,12 +4,12 @@
 
 ## Features
 
-- **100% Free** - No API keys, subscriptions, or hidden costs
+- **Free by default** - Sample and Yahoo Finance data need no API key
 - **Multiple Strategies** - SMA Crossover, RSI, MACD, Bollinger Bands, Momentum, Mean Reversion
 - **Rich Analytics** - Sharpe ratio, Sortino ratio, max drawdown, win rate, and more
 - **Interactive Charts** - Equity curves, drawdown charts, return distributions
 - **Fully Customizable** - Easy to modify parameters and create custom strategies
-- **Multiple Data Sources** - Sample data, Yahoo Finance (free), local files
+- **Multiple Data Sources** - Sample data, Yahoo Finance, local files and optional SoSoValue daily bars
 
 ## Quick Start
 
@@ -154,6 +154,26 @@ data = fetcher.fetch_yahoo(
     end_date="2024-01-01",
 )
 ```
+
+### SoSoValue (Optional US Daily Bars)
+
+Set `SOSO_API_KEY` in your private shell environment, then run from `AI-Trader/`:
+
+```bash
+python -m quant_backtest.cli --data-source sosovalue --symbols AAPL MSFT
+```
+
+The CLI and `DataFetcher().fetch_sosovalue(symbols, start_date, end_date)` use the
+[v3 daily candles endpoint](https://sosovalue.com/developer/docs/reference/v3-candles).
+Both dates are inclusive. Use `--start` and `--end` with YYYY-MM-DD dates within your
+plan. The index uses the exchange's `trade_date`. Prices are back-adjusted for
+share-count changes only, preserving cash dividend gaps. Provisional bars are
+skipped. A failed symbol stops the run to avoid silently changing the universe.
+
+Only selecting this source uses the key. Each symbol and page costs a request.
+The [free tier](https://sosovalue.com/developer/pricing) includes a year of daily US
+stock history for non-commercial use. Credit SoSoValue and keep the data private
+under the [usage terms](https://sosovalue.com/developer/legal/terms).
 
 ### Local Files
 ```python

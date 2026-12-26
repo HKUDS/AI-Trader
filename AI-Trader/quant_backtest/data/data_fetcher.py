@@ -1,8 +1,9 @@
 """
-Data fetching module - FREE data sources only.
+Backtest data fetching module.
 
 Supports:
 - Yahoo Finance (yfinance) - Free, no API key needed
+- SoSoValue - Optional US daily bars (requires an API key)
 - Local JSON/CSV files
 - Existing AI-Trader data
 """
@@ -15,7 +16,7 @@ import json
 
 class DataFetcher:
     """
-    Fetch market data from free sources.
+    Fetch market data for backtesting.
 
     Usage:
         ```python
@@ -106,6 +107,19 @@ class DataFetcher:
                 print(f"Error fetching {symbol}: {e}")
 
         return data
+
+    def fetch_sosovalue(
+        self,
+        symbols: Union[str, List[str]],
+        start_date: Union[str, datetime],
+        end_date: Union[str, datetime],
+    ) -> Dict[str, List[dict]]:
+        """Fetch finalized US equity daily bars for an inclusive session range."""
+        from .providers.sosovalue_provider import fetch_daily
+
+        if isinstance(symbols, str):
+            symbols = [symbols]
+        return {symbol: fetch_daily(symbol, start_date, end_date) for symbol in dict.fromkeys(symbols)}
 
     def load_json(self, filepath: str) -> Dict[str, List[dict]]:
         """
