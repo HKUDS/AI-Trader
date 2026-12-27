@@ -54,6 +54,7 @@ class Order:
         order_id: Unique identifier
         commission: Trading commission/fee
         slippage: Price slippage from expected
+        avg_cost: Cost basis per share of the position closed by this order
     """
     symbol: str
     side: OrderSide
@@ -68,6 +69,7 @@ class Order:
     order_id: str = field(default_factory=lambda: str(uuid.uuid4())[:8])
     commission: float = 0.0
     slippage: float = 0.0
+    avg_cost: Optional[float] = None
 
     def __post_init__(self):
         if self.timestamp is None:
@@ -136,6 +138,7 @@ class Order:
             "status": self.status.value,
             "commission": self.commission,
             "slippage": self.slippage,
+            "avg_cost": self.avg_cost,
             "total_value": self.total_value,
         }
 
