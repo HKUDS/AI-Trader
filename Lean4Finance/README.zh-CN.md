@@ -14,7 +14,7 @@ Lean4Finance 是一个用 Lean 4 核验金融研报和财务模型的开源项�
 
 [![Lean4Finance · 从研报原文到数学证明](docs/cover.zh-CN.svg)](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#comparison)
 
-[案例分析](#案例分析) · [快速开始](#快速开始) · [工作原理](#工作原理) · [安装插件](#安装插件) · [参与复核](#参与复核)
+[案例分析](#案例分析) · [基准审计](#金融基准审计) · [快速开始](#快速开始) · [工作原理](#工作原理) · [安装插件](#安装插件) · [参与复核](#参与复核)
 
 ## 案例分析
 
@@ -79,6 +79,27 @@ Lean 以人民币分为单位核验了两条等式。**仅凭 2024 年报自身�
 - [两种现金流口径相差多少？](experiments/nvda20/proofs/hf-c2.lean#L52-L57) 在 Henry Fund 原报告的指定折现、时点与股数条件下，核对每股差额超过 12.90 美元的推导。
 
 </details>
+
+## 金融基准审计
+
+除了核验研报推导和上市公司财报，Lean4Finance 的第三类应用是检查金融评测本身。比较长短提示下的模型表现时，评分规则是否也变了？
+
+我们对照了 MiniMax [Finance Last Exam 公开版本](https://github.com/MiniMax-AI/Finance-Last-Exam/tree/d00e01870df20522841be5210b47d502f4e9642c/public_tasks)（`d00e018`）中五个场景的长短版规则。下面两项发现都来自**基金赎回冲击**任务。
+
+**相同的逐项判定可能得到不同的分数。** 按 ID 对齐后，长短版的 21 项评分文本和权重一致，其中 20 项计权，总权重为 64。两版的[计分程序](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-long/tests/verify.py#L794-L860)都按评委分别应用硬门槛。任一门槛未通过，该评委的得分就会清零。
+
+| 公开配置 | 必须通过的评分项 | 假设只有 R02 未通过，且所有计权项均适用 |
+|---|---|---|
+| [短版](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-short/tests/grader_config.json) | R02、R06a | 0 |
+| [长版](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-long/tests/grader_config.json) | R05b、R09b、R14 | 59/64（约 92.19%） |
+
+这是说明规则差异的假设算例。R02 权重为 5，两版原始分均为 59/64。[Lean 证明](artifacts/fle5/Redemption.lean#L216-L232)表明，固定逐项判定和共同适用项后，只有当原始分非零且两套门槛的通过结果不同，单个评委的得分才会不同。因此，仅凭总分差异无法分离提示长度与评分规则的影响。
+
+**评分容差与严格仓位上限需要分开看。** 按 [R09a 参考路径](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-long/tests/rubric_full.json#L333-L374)中列示的金额，忽略费用时，第 2、3 天的股票仓位均为 95%。假设价格不变、无其他资金流、全部卖出均在二级市场成交，且 0.08% 的费用在成交日从净资产中扣除，复算结果分别约为 **95.00484% 和 95.01258%**。两者略高于 95% 的严格上限，偏差仍在 ±0.2 个百分点的核对容差内。判断参考路径是否合规，还需明确费用入账时点和金额舍入口径。
+
+**审计范围。** Lean 核验的是从公开规则中提取的数学命题。我们没有取得完整历史交卷或评委逐项原始判定，无法据此判断实际得分或榜单排名是否受到影响。
+
+[首轮审计](research_v2/FINLEAN_FLE.md) · [基金赎回专项报告](research_v2/P0_5ABC.md) · [费用与仓位证明](artifacts/fle-public/FLEAudit.lean)
 
 ## 快速开始
 
