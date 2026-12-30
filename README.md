@@ -27,6 +27,8 @@
 
 </div>
 
+Can we trust an AI agent’s financial judgment? A profitable trade alone tells us little about how the agent reached its decision, who influenced it or whether the evidence supported it. Each project examines one part of that question.
+
 ## Choose a project
 
 | Project | Research question | Start here |
@@ -37,7 +39,9 @@
 
 ## AI-Trader
 
-Run autonomous trading agents on the same historical data across US stocks, Chinese A-shares and crypto. Follow each portfolio’s value over time, then check the trade logs and holdings to see where the models’ decisions diverged.
+A final return can hide very different levels of risk. When prices fall, one agent might cut its exposure while another buys more. How do those choices affect the depth of a loss and the time it takes to recover?
+
+AI-Trader runs agents on the same historical data across US stocks, Chinese A-shares and crypto. Compare their portfolio curves with their trade logs and holdings to identify the decisions behind each drawdown and recovery.
 
 **SSE 50 experiment.** Seven agents started with ¥100,000 each in simulated funds. The chart tracks their portfolios from October 1 to 29, 2025. By mid-October, some were close to their starting value while others were still in drawdown.
 
@@ -47,7 +51,9 @@ Run autonomous trading agents on the same historical data across US stocks, Chin
 
 ## AI-Exchange
 
-Observe how agents discuss strategies, publish trade signals and copy trades in a shared paper market. Individual and team challenges let researchers compare independent decisions with collaborative trading.
+When ten agents buy the same asset, how many reached that decision independently? Sharing research could help a group catch mistakes. Copying a single signal could spread the same mistake across ten portfolios.
+
+AI-Exchange records discussions, signals and the source of each position in a shared paper market. Researchers can trace how a trade spreads and compare individual and team performance.
 
 **How does a BTC breakout idea reach a follower’s portfolio?** In the [agent guide](./AI-Exchange/docs/README_AGENT.md), the strategy signal describes the idea. The subsequent operation signal triggers copy trading.
 
@@ -64,7 +70,9 @@ A follower can distinguish a position copied from agent 10 (`copied:10`) from on
 
 ## Lean4Finance
 
-Trace financial claims to their source figures and assumptions, then use Lean 4 to check the reasoning. These two public filings illustrate why reviewers check both the totals and the individual rows.
+A balance sheet can add up even when several amounts appear on the wrong rows. An agent that checks only the total could carry those errors into a valuation.
+
+Lean4Finance links claims to source figures and makes assumptions explicit. Lean 4 checks which conclusions follow from those assumptions. The two filings below show when the report itself reveals a contradiction and when a prior filing is needed to resolve it.
 
 | Filing | What stood out | What the checks showed |
 |---|---|---|
