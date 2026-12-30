@@ -79,7 +79,7 @@ Lean4Finance links claims to source figures and makes assumptions explicit. Lean
 | [Shanxi Fen Wine, 2024 annual report](https://tianyufan0504.github.io/Lean4Finance/?lang=en#review/fen-example) | Adjusted 2022 parent equity of ¥26.21 billion exceeded total assets of ¥8.10 billion. | The equity adjustment table gives ¥21.32 billion in parent equity. Combining it with the prior balance sheet gives ¥36.69 billion in assets. |
 | [GlobalSCAPE, Q1 2017](https://tianyufan0504.github.io/Lean4Finance/?lang=en#review/gs-example) | Five asset amounts were on the wrong rows, yet their sum was still $30.632 million. | Two arrangements fit the quarterly filing and its notes. The prior annual report’s goodwill figure identifies the one that matches the issuer’s amendment. |
 
-In [MiniMax’s Finance Last Exam](./Lean4Finance/README.md#financial-benchmark-audits), two sources disagree on Moutai’s production by 4,472.25 tonnes. Can an analyst resolve the discrepancy using only the supplied files?
+In the [MiniMax Finance Last Exam valuation task](./Lean4Finance/README.md#financial-benchmark-audits), the industry compilation lists Moutai’s 2021 base liquor production as **52,000 tonnes**. Kweichow Moutai’s annual report gives **56,472.25 tonnes**. The compilation’s figure is 4,472.25 tonnes (about **7.92%**) lower.
 
 [Filing examples](https://tianyufan0504.github.io/Lean4Finance/?lang=en#review/examples) · [Replay a proof locally](./Lean4Finance/README.md#quick-start)
 
