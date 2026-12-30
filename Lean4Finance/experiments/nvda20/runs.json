@@ -1,0 +1,1498 @@
+[
+  {
+    "id": "ag",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 69.64,
+          "input": 9809,
+          "output": 8398,
+          "cached": 2432
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 74.13,
+          "input": 6954,
+          "output": 8880,
+          "cached": 4608
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 102.41,
+          "input": 8984,
+          "output": 9686,
+          "cached": 2432
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "proofs/ag-c1.lean",
+        "sha256": "bff283af6aaad1263db8335ba74bbfbca717b30003e692b188a351c63592e1f6",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "NVDA.fy19_growth",
+          "NVDA.target_exceeds_2x_history",
+          "NVDA.growth_rounds_to_9",
+          "NVDA.fy19_peg_needs_15",
+          "NVDA.peg_needs_17",
+          "NVDA.dc_yoy_base",
+          "NVDA.upside_band",
+          "NVDA.no_low_peg",
+          "NVDA.implied_price",
+          "NVDA.target_multiple",
+          "NVDA.target_peg_above_5",
+          "NVDA.dc_qoq_base",
+          "NVDA.fy19_eps_consistent"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "br",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 162.14,
+          "input": 9672,
+          "output": 22476,
+          "cached": 4608
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 193.1,
+          "input": 9600,
+          "output": 27088,
+          "cached": 4608
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 273.18,
+          "input": 8718,
+          "output": 39662,
+          "cached": 4608
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "proofs/br-c1.lean",
+        "sha256": "70e894691f6e299dbd6b69d0480cb87bbb8e6bbc56896b8637e87beabda1e776",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "target_above_52whigh",
+          "fy25_q4_eps",
+          "fwd_pe_ok",
+          "share_count_ok",
+          "margin_chain",
+          "fy25_q4_rev_drop",
+          "target_mult_fy24",
+          "peg_implied_g",
+          "fy25_q4_rev",
+          "ebit_margin_ok",
+          "target_between_45x",
+          "target_mult_fy25",
+          "target_premium",
+          "ttm_pe_ok"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "hf",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 299.08,
+          "input": 56350,
+          "output": 39952,
+          "cached": 4632
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 222.53,
+          "input": 55949,
+          "output": 26996,
+          "cached": 4608
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": false,
+        "revision": true,
+        "version": "2",
+        "metrics": {
+          "seconds": 338.21,
+          "input": 55529,
+          "output": 41240,
+          "cached": 4608
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "diagnostics/hf-c1.lean.txt",
+        "sha256": "f8f992a7054a0cd60abe4f0f373ae565e22d25054d1c5d42550fbd7c4235f8e8",
+        "checked": false,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [],
+        "untrusted": [],
+        "errors": [
+          "Audit.lean:13:70: error: maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\n"
+        ]
+      },
+      {
+        "path": "proofs/hf-c2.lean",
+        "sha256": "7414025a04e09fd14df40d71926d92ea469d4bb30a9d8008714d3ad274b2b6f6",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "NVDA.offbyone_overstates",
+          "NVDA.dcf_front_share",
+          "NVDA.rowEP_is_cv_at_8",
+          "NVDA.terminal_fcf_gap",
+          "NVDA.below_spot",
+          "NVDA.inst",
+          "NVDA.row2033_is_cv_at_8",
+          "NVDA.margin_41_insufficient",
+          "NVDA.row2032",
+          "NVDA.ddm_terminal_share",
+          "NVDA.cv_formula_bounds",
+          "NVDA.terminal_gap_per_share_gt_1290",
+          "NVDA.consensus_dc2029_bounds",
+          "NVDA.dcf_terminal_share",
+          "NVDA.per_share_gap",
+          "NVDA.below_target",
+          "NVDA.corrected_total",
+          "NVDA.dc2029_hf_over_2x_consensus",
+          "NVDA.terminal_reinvestment_lt_3pct",
+          "NVDA.terminal_gap_pv_gt_32000",
+          "NVDA.gap_gt_65000",
+          "NVDA.row2025",
+          "NVDA.margin_42_reaches",
+          "NVDA.reported_total"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "wf",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 155.87,
+          "input": 24080,
+          "output": 19091,
+          "cached": 4608
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 135.98,
+          "input": 23350,
+          "output": 16866,
+          "cached": 4608
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 163.07,
+          "input": 23088,
+          "output": 21612,
+          "cached": 4608
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "proofs/wf-c1.lean",
+        "sha256": "74b986b5d2852f4ac7a26a317e6d0084185b476c446e5f791822e544ab5142cb",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "NVDA_Audit.eps_3543_forces_yahoo_dominant",
+          "NVDA_Audit.eps_3543_attainable",
+          "NVDA_Audit.segment_sum_shortfall",
+          "NVDA_Audit.net_margin_48_8",
+          "NVDA_Audit.datacenter_growth_matches_216_5",
+          "NVDA_Audit.stated_growth_exceeds_equal_weight_mean",
+          "NVDA_Audit.price_inside_band_and_upside",
+          "NVDA_Audit.band_consistent_with_unrounded_fv",
+          "NVDA_Audit.geography_sums_to_total",
+          "NVDA_Audit.revenue_cum_growth_in_400_500",
+          "NVDA_Audit.eps_weighted_range",
+          "NVDA_Audit.net_income_growth_in_500_600",
+          "NVDA_Audit.revenue_growth_2024_consistent"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "kf",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 191.18,
+          "input": 19879,
+          "output": 23500,
+          "cached": 4608
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 176.72,
+          "input": 19883,
+          "output": 23245,
+          "cached": 4608
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": false,
+        "revision": true,
+        "version": "2",
+        "metrics": {
+          "seconds": 371.55,
+          "input": 20699,
+          "output": 49053,
+          "cached": 2456
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "diagnostics/kf-c1.lean.txt",
+        "sha256": "a30855cc42f029405b5a75d3b16622180ea54de4e1d7690439bc33dea91b1e28",
+        "checked": false,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [],
+        "untrusted": [],
+        "errors": [
+          "Audit.lean:19:53: error: Tactic `decide` proved that the proposition\n  gr25 * 120 / 100 * 120 / 100 * 110 / 100 * 110 / 100 * 110 / 100 * 105 / 100 * 105 / 100 = gr32\nis false\n",
+          "Audit.lean:30:2: error(lean.unknownIdentifier): Unknown constant `Nat.mul_lt_mul`\n",
+          "Audit.lean:58:57: error: Tactic `decide` proved that the proposition\n  199989 * 1000 < 310 * 644923\nis false\n"
+        ]
+      },
+      {
+        "path": "proofs/kf-c2.lean",
+        "sha256": "48425c8e17dceba59b0f97c461196eded274c5afb46b5fc91ceb7afd6f78088b",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "cagr_band",
+          "mcap_implies_208",
+          "mul_mono",
+          "terminal_margin_geq_584",
+          "fcf_margin_rises",
+          "rev_over_ic",
+          "dcf_down_62bp",
+          "implied_turnover",
+          "eps26_not_117",
+          "eps27_not_117",
+          "nvda_opm_below_avgo",
+          "roic_not_rise",
+          "mid_not_62bp",
+          "mcap_not_201",
+          "roic_vs_turnover",
+          "terminal_margin_lt_586",
+          "capint_85_too_low",
+          "share_monotone",
+          "rev26_build",
+          "eps26e_below_q4_runrate",
+          "ni_falls",
+          "intensity_rises",
+          "eps28_falls"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "m1",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 135.06,
+          "input": 60379,
+          "output": 17968,
+          "cached": 4628
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 283.04,
+          "input": 60886,
+          "output": 36620,
+          "cached": 4608
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 281.19,
+          "input": 59964,
+          "output": 35507,
+          "cached": 4632
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "proofs/m1-c1.lean",
+        "sha256": "f81d1c2eb2165fb24039557db7dd8b036ad8cd3d6357bb95c34d33197e5c96da",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "q2_seq",
+          "star_bounds",
+          "bridge_feasible",
+          "eps_consistent",
+          "gaming_avg_bound",
+          "cagr_residual_below_table",
+          "dc_share_needed",
+          "q2_yoy",
+          "uplift_insufficient_at_60pct",
+          "uplift_insufficient_at_51pct",
+          "fve_eps_link",
+          "gaming_spans_normalized"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "m2",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 139.46,
+          "input": 67493,
+          "output": 17608,
+          "cached": 4608
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 260.38,
+          "input": 66635,
+          "output": 34351,
+          "cached": 4632
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 180.89,
+          "input": 65273,
+          "output": 20529,
+          "cached": 4608
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "proofs/m2-c1.lean",
+        "sha256": "c8b52243aff2bffcc66979491c9cab741a465611b16953d89a1533abf6dae751",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "NVDA.fy24_dc_quarterly_sum",
+          "NVDA.p7_rounding_model",
+          "NVDA.nov22_base_conflicts_with_nov14_path"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "m3",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 151.53,
+          "input": 65289,
+          "output": 19784,
+          "cached": 4628
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 255.78,
+          "input": 65017,
+          "output": 30799,
+          "cached": 4352
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": false,
+        "revision": true,
+        "version": "2",
+        "metrics": {
+          "seconds": 452.69,
+          "input": 98225,
+          "output": 60375,
+          "cached": 6912
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "diagnostics/m3-c1.lean.txt",
+        "sha256": "c00e99a24d653e93b742bcbde00354c244a4c1469dfc0b752c83600dbdba2065",
+        "checked": false,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [],
+        "untrusted": [],
+        "errors": [
+          "Audit.lean:30:49: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  11*g - 10*h ≥ 0\n  6*e - 5*f ≥ 0\n  11*c - 10*d ≥ 0\n  b + d + f + h - i ≥ -19585\n  123*a - 100*b ≥ 0\nwhere\n a := dc25\n b := dc26\n c := game25\n d := g26\n e := auto25\n f := a26\n g := other25\n h := o26\n i := tot26\n",
+          "Audit.lean:33:20: error: Tactic `decide` proved that the proposition\n  tot26 * 100 - (dc25 * 123 + game25 * 110 + auto25 * 120 + other25 * 110) = 1958600\nis false\n",
+          "Audit.lean:47:61: error: Tactic `decide` proved that the proposition\n  path10b < req25\nis false\n",
+          "Audit.lean:48:61: error: Tactic `decide` proved that the proposition\n  path10b < req24\nis false\n"
+        ]
+      },
+      {
+        "path": "proofs/m3-c2.lean",
+        "sha256": "036850e5ef36ff2ad693fe1fb4250e19221dbf037e12d6aea154929541663663",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "NVDA_Audit.decade_gap_from_fy24",
+          "NVDA_Audit.path10b_under_30pct_of_req25",
+          "NVDA_Audit.fy25_dc_growth_ok",
+          "NVDA_Audit.opex25_at_gm75",
+          "NVDA_Audit.fy26_revenue_up_37pct",
+          "NVDA_Audit.fy26_gap_is_real",
+          "NVDA_Audit.decade_gap_blip_lenient_fy24",
+          "NVDA_Audit.price_fve_ok",
+          "NVDA_Audit.dc_increments_ok",
+          "NVDA_Audit.fy25_total_growth_ok",
+          "NVDA_Audit.equity_value_within_tolerance",
+          "NVDA_Audit.fy26_dc_must_grow_faster",
+          "NVDA_Audit.decade_gap_from_fy25",
+          "NVDA_Audit.opex26_bounds",
+          "NVDA_Audit.opex26_at_gm72_below_fy25",
+          "NVDA_Audit.star_thresholds_ok",
+          "NVDA_Audit.decade_gap_blip_lenient_fy25",
+          "NVDA_Audit.path10_under_30pct_of_req25",
+          "NVDA_Audit.fy26_shortfall",
+          "NVDA_Audit.fv_multiples_ok",
+          "NVDA_Audit.fy25_residual_ok",
+          "NVDA_Audit.fy27_gap_is_real"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "m4",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 137.97,
+          "input": 64934,
+          "output": 17271,
+          "cached": 4608
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 197.9,
+          "input": 65330,
+          "output": 24752,
+          "cached": 4608
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": false,
+        "revision": true,
+        "version": "2",
+        "metrics": {
+          "seconds": 263.53,
+          "input": 65828,
+          "output": 35894,
+          "cached": 4608
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "diagnostics/m4-c1.lean.txt",
+        "sha256": "22a3e1f6fdc1a16a0acc06fd9d07126dacbb2fa94193c8f5351bd24a86b8f744",
+        "checked": false,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [],
+        "untrusted": [],
+        "errors": [
+          "Audit.lean:7:34: error: unexpected token 'namespace'; expected '#guard_msgs', 'abbrev', 'add_decl_doc', 'axiom', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_cbv_simproc_decl', 'builtin_dsimproc', 'builtin_dsimproc_decl', 'builtin_grind_propagator', 'builtin_initialize', 'builtin_simproc', 'builtin_simproc_decl', 'cbv_simproc', 'cbv_simproc_decl', 'class', 'coinductive', 'declare_simp_like_tactic', 'declare_syntax_cat', 'def', 'dsimproc', 'dsimproc_decl', 'elab', 'elab_rules', 'example', 'grind_propagator', 'inductive', 'infix', 'infixl', 'infixr', 'initialize', 'instance', 'macro', 'macro_rules', 'notation', 'opaque', 'postfix', 'prefix', 'recall', 'recommended_spelling', 'register_error_explanation', 'register_tactic_tag', 'register_try?_tactic', 'simproc', 'simproc_decl', 'structure', 'syntax', 'tactic_extension', 'theorem' or 'unif_hint'\n",
+          "Audit.lean:27:2: error: Tactic `decide` proved that the proposition\n  rev25 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 /\n        rev24 <\n      14 ∧\n    rev25 * 114 / 100 ≥ rev24\nis false\n",
+          "Audit.lean:33:2: error: Tactic `decide` proved that the proposition\n  rev25 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 ≤\n    6 * rev24\nis false\n",
+          "Audit.lean:39:2: error: Tactic `decide` proved that the proposition\n  dc28 * 1000 > dc25 * 186 ∧ dc26 * 100 ≥ dc25 * 155 ∧ dc27 * 100 ≥ dc26 * 120 ∧ dc28 * 100 ≥ dc27 * 113\nis false\n",
+          "Audit.lean:52:2: error: Tactic `decide` proved that the proposition\n  dc25 * 100 ≥ dc24 * 241 ∧\n    dc25 * 100 ≤ dc24 * 242 ∧\n      dc26 * 100 ≥ dc25 * 155 ∧\n        dc26 * 100 ≤ dc25 * 157 ∧\n          dc27 * 100 ≥ dc26 * 120 ∧ dc27 * 100 ≤ dc26 * 121 ∧ dc28 * 100 ≥ dc27 * 113 ∧ dc28 * 100 ≤ dc27 * 114\nis false\n",
+          "Audit.lean:58:2: error: Tactic `decide` proved that the proposition\n  rev25 * 1000 ≥ rev24 * 2137 ∧ (game25 + auto25) * 100 < rev25 / 10 ∧ dc25 + game25 + auto25 < rev25\nis false\n",
+          "Audit.lean:66:2: error: Tactic `decide` proved that the proposition\n  14589 * 1000 > 13000 * 1120 ∧\n    14589 * 1000 < 13000 * 1122 ∧\n      13000 * 296 < 100000 * 44 + 13000 * 296 ∧\n        13000 * 1000 / 435 < 30 ∧ 13000 * 5 / 10 = 6500 ∧ 13000 * 175 / 100 = 22750\nis false\n",
+          "Audit.lean:76:2: error: Tactic `decide` proved that the proposition\n  dc28 * 105 / 100 + game25 * 11 / 10 * 11 / 10 * 11 / 10 * 11 / 10 + 160 * 12 / 10 * 12 / 10 * 12 / 10 * 12 / 10 <\n      33500 ∧\n    (33500 -\n          (dc28 * 105 / 100 + game25 * 11 / 10 * 11 / 10 * 11 / 10 * 11 / 10 +\n            160 * 12 / 10 * 12 / 10 * 12 / 10 * 12 / 10)) *\n        100 >\n      (rev25 - dc25 - game25 - auto25) * 168\nis false\n"
+        ]
+      },
+      {
+        "path": "proofs/m4-c2.lean",
+        "sha256": "6d18a48fa19dac7e5343af3d6c24cff213a78ce0ceedbf31d553db3d5783a7d8",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "dc_fy34_above_12pct_total",
+          "dc_only_decade_cagr_band",
+          "fv_crosschecks",
+          "table_above_constant_12pct",
+          "dc_cagr_23pct_inconsistent",
+          "factor_bound",
+          "opex_intensity_falls",
+          "margin_shortfall_if_opex_ratio_flat",
+          "decade_cagr_31pct_unreachable",
+          "gaming_step_required",
+          "opex_and_revenue_growth_gap",
+          "fy25_q4_implies_beat",
+          "pow_mono",
+          "dc_growth_rates_ok",
+          "fy25_segment_residual"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "m5",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": false,
+        "revision": true,
+        "version": "2",
+        "metrics": {
+          "seconds": 195.38,
+          "input": 65759,
+          "output": 25120,
+          "cached": 4608
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 148.45,
+          "input": 65095,
+          "output": 15011,
+          "cached": 4352
+        }
+      },
+      "c": {
+        "ok": false,
+        "initial": false,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 294.95,
+          "input": 64395,
+          "output": 39587,
+          "cached": 4608
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "diagnostics/m5-c1.lean.txt",
+        "sha256": "faf7a59fc24e264308e7b2f6883e6d0c4b5f56a46e4c2eca8747065d765e03d5",
+        "checked": false,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [],
+        "untrusted": [],
+        "errors": [
+          "Audit.lean:31:76: error: Tactic `decide` proved that the proposition\n  q1 * 119 ≤ cf2 * 100 ∧ cf2 * 100 ≤ q1 * 120\nis false\n",
+          "Audit.lean:45:76: error: Tactic `decide` proved that the proposition\n  790 + 45 + 90 ≤ 1720 ∧ 1720 ≤ 790 + 45 + 90 + 10\nis false\n"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m6",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 137.78,
+          "input": 65305,
+          "output": 16907,
+          "cached": 4608
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 232.44,
+          "input": 64479,
+          "output": 29014,
+          "cached": 4608
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 137.73,
+          "input": 63653,
+          "output": 17204,
+          "cached": 4608
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "proofs/m6-c1.lean",
+        "sha256": "e7667085e559ab4652d3b0ce7ae34e82fef67daaf60dd0077d497d0712d396fc",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "stages23_over_75pct",
+          "implied_shares_bound",
+          "price_fv_078",
+          "shown_shares_insufficient",
+          "implied_below_fy30",
+          "equity_bridge",
+          "star_bands",
+          "dc_chain_fy30",
+          "dc_chain_close",
+          "stage3_over_half",
+          "opm_fy27_in_band",
+          "fy30_shares_insufficient",
+          "stages_sum_off_by_one"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "m7",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 188.74,
+          "input": 64093,
+          "output": 22312,
+          "cached": 4608
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 338.62,
+          "input": 64922,
+          "output": 39477,
+          "cached": 4608
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 286.16,
+          "input": 62954,
+          "output": 28116,
+          "cached": 4628
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "proofs/m7-c1.lean",
+        "sha256": "f2e863e176c68d4739c2282e91df197274d404e7735d7656b3d48cfa1f964f32",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "dc_share_fy27",
+          "gaming_base_ge_186",
+          "auto_model_value_168",
+          "price_fve_081",
+          "stage_sum_off_by_one",
+          "claim_11bn_not_met",
+          "yoy_growth_accelerates",
+          "equity_bridge",
+          "fv240_needs_fewer_shares",
+          "auto_rhs_gt_stated",
+          "stage23_share",
+          "nondc_fy26_cap",
+          "auto_stated_inconsistent",
+          "nondc_fy27",
+          "q1_increment",
+          "mos_ok",
+          "auto_endpoint_too_low",
+          "seq_growth_decelerates",
+          "gaming_base_window"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "m8",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 195.89,
+          "input": 55507,
+          "output": 18665,
+          "cached": 4352
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 235.0,
+          "input": 56799,
+          "output": 25269,
+          "cached": 4376
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": false,
+        "revision": true,
+        "version": "2",
+        "metrics": {
+          "seconds": 196.02,
+          "input": 55496,
+          "output": 26738,
+          "cached": 4608
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "diagnostics/m8-c1.lean.txt",
+        "sha256": "d63b8d8a5ce9efd7f6d788a7e23c1e5b71c6541d04f5c7cbfde192654f0701b5",
+        "checked": false,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [],
+        "untrusted": [],
+        "errors": [
+          "Audit.lean:47:68: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≤ 6252859\nwhere\n a := fve * sh\n"
+        ]
+      },
+      {
+        "path": "proofs/m8-c2.lean",
+        "sha256": "4bd6670aa3a69f9d2a2b417ad948d74f30e2cb4a13011e569accd2513de58362",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "mcap_contradicts_280_shares",
+          "mcap_shares",
+          "star_band_prices",
+          "table_incompatible",
+          "fy27_growth_band",
+          "shares_for_280",
+          "dcf_gap",
+          "h2_shape",
+          "mult_at_prior_240",
+          "q1_nonDC",
+          "dcf_equity_bridge",
+          "price_fve_ratio",
+          "dc_chain_bounds",
+          "nonDC_gaps",
+          "dcf_implied_260",
+          "mult_stale",
+          "mult_actual",
+          "fy31_nonDC_shrinks",
+          "dcf_per_share_mismatch"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "m9",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": false,
+        "revision": true,
+        "version": "2",
+        "metrics": {
+          "seconds": 251.31,
+          "input": 60152,
+          "output": 29957,
+          "cached": 4608
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 316.79,
+          "input": 61783,
+          "output": 41625,
+          "cached": 4608
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 176.29,
+          "input": 60686,
+          "output": 22870,
+          "cached": 4608
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "proofs/m9-c1.lean",
+        "sha256": "8980df73633e48e68b80e50ecea5c94f3e1eb0118441e0c32d2a15d325c16d76",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "one_star",
+          "firm_gap_is_rounding",
+          "stage_sum",
+          "gw_fy28_at_100",
+          "shares_for_310",
+          "gap_pos",
+          "fy28_70pct",
+          "cagr37",
+          "bridge_neg",
+          "bridge_never",
+          "fit_4T_needs_50gw",
+          "fit_3T_needs_37gw",
+          "gw_fy28_at_40",
+          "dc_2031",
+          "gap_neg",
+          "dc99_needs_386",
+          "five_star",
+          "dc960_needs_12gw",
+          "dc_2031_round",
+          "not_five_star",
+          "cagr36",
+          "at_24b_below_310",
+          "gw_exceeds_4T",
+          "mktcap_shares",
+          "price_fve_068",
+          "dc960_needs_10gw",
+          "bridge_pos"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "z1",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 134.57,
+          "input": 18844,
+          "output": 16857,
+          "cached": 4608
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": false,
+        "revision": true,
+        "version": "2",
+        "metrics": {
+          "seconds": 227.61,
+          "input": 18387,
+          "output": 30272,
+          "cached": 4608
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": false,
+        "revision": true,
+        "version": "2",
+        "metrics": {
+          "seconds": 374.13,
+          "input": 18844,
+          "output": 54462,
+          "cached": 4608
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "diagnostics/z1-c1.lean.txt",
+        "sha256": "38c0531834c2f8357be2a4cefe874507b0ce4a490d52a7a48b85bc8480bc797c",
+        "checked": false,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [],
+        "untrusted": [],
+        "errors": [
+          "Audit.lean:18:82: error: Tactic `decide` proved that the proposition\n  18400 - 17900 = 500 ∧ 4210 + 18400 - 22103 = 407\nis false\n",
+          "Audit.lean:22:81: error: Tactic `decide` proved that the proposition\n  28090 - 11500 - (26950 - 11220) = 86\nis false\n"
+        ]
+      },
+      {
+        "path": "proofs/z1-c2.lean",
+        "sha256": "18e1bb4d75c643ddb877bf5aa985864b9719a1e16a06a854390631ef4f15e353",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "NVDA.nondc_no_exact",
+          "NVDA.guidance_net",
+          "NVDA.nondc_band",
+          "NVDA.shares_exact",
+          "NVDA.ps_implies_fy24",
+          "NVDA.required_rerating",
+          "NVDA.auto_immaterial",
+          "NVDA.p5_gap",
+          "NVDA.pe_f1_check",
+          "NVDA.fy26_growth_permille",
+          "NVDA.required_multiple_horizon",
+          "NVDA.guidance_eps_bracket",
+          "NVDA.p5_conflict_1",
+          "NVDA.horizon_eps_blend",
+          "NVDA.p6_capex_consistent",
+          "NVDA.auth_conflict",
+          "NVDA.fy26_growth_band",
+          "NVDA.pt_at_horizon",
+          "NVDA.pt_if_fy26_eps",
+          "NVDA.p5_conflict_2",
+          "NVDA.vs_5y_median",
+          "NVDA.base_year_gap",
+          "NVDA.fy27a_val",
+          "NVDA.pure_rerating",
+          "NVDA.unchanged_multiple_px",
+          "NVDA.fcf_conflict",
+          "NVDA.implied_eps_px",
+          "NVDA.q4_platform",
+          "NVDA.fy27b_val",
+          "NVDA.fy27a_growth_band",
+          "NVDA.implied_eps_pt",
+          "NVDA.nondc_band_rounding",
+          "NVDA.p5_segments_sum",
+          "NVDA.fy27b_growth_band",
+          "NVDA.p3_capex_implied",
+          "NVDA.prem_vs_industry",
+          "NVDA.fy26_qtr_rounding",
+          "NVDA.dc_base_swing_gt_1bn"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "z2",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 169.44,
+          "input": 18681,
+          "output": 21433,
+          "cached": 4628
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": false,
+        "revision": true,
+        "version": "2",
+        "metrics": {
+          "seconds": 182.92,
+          "input": 16544,
+          "output": 23325,
+          "cached": 4632
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 180.17,
+          "input": 18161,
+          "output": 23419,
+          "cached": 4608
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "proofs/z2-c1.lean",
+        "sha256": "febc6fc124ebf59cf6c72e8a3f36229326226a5a78e264487d86bb2f86fb3cf9",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "NVDA.conversion_falls",
+          "NVDA.f1_pe_consistent",
+          "NVDA.opex_prev_quarter_inconsistent",
+          "NVDA.q2_oi_above_q1",
+          "NVDA.pt_not_from_F1",
+          "NVDA.band",
+          "NVDA.pt_needs_eps",
+          "NVDA.consensus_below_band",
+          "NVDA.prior_opex_2208",
+          "NVDA.pt_needs_48x",
+          "NVDA.pt_ok_at_2540",
+          "NVDA.eps_path_falls",
+          "NVDA.eps_622_suffices",
+          "NVDA.eps_floor",
+          "NVDA.implied_ratio_under_10pct",
+          "NVDA.q1_oi_reproduced",
+          "NVDA.ntm_eps_common"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "z3",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 167.19,
+          "input": 20323,
+          "output": 22286,
+          "cached": 4608
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 152.02,
+          "input": 22797,
+          "output": 20130,
+          "cached": 2476
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 287.51,
+          "input": 20399,
+          "output": 40161,
+          "cached": 4608
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "proofs/z3-c1.lean",
+        "sha256": "86890c1e5c9498e49af0e69890168ff4b234212dcb64329545305e97882df1e6",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "NVDA_Audit.t_guidance_floor_rises",
+          "NVDA_Audit.t_identity_with_anchor",
+          "NVDA_Audit.t_identity_breaks_with_claim",
+          "NVDA_Audit.div1000_band",
+          "NVDA_Audit.t_op_to_net_gap_widens",
+          "NVDA_Audit.t_eps_floor_6pct_above",
+          "NVDA_Audit.t_consensus_below_floor",
+          "NVDA_Audit.t_base_above_table_sum",
+          "NVDA_Audit.t_anchors_band",
+          "NVDA_Audit.t_seq_opinc_10pct",
+          "NVDA_Audit.t_compression_390bp",
+          "NVDA_Audit.t_req_margin_at_guidance_floor",
+          "NVDA_Audit.t_guidance_growth",
+          "NVDA_Audit.t_eps_floor",
+          "NVDA_Audit.outlier_robust",
+          "NVDA_Audit.t_upside_5to6pct",
+          "NVDA_Audit.t_margin_identity",
+          "NVDA_Audit.t_claim_20pct_low",
+          "NVDA_Audit.t_pt_eps_base",
+          "NVDA_Audit.t_req_margin_at_consensus_rev",
+          "NVDA_Audit.eps_rises_with_revenue",
+          "NVDA_Audit.t_claim_outlier",
+          "NVDA_Audit.implied_opex_mono",
+          "NVDA_Audit.t_shares_agree",
+          "NVDA_Audit.t_px_multiple_on_table",
+          "NVDA_Audit.t_pt_multiple_on_table"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "z4",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 166.36,
+          "input": 20148,
+          "output": 21688,
+          "cached": 4608
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 170.0,
+          "input": 20551,
+          "output": 22159,
+          "cached": 4608
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 202.39,
+          "input": 19966,
+          "output": 25509,
+          "cached": 4608
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "proofs/z4-c1.lean",
+        "sha256": "26fa23fc03a95ca89ac2d6a5b4cc0e72ebdebab1704c9c9388efd031d31f051f",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "annualMarginHigher",
+          "guideBelowQ4",
+          "rollFwd",
+          "annualEpsGap",
+          "consensusTop",
+          "guideGap",
+          "p3impliesDE",
+          "not16pct",
+          "p9band_hi",
+          "exH20accel",
+          "p9band_lo",
+          "multBasesAgree",
+          "chargeShare",
+          "yieldMismatch",
+          "h20dominates",
+          "annualRevGap",
+          "q4gm",
+          "sumQ26eps",
+          "guideBeatsExCharge",
+          "pxBelowRoll",
+          "consensusAboveBand",
+          "tgtAboveF1",
+          "sumQ26rev",
+          "tgtBelowRoll",
+          "pxAboveF1"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "z5",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 194.94,
+          "input": 19780,
+          "output": 25655,
+          "cached": 4608
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 244.28,
+          "input": 21180,
+          "output": 32471,
+          "cached": 4608
+        }
+      },
+      "c": {
+        "ok": false,
+        "initial": false,
+        "revision": true,
+        "version": "2",
+        "metrics": {
+          "seconds": 715.8,
+          "input": 31342,
+          "output": 88033,
+          "cached": 6656
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "diagnostics/z5-c1.lean.txt",
+        "sha256": "7200ade02a8df38d83458d9ba74504cd211661224283df8e7449ea52a5f709ea",
+        "checked": false,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [],
+        "untrusted": [],
+        "errors": [
+          "Audit.lean:10:53: error: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.\n",
+          "Audit.lean:73:69: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≤ 180\n  a ≥ 4378645\nwhere\n a := eps * sh\n b := eps\n"
+        ]
+      },
+      {
+        "path": "diagnostics/z5-c2.lean.txt",
+        "sha256": "c0c0ef1d8659cac85319563e91fc2260ef78d8d45baf80281c050e59e6949c0e",
+        "checked": false,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [],
+        "untrusted": [],
+        "errors": [
+          "Audit.lean:4:53: error: Tactic `decide` proved that the proposition\n  6480 + 61650 = 68127\nis false\n",
+          "Audit.lean:28:71: error: Tactic `decide` proved that the proposition\n  7390 < 175 + 192 + 208 + 217\nis false\n"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "z6",
+    "runs": {
+      "a": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 214.46,
+          "input": 20294,
+          "output": 26429,
+          "cached": 4608
+        }
+      },
+      "b": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 270.87,
+          "input": 21088,
+          "output": 27689,
+          "cached": 4608
+        }
+      },
+      "c": {
+        "ok": true,
+        "initial": true,
+        "revision": false,
+        "version": "1",
+        "metrics": {
+          "seconds": 225.13,
+          "input": 19841,
+          "output": 27699,
+          "cached": 4608
+        }
+      }
+    },
+    "lean": [
+      {
+        "path": "proofs/z6-c1.lean",
+        "sha256": "3d631e88b2b62d818e0dd14419f88a8e965cfb36a27265e0ddb8eda7a43b2103",
+        "checked": true,
+        "toolchain": "leanprover--lean4---v4.36.0",
+        "theorems": [
+          "pt_multiple_band",
+          "stated_multiple_within_1pct",
+          "upside_5_to_6pct",
+          "yoy_140pct_impossible_under_display_rounding",
+          "other_bases_rejected",
+          "dso_drag_29_to_30pct_of_q1_fcf",
+          "arQ2_from_guide_and_dso",
+          "f1_growth_74pct",
+          "qoq_18pct_impossible_under_display_rounding",
+          "stale_quote_rounds_to_2bp",
+          "ntm_is_between_annual_bases",
+          "new_yield_over_22x_disclosed",
+          "peg_implied_growth_about_51_8",
+          "peg_recomputed_035_036",
+          "qoq_growth_15_to_16",
+          "yoy_growth_130_to_131",
+          "peg_gap_exceeds_20pp",
+          "new_yield_45_to_46bp"
+        ],
+        "untrusted": [],
+        "errors": []
+      }
+    ]
+  }
+]

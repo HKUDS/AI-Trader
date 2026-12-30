@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>原文 × Lean · NVIDIA 研报联读</title><style>__CSS__</style></head>
+<body>
+<header class="app-header">
+ <div class="brand"><span class="brand-mark" aria-hidden="true">∷</span><div><h1>原文 <span>×</span> Lean</h1><p id="reportMeta">英伟达公司研报</p></div></div>
+ <select aria-label="选择联读研报" id="reportPicker"></select>
+ <div class="header-actions"><a class="header-link" id="p0Link" href="review.html#thesis">压力测试</a><span class="proof-badge" id="proofBadge">正在加载</span><a href="source_audit.html" id="auditLink" class="header-link">原文审计</a><button id="downloadHtml" class="header-link">保存 HTML</button></div>
+</header>
+<main class="workspace" id="workspace">
+ <section class="pdf-pane" aria-label="原始研报 PDF">
+  <div class="pane-heading"><div><span class="eyebrow">SOURCE DOCUMENT</span><h2 id="docTitle">原始研报 <span class="minor">PDF</span></h2></div><a id="downloadPdf" class="subtle-link" download="NVIDIA-DBS-2026-11-18.pdf">下载原始 PDF</a></div>
+  <div class="pdf-toolbar" id="pdfToolbar"><div class="pager"><button id="prevPage" aria-label="上一页 PDF">上一页</button><label><input id="pageNumber" type="number" min="1" max="7" value="1" aria-label="PDF 页码"><span id="pageTotal">/ 7</span></label><button id="nextPage" aria-label="下一页 PDF">下一页</button></div><label class="zoom-label">缩放<select id="zoom" aria-label="PDF 缩放"><option value="fit">适合宽度</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5" selected>150%</option><option value="2">200%</option></select></label></div>
+  <div class="source-banner" id="sourceBanner" aria-live="polite"><span class="small-label">联动定位</span><strong id="sourceStatus">选择右侧 Lean，查看对应原文。</strong><div class="page-links" id="sourcePages"></div></div>
+  <div class="pdf-scroll" id="pdfScroll"><div class="loading" id="pdfLoading">正在打开内嵌原始 PDF…</div><div class="paper" id="paper"></div><div id="htmlSource" hidden></div><div class="pdf-error" id="pdfError" hidden></div></div>
+  <footer class="pdf-footer"><label><input id="showContext" type="checkbox" checked> 显示行列与原句</label><div class="legend"><span><i class="swatch direct"></i>原文输入</span><span><i class="swatch derived"></i>推导所用输入</span><span><i class="swatch context"></i>背景 / 口径</span></div><span class="render-state" id="renderState" aria-live="polite">加载中</span></footer>
+ </section>
+ <div id="divider" class="divider" role="separator" aria-label="调整左右分屏宽度" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0"><span></span></div>
+ <section class="lean-pane" aria-label="Lean 代码与来源">
+  <div class="pane-heading lean-heading"><div><span class="eyebrow">FORMAL MODEL</span><h2>拆解与证明 <span class="minor">Lean 4</span></h2></div><span class="interaction-hint">点击条目或选取代码</span></div>
+  <div class="case-info" id="caseInfo" hidden></div>
+  <div class="lean-toolbar"><div class="module-tabs" role="group" aria-label="Lean 文件"><button id="reportModule" class="active" aria-pressed="true">研报实例</button><button id="coreModule" aria-pressed="false">共享规则</button><button id="p0Module" aria-pressed="false">P0 证明</button><button id="p0Core" aria-pressed="false">业务规则</button><button id="auditModule" aria-pressed="false">原文审计</button><button id="auditCore" aria-pressed="false">审计规则</button><button id="ngTab" hidden>全局证明</button><button id="ngTable" hidden>联合表</button><button id="ngCore" hidden>全局规则</button></div><label class="scenario-label"><span class="sr-only">选择情景</span><select id="scenario" aria-label="选择 Lean 情景"></select></label></div>
+  <div class="filters"><input id="search" type="search" placeholder="搜索名称、数字或 Lean 代码" aria-label="搜索 Lean"><select id="category" aria-label="筛选 Lean 类型"><option value="key">核心链路</option><option value="all">全部声明</option><option value="data">原文常量</option><option value="derived">计算推导</option><option value="proof">证明</option><option value="constructed">构造反例</option></select><span id="entryCount" class="count"></span></div>
+  <div class="selection-summary" id="selectionSummary" aria-live="polite"><div class="selection-title"><span id="mappingTag" class="tag">来源映射</span><strong id="selectionTitle">正在加载代码</strong><button id="clearSelection">清除定位</button></div><p id="selectionNote"></p><div id="evidenceChips" class="evidence-chips"></div><details id="assumptionDetails"><summary id="assumptionCount">补充假设</summary><div id="assumptionText"></div></details></div>
+  <div id="codeList" class="code-list" aria-label="可选择的 Lean 声明"></div>
+  <footer class="lean-footer"><span id="moduleFile"></span><button id="downloadLean">保存 Lean 文件</button><span class="footer-note">原文定位不等于语义认证</span></footer>
+ </section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<script id="bundle" type="application/json">__PAYLOAD__</script>
+<script type="module">__APP__</script>
+</body></html>

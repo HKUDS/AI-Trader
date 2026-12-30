@@ -1,0 +1,29 @@
+module
+import ReportModels.OtherReports
+#print axioms ResearchCore.ReportRoutes.missing_mandate
+#print axioms ResearchCore.ReportRoutes.routes
+#print axioms ResearchCore.ReportRoutes.no_policy_no_rating
+#print axioms ResearchCore.ReportRoutes.profit_revision_iff
+#print axioms ResearchCore.ReportRoutes.orders_for_sales
+#print axioms ResearchCore.ReportRoutes.cash_needed
+#print axioms ResearchCore.ReportRoutes.unknown_cash
+#print axioms ResearchCore.ReportRoutes.rising_wacc
+#print axioms ReportModels.OtherReports.missing_phillip
+#print axioms ReportModels.OtherReports.may_equity_iff
+#print axioms ReportModels.OtherReports.may_matches_operations
+#print axioms ReportModels.OtherReports.may_growth_misses
+#print axioms ReportModels.OtherReports.may_robust
+#print axioms ReportModels.OtherReports.may_all_iff
+#print axioms ReportModels.OtherReports.may_forward_reading
+#print axioms ReportModels.OtherReports.may_forward_rounding
+#print axioms ReportModels.OtherReports.guidance_margin
+#print axioms ReportModels.OtherReports.guidance_savings
+#print axioms ReportModels.OtherReports.blackwell_margin
+#print axioms ReportModels.OtherReports.blackwell_ramp
+#print axioms ReportModels.OtherReports.blackwell_terminal
+#print axioms ReportModels.OtherReports.inventory_charge
+#print axioms ReportModels.OtherReports.inventory_prior
+#print axioms ReportModels.OtherReports.inventory_terminal
+#print axioms ReportModels.OtherReports.roll_margin
+#print axioms ReportModels.OtherReports.roll_required
+#print axioms ReportModels.OtherReports.roll_comparison

@@ -1,0 +1,5 @@
+import ResearchCore.ReportBridge
+open ResearchCore.SourceAudit ResearchCore.ReportBridge
+set_option maxHeartbeats 1800000
+namespace Replay
+end Replay

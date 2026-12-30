@@ -1,0 +1,8 @@
+⚠ [1860/1869] Replayed ResearchCore.CompanyRevisions
+warning: ResearchCore/CompanyRevisions.lean:56:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ResearchCore/CompanyRevisions.lean:56:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully (1869 jobs).

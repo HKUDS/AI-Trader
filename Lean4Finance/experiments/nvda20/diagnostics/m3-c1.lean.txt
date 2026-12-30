@@ -1,0 +1,69 @@
+import Std
+
+namespace NVDA_Audit
+
+-- 单位：百万美元；增长率一律写成整数比（123 表示 123/100），避免浮点与截断误差。
+-- 来源：p7 "133% to $111 billion"、"23% CAGR for the three years thereafter"、
+--       "10% average annual DC growth thereafter"、"29% CAGR over the next decade"；
+--       p16 预测表 "126,173"、"172,946"、"28.04"、"39.33"、"2,489"；
+--       p1 "949.50"、"1,050.00"、"0.90"；p3 "1,837.50"、"525.00"；p21 "50% Discount"、"75% Premium"。
+
+abbrev dc25   : Int := 111000
+abbrev game25 : Int := 11800
+abbrev auto25 : Int := 1400
+abbrev tot25  : Int := 126173
+abbrev tot26  : Int := 172946
+abbrev other25 : Int := tot25 - (dc25 + game25 + auto25)   -- 未单独披露分部
+
+-- (A) 通过：p7 分部之和不超过 p16 总收入，残差为正且很小。
+theorem fy25_residual_ok : 0 ≤ other25 ∧ other25 ≤ 3000 := by decide
+
+-- (A') 通过：p7 "rising 133% to $111 billion" 与 FY2024 基数 $47.5B 相容。
+theorem fy25_dc_growth_ok :
+    dc25 * 100 ≥ 47500 * 233 ∧ dc25 * 100 < 47500 * 234 := by decide
+
+-- (B) 近端不相容（一般化）：任何满足 p7 分部增速的分部组合都达不到 p16 的 FY2026 总收入。
+--     缺口 19,586（约 $19.6B，约占该年总收入 11%）。
+theorem fy26_shortfall (dc26 g26 a26 o26 : Int)
+    (h1 : dc26 * 100 ≤ dc25 * 123) (h2 : g26 * 100 ≤ game25 * 110)
+    (h3 : a26 * 100 ≤ auto25 * 120) (h4 : o26 * 100 ≤ other25 * 110) :
+    dc26 + g26 + a26 + o26 ≤ tot26 - 19586 := by omega
+
+theorem fy26_gap_is_real : tot26 * 100 - (dc25*123 + game25*110 + auto25*120 + other25*110)
+    = 1958600 := by decide
+
+-- (C) 十年不相容。全部量已同乘 100^10（DC 项分母为 100^9，故额外乘 100）。
+--     path10：DC 3 年 23% + 1 个"blip"年按 0 增长 + 6 年 10%；其余分部按各自上限。
+abbrev path10 : Int :=
+  dc25 * 123^3 * 110^6 * 100 + game25 * 110^10 + auto25 * 120^10 + other25 * 110^10
+--     path10b：更宽松——把 blip 年也按 10% 增长（7 年 10%）。
+abbrev path10b : Int :=
+  dc25 * 123^3 * 110^7 * 10 + game25 * 110^10 + auto25 * 120^10 + other25 * 110^10
+abbrev req25 : Int := tot25 * 129^10    -- 自 FY2025 起 29% CAGR 十年
+abbrev req24 : Int := 60922 * 129^10    -- 自 FY2024 起 29% CAGR 十年
+
+theorem decade_gap_from_fy25 : path10  < req25 := by decide
+theorem decade_gap_from_fy24 : path10  < req24 := by decide
+theorem decade_gap_blip_lenient_fy25 : path10b < req25 := by decide
+theorem decade_gap_blip_lenient_fy24 : path10b < req24 := by decide
+
+-- (D) 通过：p7 的 "37 times" / "27 times" 与 p16 每股 28.04 / 39.33（分）相容（27 为进位）。
+theorem fv_multiples_ok :
+    2804 * 37 ≤ 105000 ∧ 105000 < 2804 * 38 ∧
+    3933 * 26 ≤ 105000 ∧ 105000 < 3933 * 27 := by decide
+
+-- (D') 通过：p1 "0.90"（四舍五入）与 p3 星级阈值（p21：Very High 50% 折价 / 75% 溢价）。
+theorem price_fve_ok : 105000 * 90 ≤ 94950 * 100 ∧ 94950 * 100 < 105000 * 91 := by decide
+theorem star_thresholds_ok : 52500 = 105000 / 2 ∧ 183750 * 100 = 105000 * 175 := by decide
+
+-- (E) 通过：p2 "at least $3 billion of incremental data center revenue"（p10、p12 季度数）。
+theorem dc_increments_ok :
+    3000 ≤ 22600 - 18400 ∧ 3000 ≤ 18400 - 14500 ∧ 3000 ≤ 14500 - 10300 := by decide
+
+-- (F) 轻微：p7 "roughly $2.5 trillion" 低于按市值隐含股数或 p16 股数计算的公允价值股权价值，
+--     但偏差在 5% 以内，属"roughly"容差，不构成矛盾。
+theorem equity_value_within_tolerance :
+    2500000 < 1050 * 2471 ∧ 1050 * 2471 ≤ 2625000 ∧
+    2500000 < 1050 * 2489 ∧ 1050 * 2489 ≤ 2625000 := by decide
+
+end NVDA_Audit

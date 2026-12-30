@@ -1,0 +1,45 @@
+import Std
+-- 数值来源：PDF p25（DCF/EP 表）、p24（WACC 13.88%）、p1（现价 860.01）、p27（DDM）
+namespace NVDA
+
+def w : Nat := 11388        -- (1+13.88%)×10^4，p13/p24
+def cv : Nat := 4095366     -- p25 Continuing Value 基数（CV NOPLAT 374,504 口径）
+def f33 : Nat := 355389     -- p25 2033E FCF
+def epcv : Nat := 3878619   -- p25 EP Continuing Value
+def shares : Nat := 2469    -- p25 Shares Outstanding
+
+-- 一般引理：若 CV×WACC > 末期现金流，则 CV 少折一年（用 w^8 而非 w^9）必然高估
+theorem offbyone_overstates (c f w : Nat) (hw : 10000 ≤ w)
+    (h : f * 10000 < c * (w - 10000)) : (c + f) * 10000 < c * w := by omega
+
+theorem inst : (cv + f33) * 10000 < cv * w :=
+  offbyone_overstates cv f33 w (by decide) (by decide)
+
+-- 折现年数口径核验：2025E 用 1 年，2032E 与 CV 行同用 8 年
+theorem row2025 : w * 30370 ≤ 34598 * 10000 ∧ 34598 * 10000 < w * 30400 := by decide
+theorem row2032 : w ^ 8 * 117220 ≤ 331615 * 10000 ^ 8 ∧
+                  331615 * 10000 ^ 8 < w ^ 8 * 117250 := by decide
+theorem row2033_is_cv_at_8 : w ^ 8 * 1447700 ≤ cv * 10000 ^ 8 ∧
+                             cv * 10000 ^ 8 < w ^ 8 * 1447900 := by decide
+theorem rowEP_is_cv_at_8 : w ^ 8 * 1371150 ≤ epcv * 10000 ^ 8 ∧
+                           epcv * 10000 ^ 8 < w ^ 8 * 1371250 := by decide
+
+-- p25 合计自洽：前八年现值 705,794 + CV 行 1,447,820 = 2,153,614（2033E FCF 缺席）
+theorem reported_total : 705794 + 1447820 = 2153614 := by decide
+-- 按 9 年折现 CV 并计入 2033E FCF 后，经营资产价值严格低于报告值
+theorem corrected_total : 705794 + 1381700 < 2153614 := by decide
+
+-- 高估幅度 > $65,000M： (cv×1388 − f33×10000) / (10000×1.1388^9) > 65000
+theorem gap_gt_65000 : 65000 * w ^ 9 < (cv * (w - 10000) - f33 * 10000) * 10000 ^ 8 := by
+  decide
+
+-- 每股影响 > $26.30，修正后低于现价 $860.01 与目标区间下沿 $875
+theorem per_share_gap : shares * 2630 < 65000 * 100 := by decide
+theorem below_spot : 88428 - 2630 < 86001 := by decide
+theorem below_target : 88428 - 2630 < 87500 := by decide
+
+-- 结构性问题：DDM 终值占比 >99%（p27）；DCF 前三年现值占比 <7%（p25）
+theorem ddm_terminal_share : 99 * 55515 < 55441 * 100 := by decide
+theorem dcf_front_share : 144014 * 100 < 7 * 2153614 := by decide
+
+end NVDA

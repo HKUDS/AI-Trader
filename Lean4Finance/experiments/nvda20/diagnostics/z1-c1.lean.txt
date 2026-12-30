@@ -1,0 +1,63 @@
+import Std
+
+namespace NVDA
+
+-- 收入单位：百万美元；股价/EPS：美分；倍数：1/100；增速因子：1/1000
+-- p1: FY24 60,922A | FY25 101,044E | FY26 112,585E | Q4FY24 22,103A | FY26 EPS 24.27
+-- p5: Q4FY24 Graphics 4,210(19%) | C&N 17,900(81%) | DC 18,400(83.3%)
+--     Gaming 2,870 ProViz 416 Auto 281 OEM 90
+-- p3/p6: FY24 OCF 28,090；FCF p3=11,220, p6=26,950；Q4 OCF 11,500, FCF 11,220
+-- p3/p6: 回购授权 22,440（Q3末 vs Q4末）；Q4 回购 2,800
+-- p1/p7/p8: 903.56 → 1,039；42.58x vs 37.03x；子行业 39.24x；5年中位 50.68x
+
+-- 1) p5: DC ⊆ C&N，且 Graphics 与 C&N 互斥
+theorem dc_le_cn (dc cn : Int) (h : dc ≤ cn) : dc - cn ≤ 0 := by omega
+theorem p5_conflict_1 (dc cn : Int) (h1 : dc = 18400) (h2 : cn = 17900) (h : dc ≤ cn) : False := by omega
+theorem p5_conflict_2 (g dc r : Int) (h1 : g = 4210) (h2 : dc = 18400) (h3 : r = 22103)
+    (h : g + dc ≤ r) : False := by omega
+theorem p5_gap : (18400 : Int) - 17900 = 500 ∧ (4210 + 18400) - 22103 = 407 := by decide
+
+-- 2) p3 vs p6 自由现金流
+theorem fcf_conflict (a b : Int) (h1 : a = 11220) (h2 : b = 26950) (h : a = b) : False := by omega
+theorem p6_capex_consistent : (28090 : Int) - 11500 - (26950 - 11220) = 86 := by decide
+theorem p3_capex_implied : (28090 : Int) - 11220 = 16870 := by decide
+
+-- 3) 回购授权滚存（Q4 无新增授权）
+theorem auth_conflict (a3 a4 bb : Int) (h1 : a3 = 22440) (h2 : a4 = 22440) (h3 : bb = 2800)
+    (h : a4 + bb ≤ a3) : False := by omega
+
+-- 4) 28.5% = 257/200；FY27 分别以 FY24、FY25 为基
+theorem fy26_growth_band : (101044 : Int) * 111 < 112585 * 100 ∧ 112585 * 100 < 101044 * 112 := by decide
+theorem fy27a_val : (60922 : Int) * 257 ^ 3 = 1034126154746 := by decide
+theorem fy27b_val : (101044 : Int) * 257 ^ 2 = 6673855156 := by decide
+theorem fy27a_growth_band : (112585 : Int) * 200 ^ 3 * 110 < 1034126154746 * 100
+    ∧ 1034126154746 * 100 < 112585 * 200 ^ 3 * 115 := by decide
+theorem fy27b_growth_band : (4503400000 : Int) * 145 < 6673855156 * 100
+    ∧ 6673855156 * 100 < 4503400000 * 150 := by decide
+theorem base_year_gap : (1034126154746 : Int) * 5 < 6673855156 * 200 * 4 := by decide
+
+-- 5) DC 32.4% 与总收入 28.5% 联立 ⇒ 非 DC 增速因子（千分比）被钉在 1091–1092
+theorem nondc_band (x : Int)
+    (h1 : 832 * 1324 + 168 * x ≤ 1000 * 1285 + 168)
+    (h2 : 1000 * 1285 - 168 ≤ 832 * 1324 + 168 * x) : 1091 ≤ x ∧ x ≤ 1092 := by omega
+theorem nondc_no_exact (x : Int) (h : 832 * 1324 + 168 * x = 1000 * 1285) : False := by omega
+
+-- 6) 估值链
+theorem implied_eps_pt : (4258 : Int) * 2440 ≤ 1039 * 10000 ∧ 1039 * 10000 < 4258 * 2441 := by decide
+theorem implied_eps_px : (3703 : Int) * 2440 ≤ 90356 * 100 ∧ 90356 * 100 < 3703 * 2441 := by decide
+theorem pure_rerating : (3703 : Int) * 103900 - 4258 * 90356 = 5852 ∧ 5852 < 3703 * 10 := by decide
+theorem prem_vs_industry : (3924 : Int) * 108 < 4258 * 100 ∧ 4258 * 100 < 3924 * 109 := by decide
+theorem vs_5y_median : (5068 : Int) * 80 < 4258 * 100 ∧ 4258 * 100 < 5068 * 85 := by decide
+theorem pt_if_fy26_eps : (1039 : Int) * 10000 - 4258 * 2427 = 55834 := by decide
+
+-- 7) 通过项与轻微不一致
+theorem pe_f1_check : (4109 : Int) * 2199 - 90356 * 100 = 91 := by decide
+theorem ps_implies_fy24 : (3708 : Int) * 60919 ≤ 2258900 * 100 ∧ 2258900 * 100 < 3708 * 60920 := by decide
+theorem fy26_qtr_rounding : (27014 : Int) + 27677 + 28636 + 29259 = 112585 + 1 := by decide
+theorem q4_platform : (18400 : Int) + 2870 + 416 + 281 + 90 = 22057
+    ∧ (833 : Int) + 130 + 21 + 13 + 3 = 1000 := by decide
+theorem proviz_pct : (416 : Int) * 1000 < 21 * 22103 := by decide
+theorem earnings_yield_gap : (3703 : Int) * 264 < 1000000 ∧ 1000000 < 4109 * 264 := by decide
+theorem peg_inconsistent : (4109 : Int) * 100 < 6968 * 112 := by decide
+
+end NVDA

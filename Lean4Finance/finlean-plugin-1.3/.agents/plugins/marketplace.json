@@ -1,0 +1,20 @@
+{
+  "name": "finlean-local",
+  "interface": {
+    "displayName": "FinLean"
+  },
+  "plugins": [
+    {
+      "name": "finlean",
+      "source": {
+        "source": "local",
+        "path": "./plugins/finlean"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

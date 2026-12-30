@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>FinLean · 金融本体与算子</title><style>__CSS__</style></head>
+<body><header><div class="wrap bar"><a class="brand" href="review.html">FINLEAN</a><span class="ticker">NVDA / ONTOLOGY</span><i></i><a href="finlean.html">真实研报</a><a href="joint.html">联合验证</a></div></header>
+<main class="wrap"><div class="intro"><div><small id="version"></small><h1>金融本体与算子注册表</h1><p>从英文原词查找统一标识，查看对应披露、计算规则与口径限制。</p></div><div id="stats"></div></div>
+<nav id="tabs"></nav>
+<section id="part-concepts">
+<div class="panel"><div class="line"><h2>术语检索</h2><span class="fine" id="coverage"></span></div>
+<div class="filters"><input id="query" type="search" placeholder="搜索 Revenue、Sales、P/E 或中文名" aria-label="查找概念"><select id="category" aria-label="概念类别"></select><select id="depth" aria-label="来源类型"><option value="all">全部概念</option><option value="reported">有来源实例</option><option value="library">仅共享库</option></select></div>
+<div class="links" id="shortcuts"></div><div id="notice"></div></div>
+<div class="split"><aside id="conceptList" class="panel"></aside><article id="conceptCard" class="panel"></article></div></section>
+<section id="part-operators" hidden><div class="panel"><div class="line"><h2>从算子 ID 到 Lean 实现</h2><input id="opQuery" type="search" aria-label="算子检索" placeholder="查找算子、别名或 Lean 函数"></div>
+<p class="fine">逐项检查 Lean 签名。有真实输入的调用另用精确有理数复算。没有合适证据的算子不生成测试值。</p></div>
+<div class="split"><aside id="opList" class="panel"></aside><article id="opCard" class="panel"></article></div></section>
+<section id="part-scope" hidden><div class="panel"><h2>同一概念不保证能互换</h2>
+<p>比对真实观测。只有定义、时点、来源版本、口径和数值均兼容才允许直接替换。跨期修订、同比和拆股换算要显式采用相应算子。</p><div id="pairs"></div></div></section>
+<section id="part-reports" hidden><div class="panel"><div class="line"><h2>已有 DSL 字段映射</h2><select id="issue" aria-label="报告版本"></select></div><div id="mapping"></div></div>
+<div class="panel"><h2>材料覆盖</h2><p class="fine">六份主报告绑定所有既有字段，其他材料仅绑定选定内容。镜像与原始报告合并计数。无原文的候选不参与映射。</p><div id="sources" class="scroll"></div></div></section>
+<section id="part-calls" hidden><div class="panel"><div class="line"><h2>表格关系与真实调用</h2><select id="callFilter" aria-label="筛选计算"><option value="all">全部调用</option><option value="joined">既有表格勾稽</option><option value="conflict">同口径冲突</option></select></div>
+<p id="caption"></p><div class="scroll" id="calls"></div><p class="fine">精确复算检查算子与 Lean 计算是否一致。表内相容性沿用原先的舍入区间证明。数值冲突须单独核查会计口径，不等于认定研报错误。</p></div></section>
+<footer>仅限现有真实英文 NVIDIA 公司材料。来源语义为人工映射，尚未通过独立语义盲评。<div class="links"><a href="ontology/registry.json">注册表 JSON</a><a href="ontology/receipt.json">核验回执</a><a href="ontology/Symbols.lean">签名与原值计算</a></div></footer>
+</main><script type="application/json" id="data">__DATA__</script><script>__SCRIPT__</script></body></html>

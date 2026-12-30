@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FinLean · 冻结规格与证明</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#173344;font:15px/1.62 system-ui,sans-serif}main,header div{max-width:1210px;width:94%;margin:auto}header{background:#112d3c;color:white}header div,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header div{padding:15px 0;letter-spacing:1px}.row{justify-content:space-between}h1{font-size:clamp(25px,3vw,33px);margin:15px 0 0}h2{font-size:19px;margin:4px 0 12px}h3{font-size:15px;margin:14px 0 5px}p{margin:5px 0}.muted,footer{color:#536d7a;font-size:13px}select,button{max-width:100%;border:1px solid #cfdbde;padding:9px 11px;font:inherit;border-radius:7px;background:white;color:inherit;cursor:pointer}button:hover{background:#edf9f5}button[aria-current=true]{background:#086b61;color:#fff}nav{margin:15px 0;gap:7px}.grid{display:grid;grid-template-columns:32% minmax(0,1fr);gap:15px;align-items:start}.panel{padding:18px;background:white;border:1px solid #dce6e9;border-radius:12px;overflow-wrap:anywhere}.box{padding:12px;background:#f1f6f7;border-radius:7px;margin:9px 0}aside button{display:block;width:100%;text-align:left;margin-top:8px;font-size:14px}.tag{display:inline-block;border-radius:5px;color:#8b5417;background:#fff1d9;font-size:13px;padding:3px 8px}.ok{color:#086451;background:#ddf5ec}.conflict{color:#963f30;background:#ffebe4}code,pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 ui-monospace,monospace}pre{background:#102c3b;color:#ddf5e9;border-radius:8px;padding:13px}.warn{padding:13px 16px;border-left:4px solid #d49c37;background:#fff9ea;margin-top:12px}summary{cursor:pointer;color:#066c61}details{margin:9px 0}mark{background:#ffe09b}.excerpt{font:16px/1.65 Georgia,serif}footer{margin:17px 0 32px}#total{margin-bottom:13px}@media(max-width:790px){.grid{grid-template-columns:1fr}.panel{padding:12px}select{width:100%}nav button{font-size:14px}}
+</style>
+<header><div><b>FINLEAN</b>　NVDA / P0-4d</div></header><main><div class="row"><h1>冻结规格与证明</h1><select id="run" aria-label="研报和版本"></select></div><p id="total" class="muted"></p>
+<section id="brief" class="panel"></section>
+<nav id="tabs"></nav><div class="grid"><aside id="list" class="panel"></aside><article id="detail" class="panel"></article></div>
+<footer>已签名的回执记录核验时的服务器状态。离线页面只是展示副本，使用 frozen-status 重新读取并验签。Lean 核验以原文解释、期间及单位为条件，不证明原始语义、预测或投资建议。</footer>
+</main><script id="data" type="application/json">__DATA__</script><script>
+const $=i=>document.getElementById(i),D=JSON.parse($('data').textContent),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]),code=t=>'<code>'+esc(t)+'</code>',pre=t=>'<pre>'+esc(t)+'</pre>',p=t=>'<p>'+esc(t)+'</p>',h=t=>'<h3>'+esc(t)+'</h3>';
+const names={inconsistent:'前提冲突 · 已阻断',witness_invalid:'见证未满足条件',ready:'前提已通过',proved:'命题成立',counterexample:'存在反证',refuted:'已证否定',failed:'证明未通过',rejected:'拒绝提交',open:'待证明',tool_error:'执行失败'};
+const tag=k=>'<span class="tag '+(['proved','ready'].includes(k)?'ok':['inconsistent','refuted','counterexample'].includes(k)?'conflict':'')+'">'+esc(names[k]||k)+'</span>';
+const T={goals:'证明义务',model:'模型与前提',sources:'原文证据',attempts:'提交历史',version:'版本差异'};
+let r,f,tab='goals',entries=[];
+$('run').innerHTML=D.map((x,i)=>'<option value="'+i+'">'+esc(x.spec.published)+' · '+(x.parent?'分支':'原版')+' · '+x.run_id.slice(0,7)+'</option>').join('');
+$('total').textContent=new Set(D.map(x=>x.spec.source)).size+' 份原件 · '+D.length+' 个规格版本 · '+D.reduce((s,x)=>s+x.history.length,0)+' 次已记录的证明提交';
+function evidence(i){
+ const x=f.observed[i],t=x.context,n=Array.from(t),[a,b]=x.span;
+ return '<div class="box"><b>'+esc(i)+'</b>　'+esc(x.token+' '+x.rawUnit)+' · '+esc(x.role)+p(x.period+' · '+x.asOf)+'<div class="excerpt">'+esc(n.slice(0,a).join(''))+'<mark>'+esc(n.slice(a,b).join(''))+'</mark>'+esc(n.slice(b).join(''))+'</div>'+code('块 '+x.block+' · '+(x.location.xpath||'p.'+x.location.page+' '+x.location.bbox.join(', ')))+'</div>'
+}
+function attempt(a){return h('提交 '+a.seq+' · '+a.kind)+tag(a.result)+p(a.diagnostic||'')+(a.lean?pre(a.lean):'')+code('ID '+a.attempt)+(a.axioms?h('公理依赖')+code(a.axioms.join(', ')||'无'):'')}
+function show(){
+ r=D[$('run').selectedIndex];f=r.spec;
+ $('brief').innerHTML=tag(r.status)+'　'+(r.parent?tag('分支单独核验'):'')+'<h2>'+esc(f.model.question)+'</h2>'+p(f.model.scope)+'<div class="muted">发布日 '+esc(f.published)+' · 截止日 '+esc(f.cutoff||'未限定')+' · '+Object.keys(r.states).length+' 个冻结目标 · '+r.open.length+' 个未关闭</div>'+
+ (f.lateInputs.length?'<div class="warn">存在晚于标题日期的输入，仅适用于事后条件核验。'+esc(f.lateInputs.join('、'))+'</div>':'')+
+ (r.admission!='ready'?'<div class="warn">前提或见证检查未通过。禁止用矛盾前提推出下游结论。'+pre(JSON.stringify(f.failures,null,2))+'</div>':'')+
+ '<details><summary>冻结摘要与执行身份</summary>'+code('run_id '+r.run_id+'\nspec_hash '+r.spec_hash+'\nsource '+f.source+'\ndocument '+f.document+'\nengine '+f.engine+'\n前提 UID '+r.preflightUid+' · 证明 UID '+r.proofUid)+'</details>';
+ $('tabs').innerHTML=Object.entries(T).map(([k,t])=>'<button data-tab="'+k+'" aria-current="'+(tab===k)+'">'+t+'</button>').join('');
+ entries=[];
+ const add=(label,view)=>entries.push([label,view]);
+ if(tab==='goals')for(const [id,o] of Object.entries(f.obligations)){
+ const state=r.admission==='ready'?r.states[id]:r.admission;
+ add(id+' · '+names[state],()=>tag(state)+'　'+esc(o.mode==='diagnostic'?'条件诊断':'独立数值关系')+'<h2>'+esc(o.meaning)+'</h2>'+h('冻结命题')+pre(o.statement)+code(o.digest)+(state==='refuted'?h('已证明的否定 · 原文见证')+pre(o.refutation):'')+h('引用证据')+o.uses.map(evidence).join('')+r.history.filter(a=>a.obligation===id).map(attempt).join(''))
+ }
+ if(tab==='model'){
+ add('Claude Code 编写的定义',()=>h('原始定义')+pre(f.model.definitions.join('\n'))+h('实际核验的 Lean 源码')+pre(f.preflight));
+ add('前提与见证',()=>tag(r.admission)+p(f.checks.length?'检查原文数值是否满足前提，符号性质另以原文数值验证条件非空。':'本版本未声明额外前提。')+pre(JSON.stringify(f.checks,null,2))+code(r.preflightHash));
+ }
+ if(tab==='sources')for(const k of Object.keys(f.observed))add(k,()=>evidence(k));
+ if(tab==='attempts')for(const a of r.history)add(a.seq+' · '+a.obligation,()=>attempt(a));
+ if(tab==='version'){
+ add('当前版本',()=>p(r.reason||'根规格，没有上游版本。')+code('本版本 '+r.run_id+'\n父版本 '+(r.parent||'无'))+(r.parent?h('新增、移除及变动')+pre(JSON.stringify({...r.diff,patch:undefined},null,2))+pre(r.diff.patch):'')+p('本版本的证明不能关闭父版本的未决项。'));
+ }
+ $('list').innerHTML='<b>'+T[tab]+' · '+entries.length+'</b>'+entries.map(([n],i)=>'<button data-id="'+i+'">'+esc(n)+'</button>').join('');pick(0)
+}
+function pick(i){$('detail').innerHTML=entries[i]?.[1]()||'没有提交记录。';for(const e of $('list').querySelectorAll('button'))e.setAttribute('aria-current',String(+e.dataset.id===i))}
+$('run').onchange=()=>{tab='goals';show()};$('tabs').onclick=e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;show()}};$('list').onclick=e=>{if(e.target.dataset.id)pick(+e.target.dataset.id)};show();
+</script></html>

@@ -1,0 +1,24 @@
+sha256 584b3d0450aac2710787ffa9592d7f09fd0286324190b519ec326f1a4dfcb958
+'Findings.output_gap' does not depend on any axioms
+'Findings.change_both' does not depend on any axioms
+'Findings.mixed_fit' does not depend on any axioms
+'Findings.no_single_version' does not depend on any axioms
+'Findings.consistent_difference' does not depend on any axioms
+'Findings.derived_gap' does not depend on any axioms
+'Findings.growth_21' does not depend on any axioms
+'Findings.growth_41' does not depend on any axioms
+'Findings.growth_53' does not depend on any axioms
+'Findings.growth_55' does not depend on any axioms
+'Findings.growth_64' does not depend on any axioms
+'Findings.growth_101' does not depend on any axioms
+'Findings.whole_pct_compatible' does not depend on any axioms
+'Findings.growth_103' does not depend on any axioms
+'Findings.above_midpoints' does not depend on any axioms
+'Findings.mean_premium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Findings.income_basis' does not depend on any axioms
+'Findings.brand_1' does not depend on any axioms
+'Findings.brand_2' does not depend on any axioms
+'Findings.brand_3' does not depend on any axioms
+'Findings.core_brands' does not depend on any axioms
+
+exit 0

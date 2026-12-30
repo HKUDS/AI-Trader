@@ -1,0 +1,17 @@
+{
+  "name": "finlean-local",
+  "owner": {
+    "name": "FinLean project"
+  },
+  "plugins": [
+    {
+      "name": "finlean",
+      "source": "./plugins/finlean",
+      "version": "1.5.0",
+      "description": "Audit English NVIDIA research and financial models with direct Lean 4 definitions, proof repair and independent source review. Optional legacy DSL."
+    }
+  ],
+  "metadata": {
+    "description": "FinLean tools for source-linked NVIDIA company research audits."
+  }
+}

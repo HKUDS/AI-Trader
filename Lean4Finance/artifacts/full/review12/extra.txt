@@ -1,0 +1,38 @@
+B56 Yes
+B57 0.0849
+B59 Yes
+B60 0.2
+B22 0.133
+B6 0.133 ='Input sheet'!B22
+C1 1 1
+C3 35773.049999999996 =B3*(1+C2)
+A3 Rest Revenues Rest Revenues
+A9 FCFF FCFF
+A23 Revenues from Auto Revenues from Auto
+A28 FCFF (AI) FCFF (AI)
+A30 Cost of capital Cost of capital
+L1 10 10
+M1 Terminal year Terminal year
+M30 0.0849 =IF('Input sheet'!B56="Yes",'Input sheet'!B57,IF('Input sheet'!B75="Yes",'Input sheet'!B76+'Country equity risk premiums'!B1,'Input sheet'!B33+'Country equity risk premiums'!B1))
+M59 0.2 =IF('Input sheet'!B59="Yes",'Input sheet'!B60,'Valuation output'!#REF!)
+with native display precision 3 sat
+with native display precision 8 sat
+with native display precision 9 sat
+with native display precision 8 sat
+with native display precision 12 sat
+with native display precision 23 sat
+C5 calc 23252.4825 cache 23252.4825 gap 0.0
+C7 calc 20159.9023275 cache 20159.9023275 gap 0.0
+C9 calc 17321.310810000003 cache 17321.310810000003 gap 0.0
+C26 calc 1710.9378 cache 1710.9378 gap 0.0
+C28 calc 458.13780000000065 cache 458.13780000000065 gap 0.0
+M26 calc 14003.550000000001 cache 14003.550000000001 gap 0.0
+M27 calc 2611.662075 cache 2611.662075 gap 0.0
+M28 calc 11391.887925 cache 11391.887925 gap 0.0
+N28 calc 239325.37657563025 cache 239325.37657563025 gap 0.0
+4Q diluted bn 24.73475 4496.0355075 24.387962810144685
+per-share check 148.52 30.272256312281172 30.27
+per-share check 72.06 62.39294348459617 62.39
+dbs [(24, 63.42864646597288, 53.03831128328026), (25, 67.93412875391772, 56.91012053916948), (26, 64.89918402504422, 54.180366586705446), (27, 66.4477205159459, 55.101343147402), (28, 65.20513452862863, 54.17265608713602)]
+dbs gaps -0.002279484054113823 429.8499999999767
+zacks implied target range 156.8584700013667 156.95271428571425

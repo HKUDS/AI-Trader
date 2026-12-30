@@ -1,0 +1,40 @@
+{
+  "issuer": "NVIDIA",
+  "unit": "USD million",
+  "observations": [
+    {
+      "quarter": "4Q26",
+      "date": "2026-02-25",
+      "revenue": 68127,
+      "guide": 78000,
+      "tolerance": 2,
+      "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx"
+    },
+    {
+      "quarter": "1Q27",
+      "date": "2026-05-20",
+      "revenue": 81615,
+      "guide": 91000,
+      "tolerance": 2,
+      "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2027/default.aspx"
+    },
+    {
+      "quarter": "2Q27",
+      "date": "2026-08-26",
+      "revenue": 96221,
+      "guide": 108000,
+      "tolerance": 2,
+      "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/default.aspx"
+    },
+    {
+      "quarter": "3Q27",
+      "date": "2026-11-17",
+      "revenue": 115844,
+      "guide": 130000,
+      "tolerance": 3,
+      "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx"
+    }
+  ],
+  "fiscal": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+  "notes": "Public earnings announcements, Revenue and Outlook lines. Manually checked values. These are public evidence, never hidden benchmark items."
+}

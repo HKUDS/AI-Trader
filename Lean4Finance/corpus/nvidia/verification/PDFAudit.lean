@@ -1,0 +1,26 @@
+module
+import ReportModels.PDFCases
+#print axioms ReportModels.PDFCases.P62f1a1b45a8c59_value
+#print axioms ReportModels.PDFCases.Pef4f1f9e6ebbf2_value
+#print axioms ReportModels.PDFCases.Pdfebd1b6435d1a_value
+#print axioms ReportModels.PDFCases.Pdfebd1b6435d1a_display
+#print axioms ReportModels.PDFCases.Peecf296bf6ebdc_value
+#print axioms ReportModels.PDFCases.Peecf296bf6ebdc_display
+#print axioms ReportModels.PDFCases.P437f54381d7294_value
+#print axioms ReportModels.PDFCases.P1ca59cf5d90c1b_value
+#print axioms ReportModels.PDFCases.Pc449d71e3772d3_value
+#print axioms ReportModels.PDFCases.Pc449d71e3772d3_display
+#print axioms ReportModels.PDFCases.P9584d696f9fed3_value
+#print axioms ReportModels.PDFCases.P9584d696f9fed3_display
+#print axioms ReportModels.PDFCases.cio_chart_cagr_conflict
+#print axioms ReportModels.PDFCases.share_halving_not_amount_halving
+#print axioms ReportModels.PDFCases.positive_return_missing_benchmark
+#print axioms ReportModels.PDFCases.rating_rules_can_differ
+#print axioms ReportModels.PDFCases.eps_basic_computed
+#print axioms ReportModels.PDFCases.eps_basic_published_precision
+#print axioms ReportModels.PDFCases.eps_diluted_computed
+#print axioms ReportModels.PDFCases.eps_diluted_published_precision
+#print axioms ResearchCore.ForecastRules.compound_band_incompatible_with_bounds
+#print axioms ResearchCore.ForecastRules.relative_rating_depends_on_benchmark
+#print axioms ResearchCore.EPS.nonpositive_shares_rejected
+#print axioms ResearchCore.EPS.compute_sound

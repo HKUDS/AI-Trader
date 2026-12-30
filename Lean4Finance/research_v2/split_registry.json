@@ -1,0 +1,294 @@
+{
+  "protocol_version": "0.1",
+  "status": "protocol_defined_holdout_not_selected",
+  "existing_development_sources": [
+    {
+      "id": "DBS26",
+      "sha256": "45c24f501aad0d4db812470e0cc1f052ce691e7ea4b89f95b05e8a9864602abd",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "PSR25",
+      "sha256": "49412915865214c1f5849081a6b34fc02dcfe0a88cc3fee48fff21ebab57f978",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "dbs-nvidia-2026-11-18",
+      "sha256": "aa61c7e85ce6e2a5b1aa539f9c33b4b82b0eebe9f42f3543436f79bf65974f81",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-0ce9c438973e",
+      "sha256": "786eaf7278911b74e4ef0f84e6ff1be4c972144551e64ea3e2f145c1c17a8901",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-1c896873b1ab",
+      "sha256": "395488974f35b53bc3389f7b752b69069e6b08b19ce2519fd7b73dea6385339f",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-22e09fd66e9b",
+      "sha256": "ff4c39f445b7288d5e71f16e396cfe1c15d51dc2f1fa6a8f44f78eec36eee9a0",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-2738337cf82a",
+      "sha256": "cc76857885d2cc0222070e6cc0e2579bf08bab965628d6036952d2cf81ab58a0",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-42f13d8c52a6",
+      "sha256": "d7bb41e56057ca22f0c3e092242130a7e9334a70a549b529118e119a0cc87ccd",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-483a679045a0",
+      "sha256": "ad04a0d2e43f706066834052812e16c0b84c8d8e43b21731e6bb46b09b1dc9df",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-4efd12b8a7ff",
+      "sha256": "3c30ebc12ad80d15c5105442c448e3f7a10c1bc5cd9242c67b73eed7178e7d30",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-51bd260a8b2e",
+      "sha256": "d1673cba5571adebe070c76a4a11e1769aeeb6f62fbc9d1d7dd20f605b07ed83",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-66e204c2ef4c",
+      "sha256": "a1899cb9a7b1dcdb743ac7efd2133230858757e2cd53bed9a3c660614b9b1988",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-6bca51b9ae4c",
+      "sha256": "8f6812377797d47e61a7257d429c062ee230bcbf86a4074ee9abe4c63306ca20",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-833ec09ca83b",
+      "sha256": "e398c45d8635ca2d1825cf483e81c962d5ade1912a49235b44fe10578941bdec",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-97a098b2da17",
+      "sha256": "8c93486c8bc637c58449e929760c121b20103977ce16362b16592aaeea0da50d",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-9ed0841615d9",
+      "sha256": "d947cf588aa198cf14adcd164aa4dbf9f0f753e07c111cea01f9346c606a5fb1",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-9f3c11be892d",
+      "sha256": "47e93b50d205bd6061b894ea2e4afdecac28fc3a8d8cd2637e7ea02290c5f10e",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-a403d3c6e067",
+      "sha256": "d3205294aa1860538469c24ad85b5bc753ce311b10f30428897c14de7c5a6dfc",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-a62f0a57fc24",
+      "sha256": "b29f59c82bca14a67499c587e57ad1a7c6f42399e58212191127936e44fc6801",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-a6414dbbc2d6",
+      "sha256": "a49ca9f3f362423dace211385a120842c5f3b6953f900ea138aaf2dad2c5f611",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-a678231475c6",
+      "sha256": "5bf23970e9d405f8a009e56c581ddb8886ae1082a1d8b2beb05cc4f589229ffa",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    },
+    {
+      "id": "psr-ef67454c35cd",
+      "sha256": "f4ef23244ba00290e12acef3f72daeba49850b6ac1a7eafbb826b2edafaebb44",
+      "reason": "Already exposed during development; never an unseen heldout sample for this version."
+    }
+  ],
+  "validation_sources": [],
+  "heldout_sources": [],
+  "grouping_dimensions": [
+    "document_version_family",
+    "company_reporting_period",
+    "near_duplicate_table",
+    "syndicated_source_event"
+  ],
+  "freeze_before_evaluation": [
+    "corpus_and_split_manifest",
+    "semantic_gold_annotations",
+    "formalizer_and_solver_versions",
+    "prompts_and_domain_rules",
+    "lean_toolchain_and_library_hashes",
+    "tolerances_and_metric_definitions"
+  ],
+  "rules": [
+    "Existing NVIDIA cases are development-only.",
+    "No random sentence split across the same report family.",
+    "Final heldout references are hidden from development and formalization agents.",
+    "Used heldout cases move to regression; new final evaluation needs fresh heldout cases."
+  ],
+  "evaluation_executed": false,
+  "planned_allocation": {
+    "unit": "report_family_with_leakage_groups",
+    "development": 0.5,
+    "validation": 0.2,
+    "final_heldout": 0.3,
+    "status": "provisional_until_pilot_and_grouping_are_frozen",
+    "note": "No heldout samples selected or evaluated yet; group integrity takes priority over exact proportions."
+  },
+  "family_groups": [
+    {
+      "family_id": "phillip-nvidia-2025-09-04-data-centre",
+      "sources": [
+        "PSR25",
+        "psr-a403d3c6e067"
+      ],
+      "split": "development",
+      "basis": "first-reading identical research bullets and same publication metadata"
+    }
+  ],
+  "candidate_pool_exposure": "39 parsed snapshots have undergone developer inspection before an evaluation freeze;none is claimed as final heldout.",
+  "development_exposure_records": [
+    {
+      "id": "PSR25",
+      "sha256": "49412915865214c1f5849081a6b34fc02dcfe0a88cc3fee48fff21ebab57f978",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "DBS26",
+      "sha256": "45c24f501aad0d4db812470e0cc1f052ce691e7ea4b89f95b05e8a9864602abd",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-1c896873b1ab",
+      "sha256": "395488974f35b53bc3389f7b752b69069e6b08b19ce2519fd7b73dea6385339f",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-483a679045a0",
+      "sha256": "ad04a0d2e43f706066834052812e16c0b84c8d8e43b21731e6bb46b09b1dc9df",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-9f3c11be892d",
+      "sha256": "47e93b50d205bd6061b894ea2e4afdecac28fc3a8d8cd2637e7ea02290c5f10e",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-51bd260a8b2e",
+      "sha256": "d1673cba5571adebe070c76a4a11e1769aeeb6f62fbc9d1d7dd20f605b07ed83",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-ef67454c35cd",
+      "sha256": "f4ef23244ba00290e12acef3f72daeba49850b6ac1a7eafbb826b2edafaebb44",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-a62f0a57fc24",
+      "sha256": "b29f59c82bca14a67499c587e57ad1a7c6f42399e58212191127936e44fc6801",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-833ec09ca83b",
+      "sha256": "e398c45d8635ca2d1825cf483e81c962d5ade1912a49235b44fe10578941bdec",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-9ed0841615d9",
+      "sha256": "d947cf588aa198cf14adcd164aa4dbf9f0f753e07c111cea01f9346c606a5fb1",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-42f13d8c52a6",
+      "sha256": "d7bb41e56057ca22f0c3e092242130a7e9334a70a549b529118e119a0cc87ccd",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-0ce9c438973e",
+      "sha256": "786eaf7278911b74e4ef0f84e6ff1be4c972144551e64ea3e2f145c1c17a8901",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-6bca51b9ae4c",
+      "sha256": "8f6812377797d47e61a7257d429c062ee230bcbf86a4074ee9abe4c63306ca20",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-a6414dbbc2d6",
+      "sha256": "a49ca9f3f362423dace211385a120842c5f3b6953f900ea138aaf2dad2c5f611",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-4efd12b8a7ff",
+      "sha256": "3c30ebc12ad80d15c5105442c448e3f7a10c1bc5cd9242c67b73eed7178e7d30",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-a403d3c6e067",
+      "sha256": "d3205294aa1860538469c24ad85b5bc753ce311b10f30428897c14de7c5a6dfc",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-97a098b2da17",
+      "sha256": "8c93486c8bc637c58449e929760c121b20103977ce16362b16592aaeea0da50d",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-22e09fd66e9b",
+      "sha256": "ff4c39f445b7288d5e71f16e396cfe1c15d51dc2f1fa6a8f44f78eec36eee9a0",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-a678231475c6",
+      "sha256": "5bf23970e9d405f8a009e56c581ddb8886ae1082a1d8b2beb05cc4f589229ffa",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-2738337cf82a",
+      "sha256": "cc76857885d2cc0222070e6cc0e2579bf08bab965628d6036952d2cf81ab58a0",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "psr-66e204c2ef4c",
+      "sha256": "a1899cb9a7b1dcdb743ac7efd2133230858757e2cd53bed9a3c660614b9b1988",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    },
+    {
+      "id": "dbs-nvidia-2026-11-18",
+      "sha256": "aa61c7e85ce6e2a5b1aa539f9c33b4b82b0eebe9f42f3543436f79bf65974f81",
+      "final_heldout_eligible_current_project": false,
+      "basis": "developer-inspected acquired report snapshot"
+    }
+  ],
+  "language_scope": "English only"
+}

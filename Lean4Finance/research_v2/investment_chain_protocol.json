@@ -1,0 +1,92 @@
+{
+  "version": "0.1",
+  "reading_sha256": "0032ce13b266451ac52c392833d1d53fa9e913c0c94332185fb3e042132a337f",
+  "reference_libraries": {
+    "numpy": "2.3.5",
+    "numpy_financial": "1.0.0"
+  },
+  "absolute_tolerance": 1e-08,
+  "relative_tolerance": 1e-10,
+  "scenarios": [
+    {
+      "key": "baseline",
+      "label": "补充桥接假设的基准情景",
+      "changes": {}
+    },
+    {
+      "key": "fundingStress",
+      "label": "资金实现率75%",
+      "changes": {
+        "funding": "3/4"
+      }
+    },
+    {
+      "key": "executionStress",
+      "label": "资金、部署、价格、利润率与倍数联合压力",
+      "changes": {
+        "funding": "3/4",
+        "readiness": "9/10",
+        "pricing": "19/20",
+        "netMargin": "1/2",
+        "pe": "10",
+        "dilution": "11/10"
+      }
+    },
+    {
+      "key": "demandUp",
+      "label": "需求机会增加20%，产能不变",
+      "changes": {
+        "opportunityMultiplier": "6/5"
+      }
+    },
+    {
+      "key": "zeroFunding",
+      "label": "资金转化为零的反例情景",
+      "changes": {
+        "funding": "0"
+      }
+    },
+    {
+      "key": "dilutionPressure",
+      "label": "股数增加20%，倍数降至10",
+      "changes": {
+        "dilution": "6/5",
+        "pe": "10"
+      }
+    },
+    {
+      "key": "managementGrowth",
+      "label": "将约75%指引作名义情景，显式增加产能",
+      "changes": {
+        "managementGrowth": true
+      }
+    }
+  ],
+  "funding_ranges": [
+    {
+      "key": "robustBuy",
+      "lower": "4/5",
+      "upper": "1"
+    },
+    {
+      "key": "crossing",
+      "lower": "1/2",
+      "upper": "1"
+    },
+    {
+      "key": "robustNotBuy",
+      "lower": "0",
+      "upper": "1/2"
+    }
+  ],
+  "calendar_weight": "1/12",
+  "dividend": "0",
+  "cap_class": "large",
+  "horizon_months": 12,
+  "analysis_date": 20261210,
+  "source_target_is_comparison_only": true,
+  "scenario_coefficients_are_not_empirically_estimated": true,
+  "source_only_mode_requires_missing_inputs": true,
+  "independent_semantic_review": "pending",
+  "heldout": false
+}

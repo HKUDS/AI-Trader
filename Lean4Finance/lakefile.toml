@@ -1,0 +1,20 @@
+name = "finlean"
+version = "0.1.0"
+defaultTargets = ["FinLean", "ResearchCore", "ReportModels"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "FinLean"
+
+[[lean_lib]]
+name = "ResearchCore"
+
+[[lean_lib]]
+name = "ReportCorpus"
+
+[[lean_lib]]
+name = "ReportModels"

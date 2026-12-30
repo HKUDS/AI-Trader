@@ -1,0 +1,76 @@
+uaa61c7e85c 1 minimal 6 ['o_np_fy27_0', 'r5', 'o_ebitda_mgn_fy27_0', 'o_nm_fy27_0', 'o_ebitda_fy27_0', 'r4']
+uaa61c7e85c 2 minimal 4 ['o_sales_fy27_0', 'o_ebitda_mgn_fy27_0', 'r4', 'o_ebitda_fy27_0']
+uaa61c7e85c 3 minimal 6 ['o_nm_fy27_0', 'r5', 'o_np_fy27_0', 'r3', 'o_sales_yoy_fy28_0', 'o_sales_fy28_0']
+uaa61c7e85c 4 minimal 4 ['o_np_fy27_0', 'o_sales_fy27_0', 'r5', 'o_nm_fy27_0']
+pairbirling 1 minimal 4 ['o_rev_ttm_0', 'o_mktcap_0', 'o_ps_ttm_0', 'r11']
+pairbirling 2 minimal 4 ['r12', 'o_mktcap_0', 'o_pfcf_ttm_0', 'o_fcf_ttm_0']
+pairzacks 1 minimal 6 ['o_targetPE_0', 'o_fwdPEcur_0', 'o_priceTarget_0', 'r10', 'r9', 'o_price_0']
+excel 1 minimal 3 ['o_wacc_term_0', 'o_wacc_y10_0', 'r38']
+excel 2 minimal 8 ['o_rest_rev_y1_0', 'r23', 'o_tax_eff_0', 'o_rest_reinv_y1_0', 'r14', 'o_fcff_rest_y1_0', 'o_rest_om_y1_0', 'r17']
+excel 3 minimal 9 ['o_roic_term_0', 'o_wacc_y10_0', 'r38', 'r32', 'o_auto_ebit1t_term_0', 'o_g_term_0', 'r35', 'o_tv_auto_0', 'r29']
+excel 4 minimal 8 ['r32', 'o_auto_ebit1t_term_0', 'o_roic_term_0', 'r35', 'o_tv_auto_0', 'o_wacc_term_0', 'o_g_term_0', 'r29']
+excel 5 minimal 12 ['r19', 'o_rest_reinv_y1_0', 'o_rest_om_y1_0', 'r14', 'o_fcff_rest_y1_0', 'o_auto_reinv_y1_0', 'r17', 'r25', 'o_auto_ebit_y1_0', 'r23', 'o_rest_rev_y1_0', 'o_fcff_auto_y1_0']
+Input sheet B22 0.133 0.00% 0.133
+Input sheet B26 0.65 0.00% 0.65
+Input sheet B57 0.0849 0.00% 0.0849
+Input sheet B60 0.2 0% 0.2
+Input sheet B67 Yes General Yes
+Input sheet B68 3 0 3
+Input sheet B75 No "$"#,##0.00 No
+Input sheet B76 0.02 0.00% 0.02
+Input sheet B78 No "$"#,##0.00 No
+Input sheet B79 -0.05 0.00% -0.05
+Input sheet B33 0.0373 0.00% 0.0373
+Valuation output B3 31107 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) ='Input sheet'!B10-B14-B23
+Valuation output B10 0 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =IF('Input sheet'!B72="Yes",'Input sheet'!B73,0)
+Valuation output C2 0.15 0.00% ='Input sheet'!B25
+Valuation output C3 35773.049999999996 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =B3*(1+C2)
+Valuation output C4 0.65 0.00% ='Input sheet'!B26
+Valuation output C5 23252.4825 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =C4*C3
+Valuation output C6 0.133 0.00% =B6
+Valuation output C7 20159.9023275 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =IF(C5>0,IF(C5<B10,C5,C5-(C5-B10)*C6),C5)
+Valuation output C8 2838.5915174999973 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =IF('Input sheet'!$B$67="No",(D3-C3)/C57,IF('Input sheet'!$B$68=0,(C3-B3)/C57,IF('Input sheet'!$B$68=2,(E3-D3)/C57,IF('Input sheet'!$B$68=3,(F3-E3)/C57,(D3
+Valuation output C9 17321.310810000003 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =C7-C8
+Valuation output C23 3035.9999999999995 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =C21*C22
+Valuation output C24 0.65 0.00% ='Input sheet'!B26
+Valuation output C25 1973.3999999999999 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =C23*C24
+Valuation output C26 1710.9378 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =C25*(1-C6)
+Valuation output C27 1252.7999999999993 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =IF('Input sheet'!$B$67="No",(D23-C23)/C57,IF('Input sheet'!$B$68=0,(D23-B23)/C57,IF('Input sheet'!$B$68=2,(E23-D23)/C57,IF('Input sheet'!$B$68=3,(F23-E23)
+Valuation output C28 458.13780000000065 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =C26-C27
+Valuation output G30 0.1051547270453094 0.00% =F30
+Valuation output H30 0.10110378163624752 0.00% =G30-($G$30-$M$30)/5
+Valuation output I30 0.09705283622718563 0.00% =H30-($G$30-$M$30)/5
+Valuation output J30 0.09300189081812375 0.00% =I30-($G$30-$M$30)/5
+Valuation output K30 0.08895094540906187 0.00% =J30-($G$30-$M$30)/5
+Valuation output L30 0.08489999999999999 0.00% =K30-($G$30-$M$30)/5
+Valuation output M30 0.0849 0.00% =IF('Input sheet'!B56="Yes",'Input sheet'!B57,IF('Input sheet'!B75="Yes",'Input sheet'!B76+'Country equity risk premiums'!B1,'Input sheet'!B33+'Country equ
+Valuation output M2 0.0373 0.00% =IF('Input sheet'!B78="Yes",'Input sheet'!B79,IF('Input sheet'!B75="Yes",'Input sheet'!B76,'Input sheet'!B33))
+Valuation output M6 0.25 0.00% =IF('Input sheet'!B70="Yes",'Input sheet'!B22,'Input sheet'!B23)
+Valuation output M25 18671.4 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =M23*M24
+Valuation output M26 14003.550000000001 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =M25*(1-M6)
+Valuation output M27 2611.662075 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =IF(M2>0,(M2/M59)*M26,0)
+Valuation output M28 11391.887925 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =M26-M27
+Valuation output M59 0.2 0.00% =IF('Input sheet'!B59="Yes",'Input sheet'!B60,'Valuation output'!#REF!)
+Valuation output N28 239325.37657563025 _("$"* #,##0.00_);_("$"* \(#,##0.00\);_("$"* "-"??_);_(@_) =M28/(M30-M2)
+L30 float 0.08489999999999999 cache 0.08489999999999999 float delta 0.0 exact 0.08489999999999999 decimal delta 0E-17
+C9 float 17321.310810000003 cache 17321.310810000003 float delta 0.0 exact 17321.31081000000044580 decimal delta -2.55420E-12
+C28 float 458.13780000000065 cache 458.13780000000065 float delta 0.0 exact 458.1378000000006133 decimal delta -3.67E-14
+N28 float 239325.37657563025 cache 239325.37657563025 float delta 0.0 exact 239325.376575630252100840336134453781512605 decimal delta 2.100840336134453781512605E-12
+N28 float 239325.37657563033 cache 239325.37657563025 float delta 8.731149137020111e-11 exact 239325.376575630319469616927653428460003556 decimal delta 6.9469616927653428460003556E-11
+N28 float 239325.37657563025 cache 239325.37657563025 float delta 0.0 exact 239325.376575630269191176470588235294117647 decimal delta 1.9191176470588235294117647E-11
+implied tax 9 0.132999999999999890153664237786211188397928
+implied tax 28 0.132999999999999981402655315698793017262355
+233714 424153 55.101343147402 interval 55.10116031106663 55.10152598416843
+281840 424153 66.4477205159459 interval 66.44752430429078 66.4479167280636
+733933 424153 173.03496615608046 interval 173.0346442974065 173.0352880155133
+233714 0.55 424934.5454545454 interval 424547.6839237057 425322.111010009
+281840 0.665 423819.5488721804 interval 423500.37565740047 424139.2024078254
+733933 1.73 424238.72832369944 interval 424115.86246749497 424361.6652211622
+fy28 72.71671786884826
+4433 148.52 29.847831941826016 interval 29.843460696852382 29.85220348112985
+imp cap 4495.700400000001 4494.806475 4496.594375 imp shares 24.732906420201356
+4433 72.06 61.51817929503191 interval 61.50697287171304 61.52938727361043
+imp cap 4495.8234 4495.151175 4496.495675 imp shares 24.733583099521372
+157 38.41 4.087477219474096 interval 4.086815046205909 4.088139565160787
+149.43 36.58 4.085019136139968 interval 4.084324176575099 4.085714285714286
+price equivalent 156.90558501913614

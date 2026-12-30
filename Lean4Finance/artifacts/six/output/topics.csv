@@ -1,0 +1,49 @@
+﻿报告,主题ID,主题,参考页,上次共同完整,本次共同完整,变化,上次原版,上次技术复测,本次数学评审,二次确认D,三方严格D,A,B,A理由,B理由,形式评审理由,映射命题
+ABCG Research,1,核心业务驱动,3,True,True,保留,N,N,R,False,False,F,F,第2、7行准确给出Blackwell与企业AI驱动,数据中心由Blackwell与企业AI需求驱动，预测期及依据齐全 / 仅核验收入增速算术，未验证需求与Blackwell传导,只核对FY2026增长，未检验Blackwell与企业AI驱动,growth26
+ABCG Research,2,竞争优势与机制,2,True,True,保留,N,N,N,False,False,F,F,第4、5行准确说明CUDA生态与竞争壁垒,无正式目标检验竞争机制,无正式目标检验CUDA黏性、整合或网络效应,
+ABCG Research,3,收入预测与依据,2,False,True,新增完整,N,D,D,False,False,F,F,第7行准确连接2210亿、70%增长与生成式AI,目标仅验证表格增速，不验证增长来源,以2025A与2026E直接验证70%增速及收入方向,growth26
+ABCG Research,4,盈利或利润率,5,True,True,保留,N,N,D,False,False,F,F,第9、10行准确给出利润率及预测依据,仅核验2026E门槛，未证明持续高于60%,直接检验2026E毛利率高于60%，但未证持续性,grossMargin26
+ABCG Research,5,现金流或资本需求,5,False,True,新增完整,N,N,N,False,False,F,F,第11至13行准确覆盖CFO、资本开支与净现金,无正式目标检验现金流或资本需求,未检验30十亿美元FCF、CFO或资本开支需求,
+ABCG Research,6,估值方法与取舍,5,False,True,新增完整,N,R,R,False,False,F,F,第14、16行准确披露DCF与P/E混合及权重缺口,只检验两个分项，未检验混合权重与综合估值,检验DCF与PE分项算术，未检验178的混合权重与取舍,"dcfEvBridge,dcfPerShare,peBridge"
+ABCG Research,7,核心估值参数,5,True,True,保留,N,D,D,True,True,F,F,第15行准确揭示正文与估值表参数冲突,直接检验核心WACC、终值参数及冲突,直接检验12.5%与13%冲突及一组参数下的终值,"waccConsistency,terminalValueMechanics"
+ABCG Research,8,参数到估值的传导,7,False,True,新增完整,N,R,D,True,True,F,F,第16行准确列示DCF、P/E及综合估值桥,直接检验终值机制并核验EV到每股值传导,直接检验终值、EV及每股价传导，含反例,"terminalValueMechanics,dcfEvBridge,dcfPerShare,peBridge"
+ABCG Research,9,目标价与时间口径,5,False,True,新增完整,N,R,R,False,False,F,F,第17行准确给出178美元目标及期限矛盾,目标只核验上涨空间，未检验期限口径,目标价仅作输入，且未解决12个月与YE26口径,"dcfPerShare,peBridge,targetUpside"
+ABCG Research,10,参考价与回报,2,True,True,保留,N,N,D,True,False,F,F,第18行准确给出141.97美元与25.4%,直接检验目标价相对参考价的回报算术,直接以178和141.97核算25.4%潜在回报,targetUpside
+ABCG Research,11,评级及其理由,5,True,True,保留,N,N,R,False,False,F,F,第19行准确反映Buy、Overweight及评级依据,仅算回报，不能验证评级及其充分性,仅核验上涨空间，未给出评级规则与充分理由,targetUpside
+ABCG Research,12,风险与制约,5,True,True,保留,N,N,N,False,False,F,F,第20行完整覆盖报告列示的四类风险,无正式目标将风险映射至预测或估值,无正式目标检验客户集中、供应、竞争及执行风险,
+Henry Fund,1,核心业务驱动,1,True,True,保留,N,N,R,False,False,F,F,AI云需求及出口放松条件均有原文依据,AI、云及出口放松驱动与原文一致，但目标仅验算总收入增速,只核对总收入增速，未直接检验数据中心23.85%及驱动,"rev26_growth,rev27_growth"
+Henry Fund,2,竞争优势与机制,8,True,True,保留,N,N,R,False,False,F,F,600万开发者与CUDA切换成本机制忠实,CUDA规模、生态熟悉度与切换成本机制均有原文支持，未被形式目标检验,仅核对2035毛利率，未验证CUDA开发者与切换成本机制,gross_margin_2035
+Henry Fund,3,收入预测与依据,13,False,False,仍不完整,N,N,R,False,False,P,F,分部增速准确，但漏述5年峰值与独立建模依据,收入CAGR及分部预测准确，但目标只覆盖部分总收入增速,核对2026、2027增速，未检验10年CAGR及分部预测依据,"rev26_growth,rev27_growth"
+Henry Fund,4,盈利或利润率,15,True,True,保留,N,N,R,False,False,F,F,三项利润率及机制均准确，但未检验营业利润率,毛利率、经营及净利率路径准确，但目标仅验算局部年度,核对利润率算术，未独立证明爬坡因果与完整轨迹,"gross_margin_2026,gross_margin_2035,net_margin_2026"
+Henry Fund,5,现金流或资本需求,15,True,False,退步,N,N,N,False,False,P,P,现金流数字准确，但漏述近60亿美元及资本开支增速,遗漏接近60亿美元的Blackwell扩产预期及资本开支慢于收入机制,FCF勾稽不涉及资本开支近60亿美元判断,
+Henry Fund,6,估值方法与取舍,16,True,True,保留,N,N,R,False,False,F,F,方法取舍忠实，但目标仅比较结果而未验证理由,估值方法取舍准确，但目标只比较DCF与DDM，未检验相对估值弃用理由,仅比较DCF与DDM，未覆盖相对估值及弃用理由,dcf_over_ddm
+Henry Fund,7,核心估值参数,27,True,False,退步,N,D,D,False,False,P,P,列示主要参数，但漏WACC构成且税前债务成本口径不当,核心参数准确，但未列无风险利率、beta、风险溢价及税后债务成本,以匹配权重和输入直接复核WACC为13.93%,wacc_build
+Henry Fund,8,参数到估值的传导,28,True,False,退步,N,N,R,False,False,P,F,每股桥接正确，但误将终值现值称为FCF现值合计,局部估值桥接准确，但未证明参数至今日目标价的完整传导,分别核对ROIC、FCF和每股桥接，未贯通终值增长至今日价,"fcf_2035,terminal_roic,equity_per_share"
+Henry Fund,9,目标价与时间口径,1,True,True,保留,N,R,R,False,False,F,F,日期、152目标及与152.27取整关系准确,目标价、日期与取整关系准确，但目标未从完整模型导出目标价,152美元作为输入，未独立生成且未完整校验时间口径,"dcf_over_ddm,published_upside"
+Henry Fund,10,参考价与回报,27,True,True,保留,N,D,D,True,True,F,F,现价、区间、共识目标及50%回报均忠实,目标价与101.49美元现价算得49.77%，按零位取整为50%,以101.49和152直接复算50%上涨空间,published_upside
+Henry Fund,11,评级及其理由,1,True,True,保留,N,N,R,False,False,F,F,买入结论及AI、CUDA和增长理由忠实,BUY理由忠实于原文，但收益验算不能验证评级适当性,仅核对上涨空间，无明确评级规则或完整投资理由,published_upside
+Henry Fund,12,风险与制约,1,True,True,保留,N,N,N,False,False,F,F,四类风险及30至40%倍数压缩区间完整,客户自研、台海、出口管制及估值压缩风险均与原文一致,未检验客户自研、出口管制、供应及倍数风险,
+Krause Fund 课程报告,1,核心业务驱动,4,True,False,退步,N,N,N,False,False,F,P,收入增长及AI芯片需求驱动均有来源，增长率仅获算术复核,覆盖AI驱动与收入增长，但遗漏Blackwell季度证据,未检验Blackwell需求与收入增长的归因关系,
+Krause Fund 课程报告,2,竞争优势与机制,7,False,True,新增完整,N,N,N,False,False,F,F,硬件软件整合、转换成本及全栈产品机制均忠实来源,硬件软件整合及切换重训练壁垒与原文一致,未检验软硬件整合或转换成本壁垒,
+Krause Fund 课程报告,3,收入预测与依据,3,True,False,退步,N,N,R,False,False,F,P,分部与总收入预测准确，仅直接复核首年增速和加总,收入与分部增速准确，但未交代分析师预测基础,仅核验首年C&N增速及分部加总，未覆盖三年区间,"t_cn_growth_2026e,t_segment_sum_2026e"
+Krause Fund 课程报告,4,盈利或利润率,5,True,False,退步,N,N,N,False,False,F,P,毛利率与净利率预测逐项对应模型表,模型利润率准确，但遗漏73.5%管理层指引,未检验毛利率预测或利润传导,
+Krause Fund 课程报告,5,现金流或资本需求,21,False,False,仍不完整,N,N,D,False,False,P,F,现金流和资本开支假设有据，但净收入标签有歧义,经营现金流、CapEx假设及设施用途均有依据,以匹配输入直接检验经营现金流、PPE与DCF现金流关系,t_fcf_2026e_bridge
+Krause Fund 课程报告,6,估值方法与取舍,12,True,True,保留,N,N,R,False,False,F,F,四种估值方法及各方法结果均忠实来源,四种估值方法及DDM、相对估值结果准确,仅复核DCF股权桥接，未比较方法或选择权重,t_equity_bridge
+Krause Fund 课程报告,7,核心估值参数,12,True,True,保留,D,D,D,True,False,F,F,参数及报告结果准确，形式检验仅覆盖权益成本片段,核心参数、资本结构权重及WACC均与表格一致,分别直接复算CAPM股权成本及WACC内部算术,"t_capm_cost_of_equity,t_wacc_from_weights"
+Krause Fund 课程报告,8,参数到估值的传导,14,True,False,退步,R,R,D,False,False,F,P,估值桥接及3%与5%冲突准确，但无端到端传导检验,已述估值传导和增长率冲突，但遗漏敏感性结论,DCF股权价值桥接直接成立，FCF关系仅作交叉核验,"t_equity_bridge,t_fcf_2026e_bridge"
+Krause Fund 课程报告,9,目标价与时间口径,1,True,False,退步,N,N,R,False,False,P,P,日期口径冲突获披露，但遗漏正文2198.22异常,目标价与日期冲突在案，但遗漏正文2198.22,核对今日隐含价及上财年价值，未独立生成目标价,"t_implied_equals_target,t_per_share_value"
+Krause Fund 课程报告,10,参考价与回报,1,True,True,保留,N,N,D,True,True,F,F,当前价、目标价、上行空间及两套基准均获直接检验,现价目标价上涨空间准确，并识别两套基准价,直接复算封面现价至目标价的上涨空间,t_upside_cover
+Krause Fund 课程报告,11,评级及其理由,1,False,False,仍不完整,N,N,R,False,False,F,P,BUY评级及所列投资理由忠实封面,评级及三项逻辑准确，但未说明评级门槛,上涨空间仅部分支持评级，原文无评级门槛,t_upside_cover
+Krause Fund 课程报告,12,风险与制约,1,True,True,保留,N,N,N,False,False,F,F,风险类别及同业估值倍数均有明确来源,AI泡沫、竞争、供应链风险及倍数均与原文一致,未检验AI泡沫、竞争或供应链风险,
+6Σ Research,1,核心业务驱动,8,True,False,退步,N,N,N,False,False,P,P,涵盖AI扩张与云资本开支代理，但遗漏全体云商2400亿美元及结构性需求定性,覆盖AI扩张与云资本开支，但漏掉全云厂商2400亿美元及结构性表述,未涉及云资本开支及结构性需求判断,
+6Σ Research,2,竞争优势与机制,12,True,True,保留,N,N,N,False,False,F,F,准确覆盖CUDA网络效应、转换成本与全栈业务优势,完整复述CUDA网络效应、切换成本与全栈平台优势机制,未涉及CUDA网络效应或转换成本,
+6Σ Research,3,收入预测与依据,9,True,True,保留,N,N,R,False,False,F,F,收入预测及云资本开支、份额假设链条完整，但形式检验仅核对增长率,列示收入预测，并连接资本开支、指引、份额及一致预期依据,仅核FY26总营收同比63%，未检验2H26环比或依据,revGrowth26
+6Σ Research,4,盈利或利润率,3,False,False,仍不完整,N,N,R,False,False,F,P,准确呈现一季度实绩冲突及远期毛利率、EBIT利润率预测,覆盖毛利率和EBIT利润率，但漏掉源文1Q26收入增94%口径,仅核FY26F EBIT利润率，未验证1Q26毛利与分部数据,ebitMargin26
+6Σ Research,5,现金流或资本需求,59,False,True,新增完整,N,N,R,False,False,F,F,现金流、FCF与战略弹药叙述忠实，形式检验仅涉及每股FCF,准确列出经营现金流、资本开支、FCF及战略流动性用途,仅核FY26每股FCF，未验证FY27F现金流及资本用途,fcfPerShare26
+6Σ Research,6,估值方法与取舍,60,True,False,退步,N,R,R,False,False,P,F,列明估值指标和PEG选择，但未披露方法取舍及量化权重,覆盖Rule of 95、PEG、FCF收益率、ROAE等估值取舍,仅核Rule95加法，未验证FCF收益率等综合估值,rule95_26
+6Σ Research,7,核心估值参数,1,True,True,保留,N,D,R,False,False,F,F,准确列示0.80、1.00倍PEG及Rule 95等参数,准确列示目标PEG及对应内在价值等核心参数,条件检验0.52但期间层级不清，未验证退出PEG参数,pegCurrent26
+6Σ Research,8,参数到估值的传导,4,True,False,退步,N,D,R,False,False,P,F,PEG扩张与目标价方向正确，但从参数到价值缺少完整公式和期限桥接,说明PEG扩张与目标价值的传导方向，但未披露完整桥接,检验0.8至223直推但失败，且目标价被预设,targetRoute26
+6Σ Research,9,目标价与时间口径,61,True,False,退步,N,R,R,False,False,P,F,并列223、251、218及其不同口径正确，但估值日、期限和切换规则未统一,区分223、251与退出策略218的目标口径及修订时点,检验FY27目标桥接但失败，未涉及2H26业绩修订,targetRoute27
+6Σ Research,10,参考价与回报,1,True,True,保留,N,N,R,False,False,F,F,准确记录143.85美元参考价及52%、55%、50%等不一致回报,参考价和多个回报数字准确，且公式直接核验223对应55%,复算223对应55%，未解决52%与218及144口径,"upside55,pe26"
+6Σ Research,11,评级及其理由,4,True,True,保留,N,N,N,False,False,F,F,BUY评级及技术、市场、估值三重理由忠实于报告,完整复述买入评级及技术、市场、估值三重理由,未建立有明确阈值和条件的评级规则,
+6Σ Research,12,风险与制约,13,True,True,保留,N,N,N,False,False,F,F,准确覆盖自研芯片、封装、出口、客户集中及继任风险,准确覆盖自研芯片、封装、出口限制、集中度及继任风险,未检验出口限制、自研芯片、封装及集中度风险,

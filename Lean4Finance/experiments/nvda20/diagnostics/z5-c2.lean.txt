@@ -1,0 +1,61 @@
+import Std
+namespace Audit
+-- p.2, p.5：Q4 FY26 分部口径 vs 平台口径（$M）
+theorem seg_sum : (6480 + 61650 : Int) = 68127 := by decide
+theorem plat_sum : (62310 + 3730 + 1320 + 604 + 161 : Int) = 68125 := by decide
+theorem pct_selfcheck :
+    (9145 : Int) * 68127 ≤ 62310 * 10000 ∧ 62310 * 10000 ≤ 9155 * 68127 ∧
+    9045 * 68127 ≤ 61650 * 10000 ∧ 61650 * 10000 ≤ 9055 * 68127 := by decide
+theorem dc_outside_cn : ¬ ((62310 : Int) ≤ 61650) := by decide
+theorem model1_unsat :
+    ¬ ((62310 : Int) ≤ 61650 ∧ 62310 + 3730 + 1320 + 604 + 161 ≤ 68127
+        ∧ 6480 + 61650 = 68127) := by omega
+-- p.1, p.7, p.8：e = EPS×1000，价格/目标价 ×1e6，倍数 ×1000
+theorem p7_base_from_price (e : Int)
+    (h1 : 25845 * e ≤ 184890000) (h2 : 184890000 ≤ 25855 * e) :
+    7152 ≤ e ∧ e ≤ 7153 := by omega
+theorem p7_base_from_target (e : Int)
+    (h1 : 29725 * e ≤ 213000000) (h2 : 213000000 ≤ 29735 * e) :
+    7164 ≤ e ∧ e ≤ 7165 := by omega
+theorem p7_base_gap (ep et : Int)
+    (h1 : 25845 * ep ≤ 184890000) (h2 : 184890000 ≤ 25855 * ep)
+    (h3 : 29725 * et ≤ 213000000) (h4 : 213000000 ≤ 29735 * et) : ep < et := by omega
+theorem f1_not_the_base (e : Int)
+    (h1 : 25845 * e ≤ 184890000) (h2 : 184890000 ≤ 25855 * e) (h3 : e = 7390) : False := by omega
+theorem p8_consistent : (25015 : Int) * 7390 ≤ 184890000 ∧ 184890000 ≤ 25025 * 7390 := by decide
+theorem target_at_f1_eps : (213000000 : Int) < 29730 * 7390 := by decide
+theorem base_below_f1 (e : Int) (h : 7152 ≤ e ∧ e ≤ 7165) : e < 7390 := by omega
+theorem fwd_window_fy27q2 : (7390 : Int) < 175 + 192 + 208 + 217 := by decide
+-- p.1, p.5：收入/费用 $M，毛利率 bp，金额单位 1e-4 $M
+theorem shares_pinned (sh : Int)
+    (h1 : 18489 * sh ≤ 449283000) (h2 : 449283000 ≤ 18489 * (sh + 1)) : sh = 24300 := by omega
+theorem guidance_contains_consensus : (76440 : Int) ≤ 78419 ∧ 78419 ≤ 79560 := by decide
+theorem q4_drag_ratio (d4 o4 : Int)
+    (ho : o4 = 68127 * 7520 - 10000 * 5100)
+    (hd : d4 = o4 - 162 * 24300 * 100) :
+    1466 * o4 ≤ 10000 * d4 ∧ 10000 * d4 ≤ 1467 * o4 := by omega
+theorem q1_drag_ratio (d1 o1 : Int)
+    (ho : o1 = 78419 * 7500 - 10000 * 7500)
+    (hd : d1 = o1 - 164 * 24300 * 100) :
+    2233 * o1 ≤ 10000 * d1 ∧ 10000 * d1 ≤ 2234 * o1 := by omega
+theorem drag_gap_bp : (2233 : Int) - 1467 = 766 := by decide
+theorem q1_eps_if_drag_stable (d1 o1 ni eps : Int)
+    (ho : o1 = 78419 * 7500 - 10000 * 7500)
+    (hd : d1 = o1 - ni) (hdrag : 10000 * d1 ≤ 1467 * o1)
+    (hni : ni = eps * 2430000) : 181 ≤ eps := by omega
+theorem q1_drag_alt_shares (d1 o1 : Int)
+    (ho : o1 = 78419 * 7500 - 10000 * 7500)
+    (hd : d1 = o1 - 164 * 25117 * 100) : 1970 * o1 ≤ 10000 * d1 := by omega
+theorem oi_growth : (461315040 : Int) * 1112 ≤ 513142500 * 1000 ∧ 513142500 * 1000 ≤ 461315040 * 1113 := by decide
+theorem eps_growth : (162 : Int) * 10123 ≤ 164 * 10000 ∧ 164 * 10000 ≤ 162 * 10124 := by decide
+theorem drag_growth : (67655040 : Int) * 1694 ≤ 114622500 * 1000 ∧ 114622500 * 1000 ≤ 67655040 * 1695 := by decide
+-- p.4, p.5：FY26 71.3% 与 Q4 75.2% 反推 Q1–Q3 毛利率（bp）
+theorem q1q3_gm_bounds :
+    (147811 : Int) * 6950 ≤ 215938 * 7130 - 68127 * 7520 ∧
+    215938 * 7130 - 68127 * 7520 ≤ 147811 * 6951 := by decide
+theorem gm_gap : (7520 : Int) - 6950 = 570 := by decide
+-- p.1, p.3, p.5：DC 42.1% CAGR 与共识 FY28 收入 416,150
+theorem dc_fy28_share :
+    (416150 : Int) * 9500 ≤ 197583 * 20192 ∧ 197583 * 20192 ≤ 416150 * 9600 := by decide
+theorem nondc_no_growth : ((416150 : Int) - 18355) * 10000 ≤ 197583 * 20192 := by decide
+end Audit

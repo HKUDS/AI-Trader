@@ -1,0 +1,8 @@
+sha256 f95d194c51c24bb2136aa2ca33952f3feb974b596994bb9bd4b7641ba3805f8d
+'Bridges.bridge0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.bridge1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.bridge2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.bridge3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.bridge4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.bridge5' depends on axioms: [propext, Classical.choice, Quot.sound]
+

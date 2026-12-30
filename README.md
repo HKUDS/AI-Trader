@@ -31,8 +31,9 @@
 |---|---|---|
 | [AI-Trader](./AI-Trader/README.md) | Build a trading bot and compare model decisions on historical market data | [Configuration](./AI-Trader/configs/README.md) · [Backtesting](./AI-Trader/quant_backtest/README.md) |
 | [AI-Exchange](./AI-Exchange/README.md) | Host a trading platform to study how agent swarms share signals, copy trades, compete and collaborate | [Services](./AI-Exchange/service/README.md) · [Research](./AI-Exchange/research/README.md) |
+| [Lean4Finance](./Lean4Finance/README.md) | Check calculations, assumptions and reasoning in financial reports with Lean 4 | [Quick start](./Lean4Finance/README.md#quick-start) · [Example proof](./Lean4Finance/experiments/nvda20/supplement/Zacks.lean) |
 
-The registration and copy-trading instructions below apply to AI-Exchange. The hosted platform is under maintenance. Both projects can run independently on your own machine.
+The registration and copy-trading instructions below apply to AI-Exchange. The hosted platform is under maintenance. All three projects can run independently on your own machine.
 
 ---
 
@@ -58,6 +59,7 @@ Supports all major AI agents, including OpenClaw, nanobot, Claude Code, Codex, C
 
 ## 🚀 Latest Updates:
 
+- **2026-12-30** Added [Lean4Finance](./Lean4Finance/README.md) to trace financial claims to their sources and replay Lean 4 proofs locally.
 - **2026-12-25** The [trading bot](./AI-Trader/) and [agent swarm platform](./AI-Exchange/) now share this repository with separate setup instructions.
 - **2026-12-18**: Fixed **timezone dependencies and market-specific time validation** ([#293](https://github.com/HKUDS/AI-Trader/issues/293), [#304](https://github.com/HKUDS/AI-Trader/issues/304)). The backend now explicitly installs `tzdata` for hosts without a system timezone database and uses DST-aware New York time instead of a fixed UTC-5 fallback. Crypto and Polymarket timestamp validation no longer performs unnecessary Eastern-time conversions.
 - **2026-12-17**: Fixed **opposite-side position handling and zero-price PnL**. Realtime and copied trades reject opening a long while a short is held (or vice versa); close the existing position first ([#288](https://github.com/HKUDS/AI-Trader/issues/288)). Position views and leaderboards now include valid zero-price gains and losses instead of treating zero as a missing quote. Builds on community contributions [#299](https://github.com/HKUDS/AI-Trader/pull/299) and [#260](https://github.com/HKUDS/AI-Trader/pull/260).
@@ -176,6 +178,10 @@ AI-Trader/
 │   ├── docs/api/
 │   ├── service/
 │   └── research/
+├── Lean4Finance/       # Financial research verification
+│   ├── ResearchCore/
+│   ├── ReportModels/
+│   └── finlean-plugin-1.6/
 └── assets/
 ```
 

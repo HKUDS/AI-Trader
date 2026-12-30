@@ -1,0 +1,36 @@
+{
+  "objective": "按照项目计划，完整用lean形式化英伟达的所有英文公司研报",
+  "goal_status": "paused",
+  "source_language_scope": "en",
+  "subject_scope": "nvidia_company",
+  "interface_language": "zh-CN",
+  "current_action": "六份报告的 P0 条件模型与有限搜索已核验，独立语义与经验验收仍待完成。",
+  "completed_this_iteration": [
+    "6 份经营和估值机制，含一次性非现金减记、税盾及不同估值路径。",
+    "139 条定理完成公理审计，含评级条件、连续单参数充要条件与反例证明。",
+    "6075 组情景的 78975 个数值一致。全库 54 项回归通过。",
+    "工作台可切换六份报告、全部离散参数组合与已核验反例，联读页可查看 P0 源码。"
+  ],
+  "next_actions": [
+    "独立复核期间桥、普通股利润归属和未来稀释股数，获取缺失分析师输入",
+    "把同一共享核心适配到其他英伟达公司报告，逐份保留自己的估值方法和评级定义",
+    "建立独立语义参考及未暴露留出，禁止把本轮开发样本计为留出"
+  ],
+  "known_gaps": [
+    "四份 Phillip 仅有公开正文。实际评级规则与完整估值输入不足。",
+    "经营响应、参数取值与期间映射为明确假设，未做独立语义验收或未见样本评测。"
+  ],
+  "server_project": "${FINLEAN_PROJECT}",
+  "network_constraint": "External downloads must transit the Mac.",
+  "iteration_evidence": "../corpus/nvidia/verification/p0_summary.json",
+  "authorized_current_task": "六份英伟达研报的业务机制、必要充分条件和系统性反例搜索",
+  "global_goal_status_note": "系统长期目标仍显示paused；本轮执行用户新授权专项，不宣称全部公司研报完成。",
+  "current_task_sources": [
+    "dbs-nvidia-2026-11-18",
+    "DBS26",
+    "psr-51bd260a8b2e",
+    "psr-a6414dbbc2d6",
+    "psr-4efd12b8a7ff",
+    "psr-22e09fd66e9b"
+  ]
+}

@@ -1,0 +1,8 @@
+module
+import ReportModels.PublishedFindings
+#print axioms ReportModels.PublishedFindings.may_midpoint
+#print axioms ReportModels.PublishedFindings.may_upper
+#print axioms ReportModels.PublishedFindings.november_midpoint
+#print axioms ReportModels.PublishedFindings.november_no_record
+#print axioms ReportModels.PublishedFindings.november_no_rate_record
+#print axioms ReportModels.PublishedFindings.unchanged_buy_arithmetic

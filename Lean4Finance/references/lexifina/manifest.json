@@ -1,0 +1,51 @@
+{
+  "repository": "https://github.com/lexifina/lean-us-law",
+  "commit": "715f0c4dc28b577fc60adf6a6a27e456bdeb356d",
+  "commit_date": "2026-12-08T18:35:07Z",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/lexifina/lean-us-law/715f0c4dc28b577fc60adf6a6a27e456bdeb356d/LICENSE",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048
+    },
+    {
+      "path": "lean-toolchain",
+      "url": "https://raw.githubusercontent.com/lexifina/lean-us-law/715f0c4dc28b577fc60adf6a6a27e456bdeb356d/lean-toolchain",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "bytes": 25
+    },
+    {
+      "path": "UsLaw/Kernel/Basic.lean",
+      "url": "https://raw.githubusercontent.com/lexifina/lean-us-law/715f0c4dc28b577fc60adf6a6a27e456bdeb356d/UsLaw/Kernel/Basic.lean",
+      "sha256": "5d940a2c350a3da83a6c13707d5409989789d90b616da7f58320da802742c4ad",
+      "bytes": 6526
+    },
+    {
+      "path": "UsLaw/Kernel/Norm.lean",
+      "url": "https://raw.githubusercontent.com/lexifina/lean-us-law/715f0c4dc28b577fc60adf6a6a27e456bdeb356d/UsLaw/Kernel/Norm.lean",
+      "sha256": "c0c8ca60a7e392cb167ac54094a705c0730ba832ca8a8e6260ebbbb8a1b5ae6c",
+      "bytes": 2588
+    },
+    {
+      "path": "UsLaw/Kernel/Index.lean",
+      "url": "https://raw.githubusercontent.com/lexifina/lean-us-law/715f0c4dc28b577fc60adf6a6a27e456bdeb356d/UsLaw/Kernel/Index.lean",
+      "sha256": "8e39aa43001ad5bfc2c0bd2931196ea3a429bdff1d28b89f852242f466c61115",
+      "bytes": 4110
+    },
+    {
+      "path": "UsLaw/Kernel/Words.lean",
+      "url": "https://raw.githubusercontent.com/lexifina/lean-us-law/715f0c4dc28b577fc60adf6a6a27e456bdeb356d/UsLaw/Kernel/Words.lean",
+      "sha256": "6f1beb4c4a2a2eca0395c59016685751d36f92d419a17c94421accc4a0193c9d",
+      "bytes": 3227
+    },
+    {
+      "path": "UsLaw/Kernel/Fault.lean",
+      "url": "https://raw.githubusercontent.com/lexifina/lean-us-law/715f0c4dc28b577fc60adf6a6a27e456bdeb356d/UsLaw/Kernel/Fault.lean",
+      "sha256": "eca25fd489d53351bf197e8e958a4777f40849180c4c01fe647f052d9ebb148d",
+      "bytes": 11730
+    }
+  ],
+  "verification_status": "not_yet_compiled",
+  "scope": "Small upstream structural/record kernel only; not the full legal corpus or tax model evaluation."
+}

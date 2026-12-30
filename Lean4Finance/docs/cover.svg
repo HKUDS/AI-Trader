@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 292" width="1120" height="292" role="img" aria-labelledby="title desc">
+<title id="title">Lean4Finance · Can both be true?</title><desc id="desc">The figures in a Zacks report imply an expense ratio of 7.36%. Rounding cannot explain the gap to the reported 9.3%.</desc>
+<defs>
+ <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f6f9ff"/><stop offset="1" stop-color="#e3edfc"/></linearGradient>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#bfd1ee" stroke-width=".6"/></pattern>
+</defs>
+<rect x="1" y="1" width="1118" height="290" rx="22" fill="url(#paper)" stroke="#c2d5f3"/>
+<path d="M499 1H1098Q1119 1 1119 24V267Q1119 291 1098 291H499Z" fill="url(#grid)"/>
+<g font-family="Georgia,serif" font-weight="bold" fill="#142853"><text x="46" y="63" font-size="21" letter-spacing="3">LEAN<tspan fill="#215cc1">4</tspan>FINANCE</text>
+<text x="44" y="136" font-size="50">Can both be true?</text></g>
+<g fill="#425982" font-family="Arial,sans-serif" font-size="20"><text x="46" y="180">One research report. Two expense ratios.</text>
+<text x="46" y="218">Check every value allowed by rounding.</text></g>
+<path d="M46 251h73" stroke="#bc8b40" stroke-width="3"/>
+<rect x="538" y="36" width="538" height="218" rx="14" fill="#fff" stroke="#bed0ef"/>
+<g font-family="Arial,sans-serif" font-size="15" font-weight="bold" letter-spacing="1.7" fill="#47618e"><text x="574" y="74">IMPLIED</text><text x="883" y="74">REPORTED</text></g>
+<g font-size="48" font-family="Georgia,serif" font-weight="bold"><text x="572" y="132" fill="#1754bd">7.36%</text><text x="881" y="132" fill="#956020">9.3%</text></g>
+<path d="M574 177H1036" fill="none" stroke="#9eb7d7"/>
+<path d="M574 170v14M739 170v14M906 170v14M1036 170v14" stroke="#819bc0"/>
+<path d="M628 177H640" stroke="#1754bd" stroke-width="16"/><path d="M943 177H967" stroke="#bc8b40" stroke-width="16"/>
+<path d="M640 154v-6h303v6" fill="none" stroke="#6286bb" stroke-dasharray="4 3"/>
+<text x="798" y="221" font-family="Arial,sans-serif" fill="#314b72" text-anchor="middle" font-size="18">No overlap at the stated precision</text>
+</svg>

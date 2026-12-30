@@ -1,0 +1,9 @@
+header a.archive{font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted);padding:5px}header a.archive:hover{color:var(--t)}
+main{grid-template-columns:minmax(220px,22fr) minmax(320px,39fr) minmax(315px,39fr)}
+#detail pre{font-size:13px;padding:15px;line-height:1.75}#detail pre i{color:#9bc5be;font-style:normal}#detail .reading{line-height:1.9}#rows .title{font-size:13px;font-weight:560}#paper .hit{border-radius:4px}#paper p{font-size:14px}#paper #focus{margin-bottom:12px}
+#detail .hint{font-size:12px;padding:10px;background:#f0f7f6;color:#476264;border-radius:8px}
+#content>button,#content>input{margin:4px}.gap{padding:24px 14px;color:var(--muted)}
+@media(max-width:950px){main{grid-template-columns:1fr 1.4fr}}
+@media(max-width:620px){header a.archive{margin-left:auto}main{display:block}}
+.libSearch{display:grid;grid-template-columns:1fr minmax(180px,42%);gap:8px;margin:15px 0}.libSearch select{min-width:0}#libRows{max-height:52vh;overflow:auto}#libRows summary{overflow-wrap:anywhere}#libRows pre{max-height:none}
+@media(max-width:620px){.libSearch{grid-template-columns:1fr}header #catalog{margin-left:auto}header select{max-width:100%}}

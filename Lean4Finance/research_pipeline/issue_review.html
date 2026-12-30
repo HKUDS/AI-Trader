@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FinLean · 逐条归因</title><link rel="icon" href="data:,"><style>
+:root{font:15px/1.62 system-ui,"PingFang SC",sans-serif;color:#173344;background:#f1f5f6;--teal:#006b61;--line:#dce6e9}*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}.wrap{width:94%;max-width:1270px;margin:auto}header{background:#122e3d;color:white}.line,header .wrap,.stats,.filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header .wrap{padding:15px 0}header b{letter-spacing:2px}a{color:var(--teal);text-underline-offset:3px}header a{color:#cbf7ec;text-decoration:none}header i{flex:1}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em;margin-top:20px}small,.hint,footer{font-size:13px;color:#52707d}.stats{gap:8px;margin:17px 0}.stats button{flex:1 1 130px;text-align:left;line-height:1.3;align-self:stretch;font-size:13px}.stats b{display:block;font-size:24px;margin-bottom:3px}button,select,input{font:inherit;color:inherit;cursor:pointer;border:1px solid #c9d9dc;background:white;border-radius:8px;padding:9px 11px;max-width:100%}input{cursor:text;flex:1;min-width:138px}button:hover{background:#e6f5f2}.stats [aria-current=true]{background:var(--teal);color:white;border-color:var(--teal)}.intro{background:#fff8e8;border-left:3px solid #dda347;padding:11px 14px;margin-bottom:16px;font-size:14px}.filters{margin-bottom:10px;gap:8px}.grid{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:14px;align-items:start}.side,article{border:1px solid var(--line);background:white;border-radius:11px;min-width:0}.side{position:sticky;top:10px;overflow:hidden}.side>.line{padding:10px 13px;background:#f8fafa;justify-content:space-between}#list{overflow:auto;max-height:68vh}#list button{display:block;text-align:left;width:100%;border-radius:0;border:0;border-top:1px solid var(--line);padding:12px 14px;overflow-wrap:anywhere}#list button[aria-current=true]{background:#dff3ee;box-shadow:inset 4px 0 var(--teal)}#list b{color:var(--teal);font:600 13px ui-monospace,monospace;margin-right:8px}#list small{display:block}article{padding:20px;overflow-wrap:anywhere}h2{font-size:21px;margin:8px 0}h3{font-size:15px;margin:18px 0 5px}.tag{background:#e4f5ef;color:var(--teal);padding:3px 8px;border-radius:5px;font-size:13px}.hot{background:#fff0d9;color:#8a4817}.block{background:#f0f5f7;padding:12px;border-radius:6px;margin-top:7px}.block p{font:16px/1.6 Georgia,serif;color:#142e40;margin:4px 0}code,pre{font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer;color:var(--teal)}details{margin:14px 0}footer{padding:20px 0 36px}mark{background:#ffe399}.line.end{justify-content:space-between}@media(max-width:820px){.grid{display:block}.side{position:static;margin-bottom:12px}#list{max-height:235px}.stats button{flex:1 1 100px}article{padding:14px}.filters select{flex:auto}.filters input{flex:1 1 100%}header .wrap{font-size:13px;gap:8px}}
+</style></head><body><header><div class="wrap"><b>FINLEAN</b> NVDA / P0-4c <i></i><a href="dynamic.html">论证图</a><a href="issue_review.csv">下载 CSV ↗</a></div></header>
+<main class="wrap"><h1>研报问题逐条归因</h1><p class="hint">22 个快照 · 21 个报告族 · 130 条待核记录（P） · 135 条论证缺口（G）</p>
+<div class="stats" id="stats"></div><div class="intro">三处可见差异包括两处网页目标价差异和一处日期错位。另有五条记录沿用同一收盘日期。此页按每条记录的主要触发原因归类，不能把记录总数当作独立错误数。已知的 24 处表内条件冲突另见论证图。</div>
+<div class="filters"><select id="kind" aria-label="记录类型"><option value="">候选与缺口</option><option>候选</option><option>缺口</option></select><select id="doc" aria-label="研报"></select><select id="why" aria-label="触发规则"></select><input id="q" type="search" placeholder="搜索编号、原词、判断或金额" aria-label="检索"><button id="reset">重置</button></div>
+<div class="grid"><div class="side"><div class="line"><strong id="count"></strong><small>点选记录查看原文</small></div><div id="list"></div></div><article id="card"></article></div>
+<footer>本页是独立的复核说明。原有候选、论证图及 Lean 回执均保留。缺失类记录展示邻近语境或全文入口，局部片段无法证明全文没有披露。网页中的原文指存档静态文本。</footer></main>
+<script type="application/json" id="records">__RECORDS__</script><script>
+const $=k=>document.getElementById(k),R=JSON.parse($('records').textContent),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]),docs=new Map(R.map(r=>[r.source,r.broker+' · '+r.date+' · '+r.source.slice(0,5)])),cats=['原文可见差异','同一日期问题的衍生记录','自动化候选与校验','系统规则与派生状态','当前材料或口径不足','任务适用性待确认'];
+let active=R.find(x=>x.id===location.hash.slice(1))||R.find(x=>x.id==='G037'),cat='',view=[];
+const options=m=>[...m].map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('');
+$('doc').innerHTML='<option value="">所有报告</option>'+options(docs);
+$('why').innerHTML='<option value="">所有触发规则</option>'+options(new Map(R.map(r=>[r.reason,r.label.split(' · ')[0]])));
+function show(r,scroll=false){
+ active=r;
+ for(const b of $('list').children)b.setAttribute('aria-current',String(b.dataset.id===r?.id));
+ if(!r){$('card').textContent='无匹配项。请更改筛选条件。';return}
+ history.replaceState(null,'','#'+r.id);
+ const body=r.evidence.map(b=>{
+ const t=b.text,k=r.phrase?t.indexOf(r.phrase):-1;
+ const raw=k<0?esc(t):esc(t.slice(0,k))+'<mark>'+esc(r.phrase)+'</mark>'+esc(t.slice(k+r.phrase.length));
+ return '<div class="block"><small>块 '+b.block+' · '+esc(b.location)+'</small><p>'+raw+'</p>'+(r.file?'<a target="_blank" href="'+r.file+'#page='+b.location.split(' ')[0].slice(2)+'">打开原页 ↗</a>':'')+'</div>';
+ }).join('');
+ $('card').innerHTML='<div class="line end"><span class="tag '+(cats.indexOf(r.cause)<2?'hot':'')+'">'+r.id+'　'+r.cause+'</span><small>'+docs.get(r.source)+'</small></div><h2>'+esc(r.label)+'</h2><code>'+r.reason+' · '+r.origin+'</code><h3>判断与处理</h3><p>'+esc(r.note)+'</p><h3>对投资结论的影响</h3><p>'+esc(r.impact)+'</p>'+(r.phrase?'<h3>原候选（可能有误）</h3><code>'+esc(r.phrase)+'</code>':'')+'<h3>存档原文与定位</h3>'+body+'<details><summary>查看原始记录与版本</summary><pre>'+esc(JSON.stringify(JSON.parse(r.raw),null,2))+'</pre><code>'+r.source+'</code><div class="line"><a href="'+r.path+'">原论证图 JSON</a><a href="'+r.document+'">全部原文块</a></div></details><div class="line end"><button data-step="-1">上一条</button><button data-step="1">下一条</button></div>';
+ if(scroll)$('list').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
+}
+function filter(){
+ $('stats').innerHTML=['',...cats].map(k=>'<button data-cat="'+k+'" aria-current="'+(k===cat)+'"><b>'+R.filter(r=>!k||r.cause===k).length+'</b>'+(k||'全部记录')+'</button>').join('');
+ view=R.filter(r=>(!cat||r.cause===cat)&&(!$('kind').value||r.kind===$('kind').value)&&(!$('why').value||r.reason===$('why').value)&&(!$('doc').value||r.source===$('doc').value)&&JSON.stringify(r).toLowerCase().includes($('q').value.trim().toLowerCase()));
+ $('count').textContent=view.length+' 条记录';
+ $('list').innerHTML=view.map(r=>'<button data-id="'+r.id+'"><b>'+r.id+'</b>'+esc(r.label)+'<small>'+docs.get(r.source)+' · '+r.cause+'</small></button>').join('');
+ show(view.includes(active)?active:view[0]);const b=$('list').querySelector('[aria-current=true]');if(b)$('list').scrollTop=b.offsetTop-52
+}
+$('stats').onclick=e=>{let b=e.target.closest('button');if(b){cat=b.dataset.cat;filter()}};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)show(view.find(r=>r.id===b.dataset.id))};
+$('card').onclick=e=>{if(e.target.dataset.step)show(view[(view.indexOf(active)+Number(e.target.dataset.step)+view.length)%view.length],true)};
+for(const k of ['kind','doc','why','q'])$(k).oninput=filter;
+function reset(){cat='';for(const k of ['kind','doc','why','q'])$(k).value='';filter()}
+$('reset').onclick=reset;window.onhashchange=()=>{active=R.find(x=>x.id===location.hash.slice(1));reset()};filter()
+</script></body></html>

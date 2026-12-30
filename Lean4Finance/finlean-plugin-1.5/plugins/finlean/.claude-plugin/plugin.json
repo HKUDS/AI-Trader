@@ -1,0 +1,8 @@
+{
+  "name": "finlean",
+  "version": "1.5.0",
+  "description": "Audit English NVIDIA research and financial models with direct Lean 4 definitions, proof repair and independent source review. Optional legacy DSL.",
+  "author": {
+    "name": "FinLean project"
+  }
+}

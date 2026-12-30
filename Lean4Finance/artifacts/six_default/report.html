@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FinLean · 默认模型对照复测</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f4;color:#18302f;font:15px/1.6 system-ui,"PingFang SC",sans-serif;margin:0}header{background:#112e31;color:#f8f7ef}main,header div{max-width:1420px;margin:auto;padding:24px 4%}h1{font-size:clamp(22px,3vw,34px);margin:5px 0}h2{font-size:19px;margin:3px 0 10px}h3{font-size:15px;margin:12px 0 4px}header small{color:#a8dbcf;letter-spacing:2px}p{margin:6px 0}small,footer{color:#536a67;font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.box,section{border:1px solid #dce3de;background:white;border-radius:9px;padding:16px;min-width:0;overflow-wrap:anywhere}section,nav{margin:16px 0}.grid b{display:block;font-size:26px}.grid span{font-size:14px}nav{display:flex;gap:7px;flex-wrap:wrap}.scroll{overflow:auto}table{border-spacing:0;width:100%;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid #e2e8e4;padding:8px}th{background:#eaf1ee}button{border:1px solid #c7d4d1;background:white;color:#1d4743;font:inherit;padding:7px 13px;border-radius:6px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}button.on,button:hover{background:#156056;color:white}.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;align-items:start}#list{max-height:615px;overflow:auto}#list button{display:block;text-align:left;width:100%;margin-bottom:5px;font-size:14px}.badge{display:inline-block;margin:2px;padding:2px 7px;font-size:12px;border-radius:4px}.yes{background:#d9f2e8;color:#12604a}.no{background:#fceddc;color:#964117}summary,a{cursor:pointer;color:#156056}aside{background:#eff5f2;border-left:3px solid #438375;padding:9px;margin:10px 0}details{margin:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:370px;overflow:auto;font:13px/1.6 Menlo,monospace;background:#183938;color:#e9f3ef;padding:11px;border-radius:5px}#detail{min-height:340px}footer{margin:18px 0}footer p{max-width:1000px}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}#list{max-height:240px}.box,section{padding:10px}main{padding:13px}.grid b{font-size:21px}button{padding:7px 9px}}
+</style><header><div><small>FINLEAN　/　P0-6a · 6b　/　开发复测</small><h1>英伟达研报 · 默认模型对照复测</h1><p>4 份原件 · 140 页 · 固定 48 个主题。使用 Claude Code 默认模型分别评审两批冻结稿。</p></div></header>
+<main><div id="cards" class="grid"></div><section><h2>逐篇对照</h2><div id="summary" class="scroll"></div><small>左侧为上一批封存的 M2.7 输出，右侧为本轮输出。双方均由本轮默认模型复核。主题逐项配对，陈述和数学命题分别生成。</small></section>
+<section><h2>区分生成与评审的影响</h2><div id="control" class="scroll"></div><aside id="conclusion"></aside><small>同一评审指采用相同模型和评价协议，各次均为独立会话。报告已用于开发，单次差异不能作为对新材料的准确率预测。</small></section><nav id="reports"></nav><nav id="tabs"></nav><div class="split"><div id="list"></div><div class="box" id="detail"></div></div>
+<footer><p>评分 F 表示完整支持，P 表示不完整，X 表示实质错误，M 表示遗漏。形式等级 D 表示直接核验，R 表示局部相关，N 表示未表达，B 表示口径不符。三方严格 D 还要求两轮与独立数学复核指向同一条忠实且输入有充分依据的命题。</p>
+<p>本次是同四份旧样本的复测，使用独立 Claude Code 会话，本轮后端为 <span id="backend"></span>。不同轮次的 80 条陈述为各自生成，只有 48 个主题逐项匹配。核验结果只覆盖明示规格。~ 为右侧显示精度的半个末位，不代表全部原始金额联合舍入。</p>
+<details><summary>Lean 内核日志</summary><pre id="log"></pre></details></footer></main>
+<script>
+const d=__SCORES__, $=x=>document.getElementById(x), esc=s=>String(s??'—').replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';'), put=(id,h)=>$(id).innerHTML=h, para=x=>'<p>'+esc(x)+'</p>',label=(x,b)=>'<span class="badge '+(b?'yes':'no')+'">'+esc(x)+'</span>', tag=x=>label(x,x==='F'||x==='D'),det=(name,body)=>'<details><summary>'+esc(name)+'</summary>'+body+'</details>',pre=x=>'<pre>'+esc(x)+'</pre>', evidence=arr=>arr.map(([n,t])=>para('#'+n+'　'+t)).join(''), change=(a,b)=>a+' → '+b
+let c=d.cases[0],tab=0
+const measures=[['陈述两轮忠实','both',80],['语义与引文均通过','joint',80],['主题两轮完整','topics',48],['完整投资论证','complete',4]]
+put('cards',measures.map(([x,key,den])=>'<div class="box"><small>'+x+'</small><b>'+change(d.old[key],d.now[key])+' / '+den+'</b><span>变化 '+((d.now[key]-d.old[key])*100/den).toFixed(1)+' 个百分点</span></div>').join(''))
+const table=(names,rows)=>'<table><tr>'+names.map(n=>'<th>'+esc(n)+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table>'
+put('summary',table(['报告','忠实 / 20','引文 / 20','交集 / 20','完整 / 12','共同确认 D','严格 D','内核 / 提交'],d.cases.concat([{name:'合计',before:d.old,now:d.now}]).map(({name,before:x,now:y})=>[name,...['both','loc','joint','topics','confirmed','strict'].map(k=>change(x[k],y[k])),change(x.kernel+'/'+x.tests,y.kernel+'/'+y.tests)])))
+put('control',table(['生成 · 评审','语义及证据 / 80','完整 / 48','数学评审 D','二次确认 D','严格 D','三审忠实 / 核验','输入也充分 / 核验','整篇 / 4'],[d.initial,d.old,d.now].map((x,i)=>[['旧稿 · 旧评审','旧稿 · 本轮评审','新稿 · 本轮评审'][i],x.joint,x.topics,x.direct,x.confirmed,x.strict,x.aligned+'/'+x.kernel,x.grounded+'/'+x.kernel,x.complete])))
+$('backend').textContent=d.backend
+$('conclusion').textContent='固定主题中 '+d.gain+' 项新增完整，'+d.loss+' 项失去完整支持。本次 '+d.now.kernel+' 条命题由 Lean 核验，'+d.now.proved+' 条正向成立，'+d.now.refuted+' 条被反证。反证只针对具体算式和已绑定输入。'
+$('log').textContent=d.log
+function buttons(id,labels,cur){put(id,labels.map((t,i)=>'<button data-i="'+i+'" class="'+(cur===i?'on':'')+'">'+esc(t)+'</button>').join(''))}
+function note(r){return '<p>'+tag(r[0])+esc(r.at(-1))+'</p>'}
+function show(j){
+ const t=c.topics[j],r=c.rows[j],f=Object.values(c.goals)[j]
+ let h=''
+ if(tab===0){
+ h='<h2>'+t.id+' · '+esc(t.topic)+'</h2>'+label(t.change,t.current)+'　参考页 '+t.page+para('语义完整　'+change(t.old?'通过':'未通过',t.current?'通过':'未通过'))+'<h3>两轮全文评审</h3>'+note(t.a.slice(1))+note(t.b.slice(1))+'<h3>数学覆盖</h3>'+para('数学评审　'+change(t.prior.math[1],t.math[1]))+label(t.confirmed?'二次确认 D':'未共同确认 D',t.confirmed)+label(t.strict?'三方严格 D':'未达三方严格 D',t.strict)+para(t.math.at(-1))
+ h+=det('同一评审模型对旧稿的判断',note(t.prior.a.slice(1))+note(t.prior.b.slice(1))+para(t.prior.math.at(-1)))
+ for(const id of new Set(t.a[2].concat(t.b[2]))){let x=c.rows[+id-1];if(x)h+=det('陈述 '+id+' · '+x.kind,para(x.claim)+evidence(x.citations))}
+ for(const id of t.math[2])h+=det(id,para(c.goals[id].meaning)+pre(c.goals[id].statement))
+ }else if(tab===1){
+ h='<h2>陈述 '+r.id+' · '+esc(r.kind)+'</h2>'+para(r.claim)+'<aside>'+esc(r.limit||'未列其他限定')+'</aside>'+para('作者登记的上游陈述　'+(r.parents.join('、')||'无'))+para('同主题且共享数字块的候选公式　'+(d.residual.trace.find(x=>x.k===c.key&&x.row===r.id).pairedCandidates.join(', ')||'无'))+'<small>共享来源仅用于检索，不授予直接核验状态。</small><h3>全文语义 A、B 与引文复核</h3>'+[r.a,r.b,r.loc].map(note).join('')+'<h3>原文编号与片段</h3>'+evidence(r.citations)
+ }else if(tab===2){
+ h='<h2>'+esc(f.id)+'</h2>'+label(f.direction==='prove'?'原式成立':'原式被反证',f.direction==='prove')+label(f.aligned?'三审认可语义':'语义有保留',f.aligned)+label(f.anchored?'输入引文充分':'输入引文待核',f.anchored)+para(f.meaning)+pre(f.expr)+para('左式 '+f.lhs+'　右式 '+f.rhs+'　容差 '+f.tolerance)+'<aside>'+esc(f.limits)+'</aside>'+[f.a,f.b,f.formal].map(note).join('')+det('实际 Lean 命题',pre(d.theorems[c.key+'.'+(f.direction==='prove'?'verify_':'reject_')+f.id]))
+ for(const name of f.depends.concat(f.against)){let x=c.inputs[name];h+=det(name+' · '+x.label+' · '+x.token+' '+x.unit,para(x.period+' · '+x.role)+para(x.normalization||x.match||'原文直接绑定')+note(c.inputChecks[name])+evidence(x.context))}
+ }else h='<h2>未闭合环节</h2>'+c.notes.map(para).join('')+'<h3>被阻断的输入和命题</h3>'+pre(Object.keys(c.blocked).length?JSON.stringify(c.blocked,null,2):'无')+'<h3>依赖与格式诊断</h3>'+pre(c.formatNotes.join('\n')||'无')+det('原始解读与数值模型声明的缺口',pre(JSON.stringify(c.gaps,null,2)))+'<h3>封存后独立追问 · 未计入成绩</h3>'+d.residual.candidates.filter(x=>x.k===c.key).map(x=>det('块 '+x.block+' · '+(x.match?'引文定位成功':'待定位'),para(x.reason)+para(x.anchor)+'<small>候选意见仅供核查。引文匹配不证明意见成立。</small>')).join('')
+ put('detail',h+'<p><a target="_blank" rel="noopener" href="'+esc(c.url)+'">阅读英文原件 ↗</a></p>')
+ Array.from($('list').children).forEach((b,i)=>b.classList.toggle('on',i===j))
+}
+function render(){
+ buttons('reports',d.cases.map(x=>x.name),d.cases.indexOf(c));buttons('tabs',['12 个主题','20 条陈述','Lean 与来源','缺口及阻断'],tab)
+ const a=[c.topics.map(x=>x.id+'　'+x.topic+'　·　'+x.change),c.rows.map(x=>x.id+'　'+x.claim.slice(0,30)+'…'),Object.values(c.goals).map(x=>(x.direction==='prove'?'✓ ':'¬ ')+x.id),['缺口及阻断']]
+ buttons('list',a[tab],0);$('list').scrollTop=0;show(0)
+}
+function on(id,f){$(id).onclick=x=>{if(x.target.tagName==='BUTTON')f(+x.target.dataset.i)}}
+on('reports',j=>{c=d.cases[j];render()});on('tabs',j=>{tab=j;render()});on('list',show);render()
+</script></html>

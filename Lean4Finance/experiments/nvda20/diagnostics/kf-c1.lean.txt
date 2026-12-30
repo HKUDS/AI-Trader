@@ -1,0 +1,62 @@
+import Std
+
+-- 单位: 美分。页2: FY2025 收入 215.9B; 页2/页3 分部占比与增速
+def rev25 : Nat := 21590000000000
+def cn25 : Nat := 19344640000000
+def gr25 : Nat := 2245360000000
+def cn26 : Nat := 29016960000000
+def gr26 : Nat := 2694432000000
+def cn32 : Nat := 148292915097600
+def gr32 : Nat := 4744659336416
+def tot26 : Nat := 31711392000000
+def tot32 : Nat := 153037574434016
+
+-- 页3: C&N +50%/+20%(2026E) 复现页2的 317.2B
+theorem rev26 : cn25 * 150 / 100 + gr25 * 120 / 100 = tot26 := by decide
+theorem cn32_path : cn25 * 150 / 100 * 150 / 100 * 140 / 100 * 130 / 100
+    * 130 / 100 * 120 / 100 * 120 / 100 = cn32 := by decide
+theorem gr32_path : gr25 * 120 / 100 * 120 / 100 * 110 / 100 * 110 / 100
+    * 110 / 100 * 105 / 100 * 105 / 100 = gr32 := by decide
+theorem tot32_ok : cn32 + gr32 = tot32 := by decide
+-- 页1 的 91.5% 与页2 的 97.0%: 后者为 96.90% 的舍入
+theorem share26_915 : tot26 * 915 ≤ cn26 * 1000 ∧ cn26 * 1000 ≤ tot26 * 916 := by decide
+theorem share32_969 : tot32 * 968 ≤ cn32 * 1000 ∧ cn32 * 1000 ≤ tot32 * 969 := by decide
+
+-- 一般结论(交叉相乘): A 增速 ≥ B 增速 ⇒ A 占比不降
+theorem share_monotone (A B a b : Nat) (h : b ≤ a) :
+    A * B * (1 + b) ≤ A * B * (1 + a) := Nat.mul_le_mul (Nat.le_refl _) (by omega)
+-- 一般结论: EPS 下降且股数不变 ⇒ 净利润下降
+theorem ni_falls (e1 e2 s : Nat) (h : e2 < e1) : e2 * s < e1 * s :=
+  Nat.mul_lt_mul h (Nat.le_refl s)
+
+-- 页1: 正文价 208.21 vs Price Data 201.54; DCF 206.92; 目标 195-215
+theorem price_conflict : 20154 < 20692 ∧ 20692 < 20821 := by decide
+theorem dcf_is_62bp : 129 * 10000 < 62 * 20821 ∧ 62 * 20821 < 130 * 10000 := by decide
+theorem mid_not_62bp : 20500 < 20821 ∧ 20154 < 20500 := by decide
+-- 页2: 另一"内在价值"190.75 落在目标区间之下
+theorem second_value_below_range : 19075 < 19500 := by decide
+
+-- 页1: 成本 186.50, "9年 10.95% 总回报"
+theorem cum_1095 : 1094 * 18650 < 2042 * 10000 ∧ 2042 * 10000 ≤ 1095 * 18650 := by decide
+theorem cagr_1_1_to_1_2 : 1011^9 * 18650 < 20692 * 1000^9
+    ∧ 20692 * 1000^9 < 1012^9 * 18650 := by decide
+
+-- 单位 0.01B。页3: ROIC 342.1%, NOPLAT率 58.4%; 页4: IC 38.4B, "周转约3.0x"
+theorem turnover_5_to_6 : 5 * 3840 < 21590 ∧ 21590 < 6 * 3840 := by decide
+theorem roic3x_too_low : 584 * 3 < 3421 := by decide
+theorem ic3x_mismatch : 3 * 3840 < 21590 := by decide
+-- 页4: "每1美元NOPLAT需8.5美分资本" vs IC 38.4→320.9B, 收入 215.9→1530.4B
+theorem capint_not_85 : 85 * (153038 - 21590) < (32090 - 3840) * 1000 := by decide
+-- 页3: 终值ROIC 279.2% > 2026E 257.7%; 终值NOPLAT率 ≥ FY2025 的 58.4%
+theorem terminal_roic_up : 2577 < 2792 := by decide
+theorem terminal_margin_no_norm : 584 * 153038 ≤ 2792 * 32090 := by decide
+
+-- 页2 EPS表(美分)与其增速行; 页1 股数 24.3B; 收入($M)由页3增速推出
+theorem eps28_decline_vs_88pct : 823 * 100 < 828 * 188 := by decide
+theorem eps27_growth_not_117 : 828 * 100 < 490 * 217 := by decide
+theorem margin27_43 : 430 * 467588 ≤ 201204 * 1000 := by decide
+theorem margin28_31 : 199989 * 1000 < 310 * 644923 := by decide
+-- 页1 TTM净利率 55.6%: 与 EPS 4.90 匹配的是 215.9B 而非 317.2B
+theorem eps26_pairs_2159 : 119070 * 1000 ≤ 556 * 215900
+    ∧ 556 * 215900 ≤ 119070 * 1000 + 215900 * 10 := by decide
+theorem eps26_not_3172 : 119070 * 1000 + 317114 * 150 < 556 * 317114 := by decide

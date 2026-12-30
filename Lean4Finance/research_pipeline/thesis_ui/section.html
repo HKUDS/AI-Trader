@@ -1,0 +1,35 @@
+<section id="thesis" hidden>
+  <div class="p0-lead"><div><small>FINLEAN / NVIDIA</small><h2>业务机制与情景压力测试</h2></div><a href="verification/thesis_result.json">验证记录</a></div>
+  <p>此页允许修改估值倍数等原始前提。情景翻转不构成对研报的反驳。只使用对应快照中的英文报告，压力参数均为构造值。所有展示数值取自 Lean 和精确分数程序逐点核对后的结果。</p>
+  <div id="p0Totals"></div>
+  <div id="p0Cases" role="group" aria-label="选择 P0 报告"></div>
+  <div class="p0-panel">
+    <div id="p0Title"></div>
+    <div id="p0Mechanism"></div>
+    <details class="p0-details"><summary>核对原文口径、补充假设和缺失输入</summary><div id="p0Limits"></div></details>
+    <div id="p0Criterion"></div>
+    <div id="p0Links"></div>
+    <div id="p0Policy"></div>
+  </div>
+  <div class="p0-panel">
+    <h3>反例搜索</h3>
+    <div id="p0Counts"></div>
+    <div id="p0Presets" role="group" aria-label="压力情景">
+      <button data-preset="reference">基准</button>
+      <button data-preset="nearest">最少参数改动</button>
+      <button data-preset="matched">收入、利润相同</button>
+      <button data-preset="joint">联合冲击</button>
+      <button data-preset="reportWitness">报告目标比较</button>
+    </div>
+    <div id="p0Selectors"></div>
+    <div id="p0Outcome" aria-live="polite"></div>
+    <div id="p0Trace"></div>
+    <div id="p0Subset"></div>
+    <details class="p0-details"><summary>查看网格、筛选规则和精确值</summary>
+      <p>保留报告的收入与利润变化方向。按改动轴数、各档位从 0 起的序号之和、序号元组依次排序。最少改动只限当前有限网格，档位顺序不代表经济距离。联合冲击要求移除任意一项或多项后，剩余组合都符合方向约束，且判断恢复为基准。不同类别可重叠。</p>
+      <p>图中“翻转”指严格判断的真假发生变化。恰好等于主门槛时不通过。报告目标比较另用大于或等于。没有对网格赋予概率。</p>
+      <div id="p0Exact"></div>
+    </details>
+  </div>
+  <p class="note">两份 DBS 用原文大盘股 12 个月 BUY 数值条件，分别采用股息代理和零股息情景。四份 Phillip 只取得公开正文，实际评级标准和参考价不足，结果保留为未知。模型没有复现分析师完整估值底稿，也没有验证业务假设在现实中成立。</p>
+</section>

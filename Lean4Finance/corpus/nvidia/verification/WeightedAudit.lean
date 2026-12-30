@@ -1,0 +1,15 @@
+module
+import ReportModels.EndWeightCase
+#print axioms ReportModels.EndWeightCase.base_left_value
+#print axioms ReportModels.EndWeightCase.base_right_value
+#print axioms ReportModels.EndWeightCase.base_total_value
+#print axioms ReportModels.EndWeightCase.aggregate_ntm_value
+#print axioms ReportModels.EndWeightCase.aggregate_stm_value
+#print axioms ReportModels.EndWeightCase.two_window_growth_value
+#print axioms ReportModels.EndWeightCase.inferred_base_share_value
+#print axioms ReportModels.EndWeightCase.wrong_start_weight_diagnostic_value
+#print axioms ReportModels.EndWeightCase.shares_partition
+#print axioms ReportModels.EndWeightCase.endpoint_mix_is_not_start_mix
+#print axioms ResearchCore.WeightedGrowth.reconstructed_end_total
+#print axioms ResearchCore.WeightedGrowth.fromEnd_sound
+#print axioms ResearchCore.WeightedGrowth.growth_minus_one_rejected

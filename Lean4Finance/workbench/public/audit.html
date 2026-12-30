@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>FinLean · 全局审计</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="assets/brand.svg"><link rel="stylesheet" href="audit.css"><script type="module" src="audit.js"></script></head>
+<body><header><a href="./"><img src="assets/brand.svg" width="26" alt=""> FinLean</a><span> / </span><strong>全局审计</strong><select id="cases" aria-label="研报"></select><button id="bench">实验对照</button><button id="download">导出证据</button><button id="upload">旧版 DSL 导入</button><button id="direct" class="primary">原生 Lean</button></header>
+<section id="state" hidden></section>
+<div id="overview"></div><nav id="tabs"></nav>
+<main><section id="list"><div class="bar"><input type="search" placeholder="搜索证据、命题或变量…" id="query"><span id="number"></span></div><section id="rows"></section></section>
+<section id="detail"></section>
+<section id="evidence"><div class="bar"><b>原始证据</b><div id="controls"></div></div><div id="paper"></div></section></main>
+<dialog id="dialog"><button id="close">关闭</button><article id="content"></article></dialog>
+</body></html>

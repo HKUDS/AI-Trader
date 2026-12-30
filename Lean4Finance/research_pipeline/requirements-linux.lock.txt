@@ -1,0 +1,10 @@
+cffi==2.1.1
+charset-normalizer==3.5.3
+cryptography==51.0.1
+lxml==6.1.1
+pdfminer.six==20251230
+pdfplumber==0.11.9
+pillow==13.0.0
+pycparser==3.12
+pypdfium2==5.15.2
+reportlab==4.4.9

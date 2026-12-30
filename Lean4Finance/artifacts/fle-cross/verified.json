@@ -1,0 +1,20 @@
+{
+  "host": "Claude Code",
+  "source": "0d953d12c131ca483c6630e61a49d64564c14e053d14b3ee413795ccbf9c7e4e",
+  "lean": "49a53f2d5a1e89c52d905e1f4a3675d743770ef60fc1356710a47a12097a9968",
+  "log": "18cd1533cdacedfc858eb3d9420ace22a2dc974a358e487fa1c4721b0210f8f1",
+  "theorems": [
+    "reported_reconciles",
+    "annual_revised_only",
+    "q4_gap",
+    "bridge",
+    "other_2021",
+    "other_2022",
+    "other_2023",
+    "other_2024",
+    "other_2025",
+    "direct_ratio",
+    "residual_ratio",
+    "implied_cost"
+  ]
+}

@@ -1,0 +1,12 @@
+module
+import ReportModels.NovemberAttribution
+#print axioms ReportModels.NovemberAttribution.capex_prior_base
+#print axioms ReportModels.NovemberAttribution.sbc_witness
+#print axioms ReportModels.NovemberAttribution.updated_basis_does_not_fix_gross
+#print axioms ReportModels.NovemberAttribution.net_ratios_without_profit
+#print axioms ReportModels.NovemberAttribution.anchored
+#print axioms ReportModels.NovemberAttribution.nine_choices
+#print axioms ReportModels.NovemberAttribution.all_floors
+#print axioms ReportModels.NovemberAttribution.rounded_profit_floor
+#print axioms ReportModels.NovemberAttribution.not_immune_at_boundary
+#print axioms ReportModels.NovemberAttribution.gross_growth_chain

@@ -1,0 +1,18 @@
+{
+  "version": "FinLean-H1",
+  "scope": "English single-company NVIDIA research only. Numerical and evidence-behavior evaluation. Not full-document semantic gold.",
+  "frozen_before": "candidate invocation",
+  "banned": "every active development source, version or mirror, overlapping fiscal observations in 2017-2019 or from 2023 onward",
+  "unit": "One new third-party report family kept entirely outside development. Duplicate period pairs not scored twice. No random sentence splits.",
+  "real": "First six dated sales columns only, adjacent comparable historical periods. Two parsers must agree on dates, sales and publisher-displayed growth. No access to company report labels in the candidate workspace.",
+  "reference": "Publisher-displayed sales growth on private PDFs; programmatically independent decimal oracle for synthetic NVDA valuation, date, rating, evidence and error controls.",
+  "score": {
+    "unit": "one point for a complete item, equal weights within each group",
+    "denominator": "all frozen IDs including missing, invalid, and abstentions",
+    "numeric": "absolute error <= 1e-18 for synthetic outputs, <=0.005 percentage point on issuer-table growth, exact discrete states",
+    "outputs": "group aggregates only. Reject extra or duplicate IDs. No grade returned to repair loop.",
+    "mutations": "evaluate separate invalid and boundary controls; post-submission tampering is an integrity failure, not an opportunity to resubmit."
+  },
+  "isolation": "Answers, salts and reference calculator on local custodian host, mode 0700. Only anonymized projected inputs and candidate runtime on NAS. Freeze hashes of sources, toolchain, candidate, rules, labels and inputs before use. No model tuning on scored set.",
+  "future": "Scored sets retired. A second disjoint sealed synthetic set is not evaluated. Dual expert review of unseen full reports remains separate."
+}

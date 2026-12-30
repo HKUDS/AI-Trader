@@ -1,0 +1,49 @@
+﻿报告,编号,主题,封存完整,旧稿复评完整,新稿完整,封存D,旧稿复评D,新稿D,封存严格D,复评严格D,新稿严格D,理由
+ABCG Research,1,核心业务驱动,False,False,True,False,False,False,False,False,False,无目标检验数据中心引擎或Blackwell需求驱动
+ABCG Research,2,竞争优势与机制,True,True,True,False,False,False,False,False,False,无目标涉及CUDA生态黏性或竞争壁垒
+ABCG Research,3,收入预测与依据,False,False,True,False,False,True,False,False,True,以表内收入直接核对70%增速与2214亿，方向一致
+ABCG Research,4,盈利或利润率,False,False,True,False,False,True,False,False,True,直接检验60%与55%利润率下限及62.4%实际利润率
+ABCG Research,5,现金流或资本需求,True,False,True,False,False,False,False,False,False,以2025A现金减长债直接核验近350亿净现金说法并证伪
+ABCG Research,6,估值方法与取舍,True,True,True,False,False,False,False,False,False,只核分项倍数与价格，未验混合权重及溢价理由
+ABCG Research,7,核心估值参数,True,True,True,False,False,True,False,False,True,直接核对两处WACC差异，终值与折现均不吻合
+ABCG Research,8,参数到估值的传导,True,False,True,False,False,False,False,False,False,分项每股价值已核，综合178及权重未检验
+ABCG Research,9,目标价与时间口径,True,True,True,False,False,False,False,False,False,178仅作输入未独立推导，12个月与YE26口径未检
+ABCG Research,10,参考价与回报,True,True,True,True,True,True,True,True,True,以141.97直接核算25.4%上行空间，方向与幅度吻合
+ABCG Research,11,评级及其理由,True,False,True,False,False,False,False,False,False,无评级规则检验，上行空间不能证明Buy或Overweight
+ABCG Research,12,风险与制约,True,True,True,False,False,False,False,False,False,无目标涉及客户集中、供应、竞争或执行风险
+Henry Fund,1,核心业务驱动,True,True,True,False,False,False,False,False,False,仅核分部可加与单年增速，未验证DC十年23.85%及出口管制前提
+Henry Fund,2,竞争优势与机制,False,True,True,False,False,False,False,False,False,无任何目标涉及CUDA、600万开发者或切换成本护城河机制
+Henry Fund,3,收入预测与依据,False,False,True,False,False,False,False,False,False,只核单年增速与分部加总，未验证23.41%十年CAGR及高于街面
+Henry Fund,4,盈利或利润率,False,True,True,False,False,False,False,False,False,直接确认2025年55.85%与2026年降至41.50%的方向及构成
+Henry Fund,5,现金流或资本需求,False,False,True,False,False,False,False,False,False,仅触及资本开支金额与FCF定义，未验证11亿至34亿及近60亿判断
+Henry Fund,6,估值方法与取舍,True,True,True,False,False,False,False,False,False,只核相对估值数值，未论证DCF优先与弃用相对估值的理由
+Henry Fund,7,核心估值参数,True,True,True,False,False,True,False,False,True,以实际市值权重与成本项直接复现WACC 13.93%，方向一致
+Henry Fund,8,参数到估值的传导,True,False,True,True,True,False,True,True,False,每股除法成立，但折现、终值与股权桥接在打印精度下均被否定
+Henry Fund,9,目标价与时间口径,True,True,True,False,False,False,False,False,False,目标价作为输入仅核取整与滚动比例，未独立生成且无实现期限
+Henry Fund,10,参考价与回报,True,True,True,False,False,True,False,False,True,以101.49及101两参考价直接复现约50%上行，方向与幅度匹配
+Henry Fund,11,评级及其理由,False,False,True,False,False,False,False,False,False,仅得上行幅度，无明示评级规则，买入理由未被检验
+Henry Fund,12,风险与制约,True,True,True,False,False,False,False,False,False,无目标涉及24.5倍市销、44倍市盈率、倍数压缩或自研芯片与台海风险
+Krause Fund 课程报告,1,核心业务驱动,True,True,True,False,False,False,False,False,False,仅证年度增速，未及季度56%与Blackwell归因
+Krause Fund 课程报告,2,竞争优势与机制,True,True,True,False,False,False,False,False,False,无目标涉及转换成本或护城河机制
+Krause Fund 课程报告,3,收入预测与依据,True,False,True,False,False,False,False,False,False,仅证2026年增速，未验三年80%至59%区间
+Krause Fund 课程报告,4,盈利或利润率,True,True,True,False,False,False,False,False,False,仅验年度70.47%，未及Q3的73.5%指引
+Krause Fund 课程报告,5,现金流或资本需求,True,True,True,False,False,False,False,False,False,只验现金余额滚动，未及经营现金流与资本开支
+Krause Fund 课程报告,6,估值方法与取舍,True,True,True,False,False,False,False,False,False,各方法内部算术部分验证，未证取舍与权重
+Krause Fund 课程报告,7,核心估值参数,True,True,True,True,True,True,True,True,True,WACC与税后债务成本直接成立，股权成本差0.01点
+Krause Fund 课程报告,8,参数到估值的传导,True,True,True,False,False,False,False,False,False,检验终值与价格桥接，未证WACC敏感性最大
+Krause Fund 课程报告,9,目标价与时间口径,True,True,True,False,False,False,False,False,False,目标价仅作输入比对，未独立导出且时间桥接失败
+Krause Fund 课程报告,10,参考价与回报,True,True,True,True,True,True,True,True,True,首页182.18至198.22的8.8%上行直接成立
+Krause Fund 课程报告,11,评级及其理由,True,True,False,False,False,False,False,False,False,仅有上行幅度，无评级门槛与逻辑对应
+Krause Fund 课程报告,12,风险与制约,True,True,True,False,False,False,False,False,False,无目标涉及估值泡沫、竞争或供应链风险
+6Σ Research,1,核心业务驱动,False,False,False,False,False,False,False,False,False,仅检验平均TAM增速，未验证2400亿云资本开支或结构性判断
+6Σ Research,2,竞争优势与机制,False,False,True,False,False,False,False,False,False,只量化专利IP价值，未检验CUDA开发者网络效应机制
+6Σ Research,3,收入预测与依据,False,False,True,False,False,False,False,False,False,核实年度增速与共识差，未检验2H26环比50%及资本开支依据
+6Σ Research,4,盈利或利润率,False,False,True,False,False,False,False,False,False,仅FY26F全年利润口径，未检验1Q26已实现的78%毛利率与94%增长
+6Σ Research,5,现金流或资本需求,True,False,True,False,False,False,False,False,False,检验FY26F自由现金流口径异常，未涉及FY27F 2990亿弹药结论
+6Σ Research,6,估值方法与取舍,True,True,True,False,False,False,False,False,False,只覆盖增长与利润率分量，未验证Rule 95合成、FCF收益率与ROAE
+6Σ Research,7,核心估值参数,True,True,True,False,False,False,False,False,False,没有任何目标检验或推导0.8倍退出PEG参数
+6Σ Research,8,参数到估值的传导,False,False,True,False,False,False,False,False,False,无PEG由0.52扩至0.8进而得223的传导，目标价被预设
+6Σ Research,9,目标价与时间口径,True,True,True,False,False,False,False,False,False,仅审计218与144、223与143.85配对，未推导目标价或251修订
+6Σ Research,10,参考价与回报,True,True,True,False,False,True,False,False,True,以匹配输入直接检验打印价与上行幅度配对及方向
+6Σ Research,11,评级及其理由,False,False,True,False,False,False,False,False,False,仅算术上行，无评级规则与三要素论证，不足以支撑买入
+6Σ Research,12,风险与制约,True,True,True,False,False,False,False,False,False,未涉及出口限制、自研芯片、封装产能、集中度或继任风险

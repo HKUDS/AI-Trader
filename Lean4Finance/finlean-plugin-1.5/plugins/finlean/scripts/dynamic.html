@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FinLean · 研报论证与核验</title><link rel="icon" href="data:,"><style>
+:root{font:15px/1.58 system-ui,"PingFang SC",sans-serif;color:#21394b;background:#f2f5f5;--accent:#00695f;--line:#dfe7e8}*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}header{background:#122e3d;color:white}.wrap{width:94%;max-width:1240px;margin:auto}header .wrap,.line,nav,.stats{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header .wrap{padding:13px 0}header b{letter-spacing:2px}header a{margin-left:auto;color:#bceade}a,button{color:var(--accent);cursor:pointer}a{text-decoration:none}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;margin-top:14px}h2{font-size:18px;margin:6px 0}h3{font-size:16px;margin:14px 0 5px}small,.fine,footer{font-size:13px;color:#587182}select,input,button{font:inherit;border-radius:6px;max-width:100%;border:1px solid #c9d7dc;background:white;padding:7px 11px}select{min-width:220px}input{min-width:170px}.line{justify-content:space-between;margin:12px 0}button:hover{background:#effaf6}button[aria-current=true]{background:var(--accent);color:#fff;border-color:var(--accent)}.stats{gap:10px}.stats div,.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.stats div{padding:10px 18px;flex:auto}.stats strong{font-size:23px;margin-right:10px;font-variant-numeric:tabular-nums}.stats span{font-size:13px;color:#547081}nav{gap:6px;margin:18px 0}nav button{border:0}.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}aside{position:sticky;top:10px;max-height:85vh;overflow:auto}.item{border-top:1px solid var(--line);padding:11px 0;overflow-wrap:anywhere}button.item{display:block;width:100%;border:0;border-top:1px solid var(--line);text-align:left;border-radius:0;padding:10px}.item p{margin:4px 0}.item strong{font-size:15px}.warn,.tag{display:inline-block;font-size:12px;padding:2px 7px;background:#fff1d7;color:#864e12;border-radius:4px}.tag{background:#e5f4ef;color:#086054}.note{padding:12px;border-left:3px solid #ddb058;background:#fff9ed;font-size:14px;margin:12px 0}code,pre{font:12px/1.65 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre{background:#112e3c;color:#c5f3e5;padding:14px;border-radius:8px}.excerpt{padding:9px 12px;border-left:3px solid #7fc6b9;margin:8px 0;background:#f1f7f6;font-family:Georgia,serif;overflow-wrap:anywhere}mark{background:#ffe29d}summary{cursor:pointer}footer{margin:15px 0 38px}.panel{overflow-wrap:anywhere}.stage{padding:8px;border-left:2px solid #81b4ae;margin:5px 0}.stage b{margin-right:12px}.flow{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}details{margin-top:6px}@media(max-width:800px){.grid{display:block}aside{position:static;max-height:none;margin-top:14px}.stats div{flex:1 1 42%;padding:6px 12px}.line{gap:6px}nav button{font-size:14px;padding:6px 8px}}
+</style></head><body><header><div class="wrap"><b>FINLEAN</b> NVDA　/　1.2 / Claude Code <a id="back" hidden href="ontology.html">金融本体 ↗</a></div></header>
+<main class="wrap"><div class="line"><div><h1>研报论证与核验</h1><p id="overview" class="fine"></p></div><select id="report" aria-label="报告日期与券商"></select></div>
+<div class="stats" id="stats"></div><div class="note" id="warning"></div><nav id="tabs"></nav>
+<div class="grid"><section class="panel"><div class="line"><h2 id="section"></h2><input type="search" id="query" aria-label="过滤记录" placeholder="搜索原词或 ID"></div><div id="list"></div></section>
+<aside class="panel" id="detail"></aside></div><footer>条件计算和原文解释分开记录。页面展示可定位的候选及核验范围，不评估未来投资收益。<span id="links"></span></footer></main>
+<script type="application/json" id="data">__DATA__</script><script>
+const $=k=>document.getElementById(k),D=JSON.parse($('data').textContent),P=D.programs.sort((a,b)=>b.date.localeCompare(a.date)),by=Object.fromEntries(P.map(p=>[p.source,p])),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]),num=s=>{if(s==null)return '';const [a,b=1]=s.split('/');return (a/b).toLocaleString('en-US',{maximumFractionDigits:5})},tag=(t,b=false)=>'<span class="'+(b?'warn':'tag')+'">'+esc(t)+'</span>',code=t=>'<code>'+esc(t)+'</code>',p=t=>'<p>'+esc(t)+'</p>';
+const labels={chain:'审计问题',graph:'论证依赖',observations:'原文观测',calls:'算子与 Lean',controls:'表格勾稽',rules:'评级条件',pending:'待核与缺证',bridges:'报告间对照'},stages={business:'业务机制',revenue:'收入',profit:'利润',cash:'现金流',valuation:'估值',target:'目标价',rating:'评级'};
+const why={missing_issuer_policy:'原文未给出适用的评级政策',missing_admissible_quote:'缺同口径有效股价',missing_unambiguous_target:'未确认唯一目标价',target_conflict:'目标价冲突',sidebar_conflict:'侧栏与正文目标价不同',need_independent_per_share_base:'缺独立的每股估值基础',missing_discounted_cashflow_inputs:'现金流折现缺少参数',no_attested_method:'估值方法未确认',no_disclosure:'缺可用披露',qualitative_drivers_do_not_identify_amounts:'定性因素不能确定金额',independent_target_not_established:'尚不能独立推出目标价',unregistered:'待登记',ambiguous_or_derived:'含义待核',quote_mismatch:'引文未按原样命中',target_context:'目标价语境不成立',later_than_title:'行情晚于标题日期',span_ambiguous:'重复片段',excluded:'超过截止日或日期未明',protocol:'候选格式待核',peg_context:'估值倍数用途未确认'};
+let f=P[0],tab='chain',rows=[];
+const reportName=x=>x.publisher+' · '+x.date+' · '+x.source.slice(0,6);
+$('report').innerHTML=P.map(x=>'<option value="'+x.source+'">'+esc(reportName(x))+'</option>').join('');
+$('overview').textContent=P.length+' 份原件或快照 · '+new Set(Object.values(D.joint.families)).size+' 个报告族 · '+Object.keys(D.proofs).length+' 条 Lean 核验';
+if(D.archive&&!P[0].questions){$('back').hidden=false;$('links').innerHTML='　<a href="dynamic/receipt.json">回执</a>　<a href="dynamic/Replay.lean">Lean</a>　<a href="dynamic/index.json">覆盖清单</a>'}
+function source(x,n){
+ if(n?.anchors)return '<div class="item">'+tag(n.role)+' '+code(n.id+' · '+n.concept)+' '+(n.registered?'':tag('局部概念',true))+' '+(n.available?'':tag('时点排除',true))+p([n.entity,n.period,n.qualifier,n.asOf].join(' · '))+n.anchors.map(a=>{
+  const b=D.docs[x.source].blocks[a.block],t=Array.from(b.text),[l,r]=a.span;
+  return '<div class="excerpt">'+esc(t.slice(0,l).join(''))+'<mark>'+esc(t.slice(l,r).join(''))+'</mark>'+esc(t.slice(r).join(''))+'</div>'+code('块 '+a.block+' · '+(b.loc.xpath||'p.'+b.loc.page+' · '+b.loc.bbox.join(', ')))
+ }).join('')+'</div>';
+
+ if(!n)return '';
+ if(n.origin==='calculation'){const c=x.calls.find(z=>z.id===n.id);return '<h3>'+esc(c.op)+'　'+num(n.value)+'</h3>'+c.inputs.map(i=>source(x,x.nodes[i])).join('')}
+ const b=D.docs[x.source].blocks[n.block],t=b.text,[a,e]=n.span;
+ const link=D.archive&&b.loc.page?'<a target="_blank" href="raw/'+x.source+'.pdf#page='+b.loc.page+'">打开 PDF ↗</a>':'';
+ return '<div class="item">'+tag(n.role)+' '+code(n.concept)+'<p>'+esc(n.period)+'　'+esc(n.qualifier)+'　'+esc(n.asOf)+'</p><div class="excerpt">'+esc(t.slice(0,a))+'<mark>'+esc(t.slice(a,e))+'</mark>'+esc(t.slice(e))+'</div>'+code(b.loc.xpath||'p.'+b.loc.page+' · '+b.loc.bbox.join(', '))+' '+link+'<p>'+esc(n.refs.map(i=>D.docs[x.source].blocks[i].text).join(' · '))+'</p></div>'
+}
+function proof(k,report=f){
+ const q=D.proofs[report?'r'+report.source.slice(0,16)+'_'+k:k];return q?'<h3>Lean · L'+q.line+'</h3><pre>'+esc(D.lean.split('\n').slice(q.line-1,q.line+1).join('\n'))+'</pre>':''
+}
+function update(){
+ const totals=f.questions?[[f.questions.length,'自定问题'],[f.host.length,'已定位证据'],[f.calls.length,'计算'],[f.pending.length,'程序待核'],[f.gaps.length,'解读者列出的缺证']]:[[f.host.length,'锚定候选'],[f.calls.length,'计算'],[f.controls.length,'表格关系'],[f.pending.length+f.gaps.length,'待核与缺证']];
+ $('stats').innerHTML=totals.map(([v,t])=>'<div><strong>'+v+'</strong><span>'+t+'</span></div>').join('');
+ $('warning').textContent=f.questions?('审计范围　'+f.scope+'　｜　解读由 Claude Code 提出，Lean 只核验列出的命题。'+(f.cutoff?' 截止 '+f.cutoff:'')+(f.pending.some(x=>x.reason==='post_title_price')?' 有行情晚于标题日，只允许事后条件检验。':'')):(f.pending.some(q=>q.reason==='later_than_title')?'存在晚于标题日的行情。':'')+'原始前提尚不足以独立推出投资结论。'+(f.cutoff?'截止 '+f.cutoff+'。':'')+'已披露目标价只用于条件检验和版本对照。';
+ const available=Object.keys(labels).filter(k=>!f.questions||({rules:f.rules.length,controls:f.controls.length,bridges:D.joint.relations.length,graph:f.edges.length,calls:f.calls.length||f.properties.length}[k]??true));
+ if(!available.includes(tab))tab='chain';
+ $('tabs').innerHTML=available.map(k=>'<button data-tab="'+k+'" aria-current="'+(k===tab)+'">'+labels[k]+'</button>').join('');
+ $('section').textContent=labels[tab];rows=[];
+ const add=(title,subtitle,detail)=>rows.push({title,subtitle,detail});
+ const raw=ids=>ids.map(i=>source(f,f.nodes[i])).join('');
+ if(tab==='graph')for(const [a,r,b] of f.edges)add(a+' → '+b,r,()=>p(r)+raw([a,b]));
+ if(tab==='chain'&&f.questions){
+   for(const q of f.questions)add(q.title,q.usable.length+' 个可追溯引用 · '+(q.excluded.length?'引用待核 '+q.excluded.length:'解读待审'),()=>'<h2>'+esc(q.title)+'</h2>'+tag('解读，未经语义证明',true)+p(q.analysis)+(q.excluded.length?'<div class="note">'+esc('未核引用 '+q.excluded.join('、')+'。依赖这些引用的判断需复核。')+'</div>':'')+(q.alternatives?.length?'<h3>其他解释</h3>'+q.alternatives.map(p).join(''):'')+(q.missing?.length?'<h3>此问题需要的其他证据</h3>'+q.missing.map(p).join(''):'')+q.usable.map(i=>proof(i)+raw([i])).join(''));
+   for(const [k,tool] of Object.entries(f.toolResults))add('选用工具 · '+k,tool.count+' 项',()=>p(tool.why));
+ }
+ if(tab==='chain')for(const k of f.stages){
+   const es=f.edges.filter(([a,b])=>b==='@'+k&&!a.startsWith('@')),g=f.gaps.filter(x=>x.stage===k);
+   add(stages[k],es.length+' 条关联 · '+g.length+' 项缺口',()=>'<h2>'+stages[k]+'</h2>'+g.map(x=>p(why[x.why]||x.why)+code(x.required)).join('')+es.map(([a,b,r])=>tag(r)+raw([a])).join('')||'无');
+ }
+ if(tab==='observations')for(const n of Object.values(f.nodes).filter(x=>x.block!=null).sort((a,b)=>a.block-b.block))add(n.concept,n.quote+' · '+n.period,()=>source(f,n)+code(n.id+' · '+n.origin));
+ if(tab==='calls')f.properties.forEach((r,j)=>add(r.kind,r.condition,()=>p(r.condition)+proof('property'+j)+raw(r.inputs)));
+ if(tab==='calls')for(const c of f.calls)add(c.op,num(c.value)+' · '+c.output,()=>tag(c.purpose==='diagnostic'?'条件诊断':'条件计算')+p(c.why||'')+p(c.bridge||'')+proof(c.id)+raw(c.inputs));
+ if(tab==='controls')f.controls.forEach((c,j)=>add((c.status==='conflict'?'条件冲突':'相容')+' · '+f.nodes[c.published].period,f.nodes[c.published].concept+' · '+(f.nodes[c.published].base||''),()=>proof('table'+j)+raw([c.published,c.derived])));
+ if(tab==='rules')f.rules.forEach((r,j)=>add((r.branch==='large'?'大盘股':'小盘股')+' · 严格下界','每股股息 > '+num(r.gap)+' USD',()=>p('以披露目标价及相应分档为条件。')+proof('cut'+j)+proof('floor'+j)+(r.peg?p('估值基础须采用 '+r.basePeriod+' '+r.required)+proof('base'+j)+raw([r.peg]):'')+raw(r.inputs)));
+ if(tab==='pending'){
+  for(const x of [...f.gaps,...f.pending])add(why[x.reason||x.why]||x.why||x.reason,x.phrase||stages[x.stage]||x.stage||'',()=>code(JSON.stringify(x,null,2))+raw(x.inputs||[])+(x.block!=null?p(D.docs[f.source].blocks[x.block].text):''));
+  for(const x of D.docs[f.source].unread)add('待读区域',x.reason||x.kind,()=>code(JSON.stringify(x,null,2)));
+ }
+ if(tab==='bridges')for(const r of D.joint.relations){
+  const [a,b]=r.documents.map(s=>by[s]);add(r.kind+' · '+(r.allowed?'可比较':'不直接合并'),a.date+' → '+b.date,()=>p(reportName(a)+' → '+reportName(b))+p(r.reasons.join(' / '))+p((r.values||[]).join(' → '))+proof(r.id,null)+proof(r.id+'Equivalent',null)+(r.conditionalSplit?p('按发行人公告的 '+r.conditionalSplit.ratio+' 比 1 拆股条件，换算后为 '+r.conditionalSplit.adjusted+'。券商股本口径仍须确认。')+proof(r.id+'Split',null):'')+r.evidence.map((h,i)=>source([a,b][i],[a,b][i].nodes[h])).join(''))
+ }
+ filter()
+}
+function pick(i){$('detail').innerHTML=rows[i]?rows[i].detail():'当前没有符合条件的记录。';$('detail').scrollTop=0;for(const e of $('list').children)e.setAttribute('aria-current',String(+e.dataset.i===i))}
+function filter(){let q=$('query').value.toLowerCase(),indices=rows.map((_,i)=>i).filter(i=>(rows[i].title+' '+rows[i].subtitle).toLowerCase().includes(q));$('list').innerHTML=indices.map(i=>'<button class="item" data-i="'+i+'"><strong>'+esc(rows[i].title)+'</strong><p class="fine">'+esc(rows[i].subtitle)+'</p></button>').join('')||'本项无记录';pick(indices[0])}
+$('report').onchange=()=>{f=by[$('report').value];$('query').value='';update()};
+$('tabs').onclick=e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;$('query').value='';update()}};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i);if(innerWidth<801)$('detail').scrollIntoView()}};
+$('query').oninput=filter;update()
+</script></body></html>

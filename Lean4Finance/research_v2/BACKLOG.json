@@ -1,0 +1,830 @@
+{
+  "version": "0.1",
+  "status": "paused_after_company_scope_cleanup",
+  "reference_framework": "Lexifina US-law corpus pipeline plus executable-tax independent evaluation",
+  "planning_weeks": 12,
+  "roles": {
+    "R": "research/data engineering",
+    "F": "formal methods engineering",
+    "Q": "independent financial annotation/review",
+    "E": "heldout evaluation custodian"
+  },
+  "tasks": [
+    {
+      "id": "R00",
+      "title": "固定Lexifina参照及V1基线",
+      "owners": [
+        "R",
+        "F"
+      ],
+      "planned_weeks": [
+        1,
+        1
+      ],
+      "depends_on": [],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "参考commit/文章快照清单",
+        "流程映射",
+        "V1证明类别与边界"
+      ],
+      "acceptance": [
+        "小范围复现结果或具体阻碍有记录",
+        "不把作者报告当作本项目复现"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "D10",
+      "title": "来源入库与版本登记",
+      "owners": [
+        "R"
+      ],
+      "planned_weeks": [
+        1,
+        2
+      ],
+      "depends_on": [
+        "R00"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "SourceRegistry",
+        "原始快照/哈希",
+        "发布与可用时点字段"
+      ],
+      "acceptance": [
+        "接纳的文档可定位到不可变来源",
+        "失败/重复/修订状态完整"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "D11",
+      "title": "解析章节、表格、图与脚注",
+      "owners": [
+        "R"
+      ],
+      "planned_weeks": [
+        1,
+        2
+      ],
+      "depends_on": [
+        "D10"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "DocumentIR",
+        "页码/坐标/DOM定位",
+        "12份开发报告解析"
+      ],
+      "acceptance": [
+        "所有结构单元具有处理状态",
+        "错误归位进入复核队列"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "D12",
+      "title": "来源族和泄漏分组",
+      "owners": [
+        "R",
+        "E"
+      ],
+      "planned_weeks": [
+        2,
+        2
+      ],
+      "depends_on": [
+        "D10"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "文档族/转载/重复表格分组",
+        "时点约定"
+      ],
+      "acceptance": [
+        "同源记录不计为独立证据",
+        "版本族不跨开发与留出"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "V10",
+      "title": "隔离新语料与预留最终评测样本",
+      "owners": [
+        "E",
+        "Q"
+      ],
+      "planned_weeks": [
+        2,
+        2
+      ],
+      "depends_on": [
+        "D12"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "分组清单",
+        "约30%报告族的留出预留清单",
+        "访问与变更记录"
+      ],
+      "acceptance": [
+        "现有三份NVIDIA仅开发使用",
+        "留出未被用来调试；未选定时状态保持未完成"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "K20",
+      "title": "实现结构和引用共享内核",
+      "owners": [
+        "F"
+      ],
+      "planned_weeks": [
+        2,
+        3
+      ],
+      "depends_on": [
+        "D11"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "Document/Loc/Ref",
+        "结构检查器",
+        "检查器性质证明"
+      ],
+      "acceptance": [
+        "悬空引用和重复ID被定位",
+        "不误把合法引用环判为推导循环"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "K21",
+      "title": "定义带类型论断与财务上下文",
+      "owners": [
+        "F",
+        "R"
+      ],
+      "planned_weeks": [
+        2,
+        3
+      ],
+      "depends_on": [
+        "R00"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "主体/指标/单位/期间类型",
+        "事实/指引/预测/假设分类",
+        "Research IR schema"
+      ],
+      "acceptance": [
+        "典型单位及期间错配被拒绝或显式转换",
+        "预测不自动升级为事实"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "R30",
+      "title": "第一轮解读与候选规则提取",
+      "owners": [
+        "R"
+      ],
+      "planned_weeks": [
+        3,
+        3
+      ],
+      "depends_on": [
+        "D11",
+        "K21",
+        "V10"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "结构化提取器",
+        "提示词与运行记录",
+        "候选论断/证据/规则"
+      ],
+      "acceptance": [
+        "仅使用开发资料调试",
+        "不因难以形式化而静默丢弃关键论断"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "R31",
+      "title": "二次阅读、歧义与遗漏复核",
+      "owners": [
+        "R",
+        "Q"
+      ],
+      "planned_weeks": [
+        3,
+        4
+      ],
+      "depends_on": [
+        "R30"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "复核器",
+        "歧义/遗漏队列",
+        "自动与人工审查标识"
+      ],
+      "acceptance": [
+        "支持关系不能由引文非空直接通过",
+        "争议和弃权保留"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "K22",
+      "title": "证据图与验证状态内核",
+      "owners": [
+        "F",
+        "R"
+      ],
+      "planned_weeks": [
+        3,
+        4
+      ],
+      "depends_on": [
+        "K20",
+        "K21"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "Evidence记录",
+        "来源链/时点检查",
+        "多维验证状态"
+      ],
+      "acceptance": [
+        "cites/reports/supports/derives不混用",
+        "原始证据时点和重述可追溯"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "M41",
+      "title": "首批计算模块与通用性质",
+      "owners": [
+        "F"
+      ],
+      "planned_weeks": [
+        3,
+        4
+      ],
+      "depends_on": [
+        "K21"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "增长/区间/利润率/EPS/基础倍数模型",
+        "适用前提",
+        "性质证明和边界用例"
+      ],
+      "acceptance": [
+        "优先复用通用定义",
+        "经济解释的分母/符号前提明确"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "I40",
+      "title": "推导图、场景上下文及证书绑定",
+      "owners": [
+        "F",
+        "R"
+      ],
+      "planned_weeks": [
+        3,
+        4
+      ],
+      "depends_on": [
+        "K21",
+        "K22",
+        "M41"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "Derivation/Scenario",
+        "依赖检查",
+        "预期命题到证明的绑定"
+      ],
+      "acceptance": [
+        "演绎链无循环",
+        "禁止以目标自身为未说明前提",
+        "可满足性及未决状态明确"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "G43",
+      "title": "确定性生成Lean语料",
+      "owners": [
+        "R",
+        "F"
+      ],
+      "planned_weeks": [
+        3,
+        4
+      ],
+      "depends_on": [
+        "R30",
+        "K20",
+        "K21"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "gen_structure/gen_rules/gen_models",
+        "输入到代码映射",
+        "重建记录"
+      ],
+      "acceptance": [
+        "共享核心与生成数据分离",
+        "相同已冻结输入得到相同规范化输出"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "T60",
+      "title": "完整报告端到端MVP",
+      "owners": [
+        "R",
+        "F",
+        "Q"
+      ],
+      "planned_weeks": [
+        4,
+        4
+      ],
+      "depends_on": [
+        "R31",
+        "I40",
+        "G43",
+        "M41"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "一份ReportModel",
+        "至少三步实质推导链",
+        "结构/证据/推导索引"
+      ],
+      "acceptance": [
+        "来源或显式假设可追溯",
+        "缺失输入不被静默补齐",
+        "变更输入能定位受影响结论"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "M42",
+      "title": "扩充共享模型族",
+      "owners": [
+        "F"
+      ],
+      "planned_weeks": [
+        5,
+        6
+      ],
+      "depends_on": [
+        "M41",
+        "T60"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "单位与期间、收入、利润、EPS、估值、DCF、区间/情景模块",
+        "各模块参考接口"
+      ],
+      "acceptance": [
+        "约8组模块具有执行语义和边界用例",
+        "至少5份开发报告复用共享模块"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "F44",
+      "title": "Finding生成、依据分类及复核",
+      "owners": [
+        "R",
+        "F"
+      ],
+      "planned_weeks": [
+        5,
+        6
+      ],
+      "depends_on": [
+        "K22",
+        "I40",
+        "T60"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "问题分类",
+        "证据basis",
+        "候选/确认/未决状态"
+      ],
+      "acceptance": [
+        "形式证明、机械检查、外部对照、语义复核分开",
+        "源文件定位可回查"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "A50",
+      "title": "原始披露对照适配器",
+      "owners": [
+        "R",
+        "Q"
+      ],
+      "planned_weeks": [
+        5,
+        7
+      ],
+      "depends_on": [
+        "K22",
+        "T60"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "披露/XBRL上下文匹配",
+        "分部和调整项目回查",
+        "差异清单"
+      ],
+      "acceptance": [
+        "对齐期间/单位/披露日/版本",
+        "不把聚合API缺失当作事实不存在"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "A51",
+      "title": "独立计算引擎对照",
+      "owners": [
+        "R",
+        "F"
+      ],
+      "planned_weeks": [
+        5,
+        7
+      ],
+      "depends_on": [
+        "M41",
+        "T60"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "第三方引擎/独立表格适配",
+        "约定及容差清单",
+        "差异回归"
+      ],
+      "acceptance": [
+        "参考实现来源独立性记录",
+        "不按输出匹配盲目修改模型"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "A52",
+      "title": "独立语义标注与裁决",
+      "owners": [
+        "Q",
+        "E"
+      ],
+      "planned_weeks": [
+        3,
+        8
+      ],
+      "depends_on": [
+        "K21",
+        "V10"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "标注指南",
+        "独立标注与裁决集",
+        "允许解释/歧义记录"
+      ],
+      "acceptance": [
+        "标注不参考候选输出",
+        "语义金标与开发过程隔离"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "U53",
+      "title": "原文、图结构和证明联查阅读器",
+      "owners": [
+        "R"
+      ],
+      "planned_weeks": [
+        5,
+        8
+      ],
+      "depends_on": [
+        "T60",
+        "F44"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "结构/证据/推导图",
+        "逐层验证状态",
+        "问题和证明明细"
+      ],
+      "acceptance": [
+        "显示真实检查级别",
+        "可从结论回到原文和假设",
+        "未决事项不显示为全部验证通过"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "F60",
+      "title": "约束内反例与边界搜索",
+      "owners": [
+        "F",
+        "R"
+      ],
+      "planned_weeks": [
+        7,
+        8
+      ],
+      "depends_on": [
+        "M42",
+        "F44"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P1",
+      "deliverables": [
+        "候选生成器",
+        "Lean反例证书",
+        "来源复核状态"
+      ],
+      "acceptance": [
+        "参数满足适用约束",
+        "搜索不到反例不等于普遍证明"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "T61",
+      "title": "批量语料运行与成本测量",
+      "owners": [
+        "R"
+      ],
+      "planned_weeks": [
+        8,
+        8
+      ],
+      "depends_on": [
+        "M42",
+        "F44",
+        "A50",
+        "A51"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "目标约100份语料的批量产物",
+        "成本/时延统计",
+        "完整失败清单"
+      ],
+      "acceptance": [
+        "规模依据试点调整且在测试前固定",
+        "结构覆盖与关键论断语义覆盖分别统计"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "E70",
+      "title": "基线和消融实验",
+      "owners": [
+        "R",
+        "F",
+        "E"
+      ],
+      "planned_weeks": [
+        9,
+        9
+      ],
+      "depends_on": [
+        "T61",
+        "A52"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "直接LLM/脚本/共享模型/完整系统比较",
+        "验证集消融",
+        "预注册指标"
+      ],
+      "acceptance": [
+        "相同信息与预算口径",
+        "仅开发/验证集用于选方案"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "E71",
+      "title": "冻结最终评测包",
+      "owners": [
+        "E",
+        "R",
+        "F"
+      ],
+      "planned_weeks": [
+        9,
+        9
+      ],
+      "depends_on": [
+        "E70",
+        "F60"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "数据/模型/规则/工具链/指标/预算指纹",
+        "最终留出manifest"
+      ],
+      "acceptance": [
+        "所有冻结项齐备",
+        "未隔离的样本不标为未见"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "E72",
+      "title": "独立执行最终留出评测",
+      "owners": [
+        "E",
+        "Q"
+      ],
+      "planned_weeks": [
+        10,
+        10
+      ],
+      "depends_on": [
+        "E71"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "一次性最终结果",
+        "报告族置信区间",
+        "所有失败与弃权"
+      ],
+      "acceptance": [
+        "评测结果未用于同版本调参",
+        "不把项目级未见等同预训练未见"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "E74",
+      "title": "来源修订和回归演示",
+      "owners": [
+        "R",
+        "F",
+        "Q"
+      ],
+      "planned_weeks": [
+        10,
+        11
+      ],
+      "depends_on": [
+        "E71"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "开发报告版本差异",
+        "依赖传播与重算",
+        "回归记录"
+      ],
+      "acceptance": [
+        "旧版本和旧结果保留",
+        "代码修复产生新版本，不覆盖原留出成绩"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "U80",
+      "title": "发布可复现研究包",
+      "owners": [
+        "R",
+        "F",
+        "E",
+        "Q"
+      ],
+      "planned_weeks": [
+        11,
+        12
+      ],
+      "depends_on": [
+        "E72",
+        "E74",
+        "U53"
+      ],
+      "status": "pending_scope_revalidation",
+      "priority": "P0",
+      "deliverables": [
+        "语料/核心/模型/证据/评测/阅读器",
+        "复现命令",
+        "失败分析与研究总结"
+      ],
+      "acceptance": [
+        "所有能力声明对应实际记录",
+        "没有只发布成功子集"
+      ],
+      "progress_note": "公司研报范围清理后，按保留来源重新确认验收；已有证明不等于独立语义验收。"
+    },
+    {
+      "id": "IC01",
+      "title": "贯通英伟达公司研报完整条件投资链",
+      "status": "engineering_verified_semantic_review_pending",
+      "source_id": "dbs-nvidia-2026-11-18",
+      "evidence": "../corpus/nvidia/verification/investment_chain_summary.json",
+      "source_target_reproduced": false,
+      "heldout": false
+    },
+    {
+      "id": "IC02",
+      "title": "五组公司研报的估值和预测修订联读",
+      "status": "engineering_verified_semantic_review_pending",
+      "evidence": "../corpus/nvidia/verification/revisions_summary.json",
+      "heldout": false
+    },
+    {
+      "id": "P0M",
+      "title": "业务机制形式化",
+      "scope": [
+        "dbs-nvidia-2026-11-18",
+        "DBS26",
+        "psr-51bd260a8b2e",
+        "psr-a6414dbbc2d6",
+        "psr-4efd12b8a7ff",
+        "psr-22e09fd66e9b"
+      ],
+      "status": "conditional_engineering_verified",
+      "independent_semantic_review": "pending",
+      "evidence": "../corpus/nvidia/verification/p0_summary.json"
+    },
+    {
+      "id": "P0I",
+      "title": "结论的必要充分条件",
+      "scope": [
+        "dbs-nvidia-2026-11-18",
+        "DBS26",
+        "psr-51bd260a8b2e",
+        "psr-a6414dbbc2d6",
+        "psr-4efd12b8a7ff",
+        "psr-22e09fd66e9b"
+      ],
+      "status": "conditional_engineering_verified",
+      "independent_semantic_review": "pending",
+      "evidence": "../corpus/nvidia/verification/p0_summary.json"
+    },
+    {
+      "id": "P0S",
+      "title": "约束反例系统搜索",
+      "scope": [
+        "dbs-nvidia-2026-11-18",
+        "DBS26",
+        "psr-51bd260a8b2e",
+        "psr-a6414dbbc2d6",
+        "psr-4efd12b8a7ff",
+        "psr-22e09fd66e9b"
+      ],
+      "status": "conditional_engineering_verified",
+      "independent_semantic_review": "pending",
+      "evidence": "../corpus/nvidia/verification/p0_summary.json"
+    }
+  ],
+  "dependency_semantics": "An upstream interface or first accepted artifact is required before dependent work starts; planned week windows may overlap while upstream coverage is expanded. Milestone completion requires all acceptance criteria.",
+  "execution_note": "用户已将目标恢复为进行中并限定为英文资料；先完成范围清理与重建，再继续完整形式化。独立语义和留出评测尚未完成。",
+  "source_language_scope": "en",
+  "interface_language": "zh-CN",
+  "scope": "English NVIDIA company research only"
+}

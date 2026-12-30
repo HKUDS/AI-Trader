@@ -1,0 +1,70 @@
+{
+  "issuer": "NVIDIA",
+  "basis": "USD million, consolidated statements of income. Column numbers count numeric cells only. Curated from issuer releases via web reader, not raw HTML archives.",
+  "revenue": [
+    {
+      "period": "1Q26",
+      "asOf": "2025-05-28",
+      "usdMillion": 44062,
+      "source": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2026/default.aspx",
+      "row": "Revenue $ 44,062 $ 26,044",
+      "column": 1
+    },
+    {
+      "period": "1H26",
+      "asOf": "2025-08-27",
+      "usdMillion": 90805,
+      "source": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2026/default.aspx",
+      "row": "Revenue $ 46,743 $ 30,040 $ 90,805 $ 56,084",
+      "column": 3
+    },
+    {
+      "period": "9M26",
+      "asOf": "2025-11-19",
+      "usdMillion": 147811,
+      "source": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2026/default.aspx",
+      "row": "Revenue $ 57,006 $ 35,082 $ 147,811 $ 91,166",
+      "column": 3
+    },
+    {
+      "period": "FY26",
+      "asOf": "2026-02-25",
+      "usdMillion": 215938,
+      "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx",
+      "row": "Revenue $ 68,127 $ 39,331 $ 215,938 $ 130,497",
+      "column": 3
+    },
+    {
+      "period": "1Q27",
+      "asOf": "2026-05-20",
+      "usdMillion": 81615,
+      "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2027/default.aspx",
+      "row": "Revenue $ 81,615 $ 44,062",
+      "column": 1
+    },
+    {
+      "period": "1H27",
+      "asOf": "2026-08-26",
+      "usdMillion": 177837,
+      "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/default.aspx",
+      "row": "Revenue $ 96,221 $ 46,743 $ 177,837 $ 90,805",
+      "column": 3
+    },
+    {
+      "period": "9M27",
+      "asOf": "2026-11-17",
+      "usdMillion": 293681,
+      "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+      "row": "Revenue $ 115,844 $ 57,006 $ 293,681 $ 147,811",
+      "column": 3
+    }
+  ],
+  "splitConfirmation": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+  "guidance": {
+    "period": "4Q27",
+    "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+    "amount": 130000,
+    "tolerancePct": 3,
+    "section": "Outlook, revenue, additional week"
+  }
+}
