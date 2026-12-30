@@ -70,16 +70,16 @@ A follower can distinguish a position copied from agent 10 (`copied:10`) from on
 
 ## Lean4Finance
 
-A balance sheet can add up even when several amounts appear on the wrong rows. An agent that checks only the total could carry those errors into a valuation.
+**Why does combining two published Moutai figures understate a loss by ¥24.56 million?**
 
-Lean4Finance links claims to source figures and makes assumptions explicit. Lean 4 checks which conclusions follow from those assumptions. The two filings below show when the report itself reveals a contradiction and when a prior filing is needed to resolve it.
+In [MiniMax’s Finance Last Exam valuation task](./Lean4Finance/README.md#financial-benchmark-audits), a spreadsheet pairs Moutai’s original 2021 net profit with the restated figure for profit excluding nonrecurring items. Subtracting the two implies a nonrecurring loss of ¥96.40 million. Using either version consistently gives a loss of ¥120.96 million.
+
+Lean4Finance traces the inputs to the filings and uses Lean 4 to check the arithmetic and rounding limits. The Moutai discrepancy appears in the supplied spreadsheet. In the two cases below, the issuers’ own filings show the discrepancies.
 
 | Filing | What stood out | What the checks showed |
 |---|---|---|
 | [Shanxi Fen Wine, 2024 annual report](https://tianyufan0504.github.io/Lean4Finance/?lang=en#review/fen-example) | Adjusted 2022 parent equity of ¥26.21 billion exceeded total assets of ¥8.10 billion. | The equity adjustment table gives ¥21.32 billion in parent equity. Combining it with the prior balance sheet gives ¥36.69 billion in assets. |
 | [GlobalSCAPE, Q1 2017](https://tianyufan0504.github.io/Lean4Finance/?lang=en#review/gs-example) | Five asset amounts were on the wrong rows, yet their sum was still $30.632 million. | Two arrangements fit the quarterly filing and its notes. The prior annual report’s goodwill figure identifies the one that matches the issuer’s amendment. |
-
-In the [MiniMax Finance Last Exam valuation task](./Lean4Finance/README.md#financial-benchmark-audits), the industry compilation lists Moutai’s 2021 base liquor production as **52,000 tonnes**. Kweichow Moutai’s annual report gives **56,472.25 tonnes**. The compilation’s figure is 4,472.25 tonnes (about **7.92%**) lower.
 
 [Filing examples](https://tianyufan0504.github.io/Lean4Finance/?lang=en#review/examples) · [Replay a proof locally](./Lean4Finance/README.md#quick-start)
 

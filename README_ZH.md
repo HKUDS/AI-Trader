@@ -62,16 +62,16 @@ flowchart LR
 
 ## Lean4Finance
 
-资产负债表中，即使几笔金额填错了行，合计仍可能完全正确。智能体如果只核对总额，就可能把错列的数据带入估值模型。
+**茅台的两项利润都能在年报里找到，为什么相减却差了 2,455.83 万元？**
 
-Lean4Finance 帮助读者追溯原始数据，列明假设，再用 Lean 4 检查这些前提能推出哪些结论。下面的案例中，山西汾酒年报内部就能发现矛盾，而要确定 GlobalSCAPE 两笔资产的归属，还需要查阅上年财报。
+[MiniMax Finance Last Exam 的茅台估值题](./Lean4Finance/README.zh-CN.md#金融基准审计)里，财务导出表把 2021 年重述前的归母净利润和重述后的扣非归母净利润放在同一列。相减得到的非经常性损益为 −9,640 万元。两项都用重述前或都用重述后的数据，结果均约为 −12,095.83 万元。
+
+Lean4Finance 将输入追溯到原件，用 Lean 4 核对差额和舍入范围。上面的矛盾出现在题包导出表中。下面两个案例的错列则出现在上市公司自己的披露中。
 
 | 财报 | 发现的问题 | 复核结果 |
 |---|---|---|
 | [山西汾酒 2024 年报](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#review/fen-example) | 2022 年调整后归母净资产为 262.14 亿元，总资产却只有 80.96 亿元。 | 按权益调整表复算，归母净资产约为 213.21 亿元。结合上年资产负债表复算，总资产约为 366.91 亿元。 |
 | [GlobalSCAPE 2017 年一季报](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#review/gs-example) | 五项资产金额全部错列，合计仍是 3,063.2 万美元。 | 仅凭季报和附注仍有两种排列。上年年报中的商誉金额排除了其中一种，结果与发行人的更正一致。 |
-
-[MiniMax Finance Last Exam 的茅台估值题](./Lean4Finance/README.zh-CN.md#金融基准审计)中，行业汇编列出的 2021 年茅台酒基酒产量为 **52,000 吨**，贵州茅台年报披露的产量为 **56,472.25 吨**。汇编比年报少列 4,472.25 吨，约低 **7.92%**。
 
 [财报案例](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#review/examples) · [本地复核证明](./Lean4Finance/README.zh-CN.md#快速开始)
 

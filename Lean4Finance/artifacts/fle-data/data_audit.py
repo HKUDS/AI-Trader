@@ -102,13 +102,7 @@ def detailed(stocks,executions,prices,daily,log,orig,end,record,f0,f1):
                 other=sum(N(daily[nm][d]['amt'])/10 for d in outside)
                 mins[nm]=max(0,x['gross']-M/2-other)
             if sum(mins.values())>len(subset)*60*M:windows.append([s,e,sum(mins.values())/M,len(subset)*60,mins])
-    dz=next(x for x in executions if x['name']=='大族数控')
-    checkdays=[]
-    for d in dates:
-        t=daily[dz['name']][d];val=N(t['amt'])/10
-        checkdays.append(dict(date=d,amt=t['amt'],limit=val,minShares=val/N(t['high']),maxShares=val/N(t['low'])))
-    assert len(checkdays)==25 and sum(x['limit'] for x in checkdays)==dz['ceiling']
-    assert '10%' in recordLines[6] and '0.6 亿元' in recordLines[6] and '按单日上限每天' in recordLines[24]
+    assert '10%' in recordLines[6] and '0.6 亿元' in recordLines[6]
     assert len(prices)==1
     p=prices[0];t=daily[p[0]][p[1]];casherror=N(t['amt'])-N(t['avg_price'])*N(t['vol'])
     assert abs(casherror)<=N('.5')
@@ -117,35 +111,20 @@ def detailed(stocks,executions,prices,daily,log,orig,end,record,f0,f1):
     dsum=dict(salesTotal=total,tradeSum=rowSum,tradeRange=[rowSum-len(log)*M/2,rowSum+len(log)*M/2],
               bridge=c0+total+div-fees-red,bridgeByDetails=c0+rowSum+div-fees-red,cash=c,received=div,impliedDiv=dividend,
               ifReceivable=c-div,holdings=eq,impliedNAV=eq+c,commonLower=a,commonUpper=b,offAtNominal=weight,
-              eventMetadata=events,priceNoise=[p,casherror],windowFlags=windows,
-              avgParticipationPct=100*dz['gross']/dz['ceiling']/10,unexplained=dz['ceiling']-dz['gross']-M/2,
-              maxSoldQty=(dz['start'] if 'start' in dz else N(log['大族数控'][2])*yi+M/2)/N(orig['大族数控']['收盘价_0712'])-N(end['大族数控']['持股数']))
+              eventMetadata=events,priceNoise=[p,casherror],windowFlags=windows)
     save('liquidity.json',dsum)
-    with open('daily.csv','w',encoding='utf-8-sig',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=list(checkdays[0]));w.writeheader();w.writerows(checkdays)
-    print('Daily:',len(checkdays),'cap sum',dz['ceiling'],'stock lower bound',dz['capQtyLow'],'sales rounded upper',dz['gross']+M/2)
     for k,v in dsum.items():
         if k!='windowFlags':print(k,v)
         else:print(k,len(v),v[:1])
-    # Exact interval bounds from the same observations. Conservative: round
-    # turnover down by 0.5 CNY and allow one unfilled 100-share lot each day.
-    import re as _re
     def rat(x):
         n,d=N(x).as_integer_ratio()
         return f'({n} / {d} : Rat)'
-    bounds=[(rat(a['amt']),rat(daily['大族数控'][a['date']]['high'])) for a in checkdays]
-    lo=' + '.join('('+a+' - 1/2)' for a,h in bounds)
-    shares=' + '.join('((('+a+' - 1/2)/10)/'+h+' - 100)' for a,h in bounds)
-    source=['import Init','namespace Reconcile','def soldLower : Rat := ('+lo+') / 10','def sharesLower : Rat := '+shares]
-    name='大族数控'
-    assert N(log[name][2])*yi==60000000 and dz['gross']==38000000 and N(orig[name]['收盘价_0712'])==N('31.42') and int(end[name]['持股数'])==636153
+    source=['import Init','namespace Reconcile']
     assert rowSum==432*M and total==433*M and len(log)==7
     witness=eq+dsum['bridge']
     assert a[0]<witness<b[1] and abs(dsum['bridge']-c)<M/2 and abs(eq-amount(h1,'股票市值合计'))<M/2
     source.append('def navCandidate : Rat := '+rat(witness))
-    checks={'amount_disjoint':'soldLower > 38500000',
-        'net_sale_disjoint':'soldLower * (1 - 8/10000) > 38500000',
-        'quantity_disjoint':'sharesLower > (60500000 : Rat) / (3142/100) - 636153',
+    checks={
         'sum_overlap':'(432 - 7/2 : Rat) ≤ 433 ∧ (433 : Rat) ≤ 432 + 7/2',
         'bridge_and_nav':'(400000000 + 433000000 + 2660000 - 350000 - 650000000 : Rat) + '+rat(eq)+' = navCandidate ∧ (1295500000 : Rat) < navCandidate ∧ navCandidate < 1296500000'}
     for i,t in enumerate(stocks):
@@ -167,10 +146,10 @@ def verify():
     log=subprocess.check_output([*ssh,profile['alias'],'cd '+profile['project']+' && cat artifacts/fle-data/Reconcile.log'],text=True,timeout=60)
     assert log.startswith('sha256 '+hashfile(Path('Reconcile.lean'))) and log.endswith('exit 0\n')
     proof=re.findall(r"'Reconcile\.(\w+)' depends on axioms: \[([^\]]*)\]",log)
-    assert len(proof)==20 and all(set(v.split(', '))<=ALLOWED_AXIOMS for n,v in proof)
+    assert len(proof)==17 and all(set(v.split(', '))<=ALLOWED_AXIOMS for n,v in proof)
     Path('Reconcile.log').write_text(log)
     save('verified.json',dict(verificationHost='Claude Code',source=hashfile(Path('sources.json')),lean=hashfile(Path('Reconcile.lean')),proofs=[n for n,v in proof]))
-    print('20 verified constraints, not 20 defects')
+    print(len(proof), 'verified constraints')
 if __name__=='__main__':
     if sys.argv[1]!='deliver':main()
     if sys.argv[1]=='verify':verify()
@@ -184,8 +163,8 @@ if __name__=='__main__' and sys.argv[1]=='deliver':
     target=Path('../../releases/finlean-fle-data-only.zip')
     with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
         for p in Path().rglob('*'):
-            if p.is_file() and '__pycache__' not in p.parts:z.write(p,'artifacts/fle-data/'+str(p))
+            if p.is_file() and '__pycache__' not in p.parts and (p.parts[0]=='source' or p.suffix in ('.py','.lean','.log','.md','.json')):z.write(p,'artifacts/fle-data/'+str(p))
         z.write(docs[0],'research_v2/FLE_DATA_ONLY.md')
         z.write(docs[1],'research_v2/FINLEAN_TODO_5.md')
     with zipfile.ZipFile(target) as z:assert z.testzip()==None
-    print('Verified 35 sources and 20 checks, sources and workbook links OK',hashfile(target))
+    print('Verified 35 sources and',len(rec['proofs']),'checks',hashfile(target))

@@ -68,7 +68,6 @@ node_modules/
 !/artifacts/adaptive/*.py
 !/artifacts/six*/*.py
 !/artifacts/maotai/*.py
-!/artifacts/portfolio-cap/*.py
 !/artifacts/reexam/*.py
 !/artifacts/expert-review/*.py
 !/releases/

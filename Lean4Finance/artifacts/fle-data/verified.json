@@ -1,11 +1,8 @@
 {
   "verificationHost": "Claude Code",
   "source": "d0b2232262db686df0235bb6506ae2421b74e5bc9ca06b4621bface40369495b",
-  "lean": "355ee0a6a49b3fc1ff95952be0b73edc72074c4f686a11b2a784896d09830a14",
+  "lean": "210fd69c5a4b9b5f56ff2ffafddb156fe49375621438314949871a0244edfc86",
   "proofs": [
-    "amount_disjoint",
-    "net_sale_disjoint",
-    "quantity_disjoint",
     "sum_overlap",
     "bridge_and_nav",
     "weight0",

@@ -1,5 +1,5 @@
 from pathlib import Path
-import json,hashlib
+import json,hashlib,csv
 from fractions import Fraction as F
 from openpyxl import load_workbook
 M=Path('../maotai')
@@ -24,10 +24,21 @@ def verify_moutai():
  print('same labels dates values all 3 exports',data,books[0]['利润表']['G4'].value,flush=True)
  return data
 data=verify_moutai()
-code=Path('../portfolio-cap/cap.py').read_text().split('def run():')[0]
-assert 'else 20000000' in code
-exec(code.replace('else 20000000','else (T-sum(gross.values()))//5'))
-H={s:(hold[s] if s in hold else int(end[s]['持股数'])) for s in orig}
+# Reconcile aggregate cash and weights from the two position snapshots.
+root=Path('../fle-data/source')
+hashes=json.loads((root.parent/'sources.json').read_text())
+def holdings(pattern):
+    path,=root.glob(pattern)
+    assert hashlib.sha256(path.read_bytes()).hexdigest()==hashes[path.relative_to(root).as_posix()]
+    lines=path.read_text(encoding='utf-8-sig').splitlines()
+    return {r['标的']:r for r in csv.DictReader(line for line in lines if line and not line.startswith('#'))}
+orig=holdings('03*/*.csv')
+end=holdings('05_第二*/持*.csv')
+# Infer opening shares from opening market values, except for the
+# position reported as sold by half and the unchanged dividend holding.
+H={name:round(F(row['持仓亿元'])*10**8/F(row['收盘价_0712'])) for name,row in orig.items()}
+H['寒武纪']=2*int(end['寒武纪']['持股数'])
+H['工业富联']=int(end['工业富联']['持股数'])
 stocks0=sum(H[s]*F(v['收盘价_0712']) for s,v in orig.items())
 cash0=2*10**9-stocks0
 print('opening stocks and cash',float(stocks0),float(cash0))
@@ -41,7 +52,6 @@ assert abs(fii+finger-2660000)<5000
 print('dividends',float(fii),float(finger),'stock',float(stock))
 out=[]
 for include,amt in [(True,433000000),(False,433000000),(False,433450000)]:
- T=amt*100
  fees=amt*F('.0008')
  assert abs(fees-350000)<5000 and abs(amt-433000000)<500000
  cash=cash0+amt-fees+fii+finger*include-650000000
@@ -50,15 +60,8 @@ for include,amt in [(True,433000000),(False,433000000),(False,433450000)]:
  print('includes Fiber as incremental',include,'gross',amt,'cash',float(cash),'nav',float(nav),'weight exceptions',bad,flush=True)
  assert abs(nav-1296000000)<500000 and abs(cash-185000000)<500000 and abs(stock-1111000000)<500000
  if bad:continue
- for pair in itertools.combinations(overlap,2):
-    m=solve(pair)
-    if m:
-        a=roundcheck(m);t=test(a)
-        assert all(a[DZ][d][0]==min(cap(DZ,d),K-t[d]+a[DZ][d][0]) for d in ds)
-        print('compatible',pair,'total',amt,'weights',len(stocks),flush=True)
-        out.append(dict(incrementalFiber=include,gross=amt,fee=float(fees),opening=float(cash0),closing=float(cash),nav=float(nav),qtyStart=H,mathematicalWitnessOnly=a))
-        break
- else: raise ValueError('unresolved')
+ out.append(dict(incrementalFiber=include,gross=amt,fee=float(fees),opening=float(cash0),closing=float(cash),nav=float(nav),
+                 dividendShares={name:H[name] for name in ('工业富联','烽火通信')}))
 assert len(out)==2
 ratio=(184500000-100000000-2665000)/1196500000
 assert ratio>0.05 and 1111500000/1195500000<0.95
