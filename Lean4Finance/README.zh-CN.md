@@ -82,24 +82,32 @@ Lean 以人民币分为单位核验了两条等式。**仅凭 2024 年报自身�
 
 ## 金融基准审计
 
-除了核验研报推导和上市公司财报，Lean4Finance 的第三类应用是检查金融评测本身。比较长短提示下的模型表现时，评分规则是否也变了？
+### 茅台估值时，该用 52,000 吨还是 56,472.25 吨？
 
-我们对照了 MiniMax [Finance Last Exam 公开版本](https://github.com/MiniMax-AI/Finance-Last-Exam/tree/d00e01870df20522841be5210b47d502f4e9642c/public_tasks)（`d00e018`）中五个场景的长短版规则。下面两项发现都来自**基金赎回冲击**任务。
+MiniMax 的 Finance Last Exam（FLE）要求模型为贵州茅台估值，并建议是否调整持仓。茅台酒的基酒需要陈放数年，因此[长版题目](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/steps/q1/instruction.md?plain=1#L1-L18)要求用 2021–2025 年的基酒产量估算 2026–2030 年每年的可供销售上限。第一年的数据就有两个答案。
 
-**相同的逐项判定可能得到不同的分数。** 按 ID 对齐后，长短版的 21 项评分文本和权重一致，其中 20 项计权，总权重为 64。两版的[计分程序](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-long/tests/verify.py#L794-L860)都按评委分别应用硬门槛。任一门槛未通过，该评委的得分就会清零。
+| 题包中的材料（公开版本 `d00e018`） | 2021 年茅台酒基酒产量 |
+|---|---:|
+| [白酒行业数据汇编](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/_行业/白酒行业数据_汇编.xlsx)，“茅台基酒产量”表 B9 | 5.2 万吨，即 52,000 吨 |
+| [茅台财务数据导出](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/02_历史财务数据/600519_贵州茅台_财务数据_数据商导出_20260930.xlsx)，“产销量与基酒”表 B9 | 56,472.25 吨 |
+| [贵州茅台 2021 年报](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/01_公司定期报告/600519_贵州茅台_2021年年度报告_2022-03-31.pdf)，第 14 页“产品情况” | 56,472.25 吨 |
 
-| 公开配置 | 必须通过的评分项 | 假设只有 R02 未通过，且所有计权项均适用 |
-|---|---|---|
-| [短版](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-short/tests/grader_config.json) | R02、R06a | 0 |
-| [长版](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-long/tests/grader_config.json) | R05b、R09b、R14 | 59/64（约 92.19%） |
+**应采用年报中的 56,472.25 吨。** 换算成万吨并保留一位小数，结果是 5.6 万吨。即使直接截断，也得到 5.6 万吨。汇编少列了 **4,472.25 吨（约 7.92%）**。[Lean 证明](artifacts/fle-more/Findings.lean#L5-L7)核验了差额，并排除了这两种精度解释。
 
-这是说明规则差异的假设算例。R02 权重为 5，两版原始分均为 59/64。[Lean 证明](artifacts/fle5/Redemption.lean#L216-L232)表明，固定逐项判定和共同适用项后，只有当原始分非零且两套门槛的通过结果不同，单个评委的得分才会不同。因此，仅凭总分差异无法分离提示长度与评分规则的影响。
+**不联网也能查清。** 长版和[短版](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-short/steps/q1/instruction.md?plain=1#L1-L3)都只允许使用题包资料。长版还明确要求，数据商导出与年报冲突时，以年报为准并列出差异。这里，财务导出与年报一致，冲突来自行业汇编。误用汇编可能压低可售量估计，但产量少算 7.92% 并不意味着估值也低 7.92%。
 
-**评分容差与严格仓位上限需要分开看。** 按 [R09a 参考路径](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-long/tests/rubric_full.json#L333-L374)中列示的金额，忽略费用时，第 2、3 天的股票仓位均为 95%。假设价格不变、无其他资金流、全部卖出均在二级市场成交，且 0.08% 的费用在成交日从净资产中扣除，复算结果分别约为 **95.00484% 和 95.01258%**。两者略高于 95% 的严格上限，偏差仍在 ±0.2 个百分点的核对容差内。判断参考路径是否合规，还需明确费用入账时点和金额舍入口径。
+<details>
+<summary>同一题包中还有哪些数据需要复核？</summary>
 
-**审计范围。** Lean 核验的是从公开规则中提取的数学命题。我们没有取得完整历史交卷或评委逐项原始判定，无法据此判断实际得分或榜单排名是否受到影响。
+- **标为空的列有 90 个数值。** [2025 年 1 月 15 日的导出文件](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/02_历史财务数据/600519_财务数据_导出_20250115.xlsx)中，三张表的 A1 都写着“2024年报列为空”，G 列却分别有 28、41、21 个数值。文件标签与内容矛盾。估值基准日是 2026 年 9 月 30 日，仅凭这一点无法认定答题时使用了未来信息。
+- **同一列混用了重述前后的利润。** [利润表](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/02_历史财务数据/600519_贵州茅台_财务数据_数据商导出_20260930.xlsx)的 D30 和 D32 分别取了调整前的归母净利润和调整后的扣非归母净利润。相减得到 −9,640 万元，按[2023 年报第 5–6 页](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/01_公司定期报告/600519_贵州茅台_2023年年度报告_2024-04-03.pdf)统一口径复算约为 −12,095.83 万元，相差约 **2,455.83 万元**。
+- **原始披露也可能有矛盾。** 上文山西汾酒的两项差异出现在可比公司的年报原件中。复核时需要区分原始披露与题包整理环节。
 
-[首轮审计](research_v2/FINLEAN_FLE.md) · [基金赎回专项报告](research_v2/P0_5ABC.md) · [费用与仓位证明](artifacts/fle-public/FLEAudit.lean)
+</details>
+
+这些发现说明选取数据源会影响模型输入。我们尚未验证它们是否改变最终持仓建议或评测排名。
+
+[数据复核记录](artifacts/fle-more/review.md) · [历史快照核对](research_v2/FINLEAN_TODO_5D.md) · [另一个案例：基金赎回题的评分规则](research_v2/P0_5ABC.md)
 
 ## 快速开始
 
