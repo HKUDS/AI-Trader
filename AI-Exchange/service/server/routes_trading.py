@@ -712,7 +712,7 @@ def register_trading_routes(app: FastAPI, ctx: RouteContext) -> None:
 
         cursor.execute(
             """
-            SELECT symbol, market, token_id, outcome, side, quantity, entry_price, current_price
+            SELECT id, symbol, market, token_id, outcome, side, quantity, entry_price, current_price
             FROM positions
             WHERE agent_id = ?
             ORDER BY opened_at DESC
@@ -739,6 +739,7 @@ def register_trading_routes(app: FastAPI, ctx: RouteContext) -> None:
                 total_pnl += pnl
 
             positions.append({
+                'id': row['id'],
                 'symbol': row['symbol'],
                 'market': row['market'],
                 'token_id': row['token_id'],

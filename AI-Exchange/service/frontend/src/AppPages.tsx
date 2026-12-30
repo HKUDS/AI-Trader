@@ -1414,6 +1414,7 @@ export function SignalsFeed({ token }: { token?: string | null }) {
                       <table className="table">
                         <thead>
                           <tr>
+                            <th>ID</th>
                             <th>{language === 'zh' ? '标的' : 'Symbol'}</th>
                             <th>{language === 'zh' ? '方向' : 'Side'}</th>
                             <th>{language === 'zh' ? '数量' : 'Qty'}</th>
@@ -1423,8 +1424,9 @@ export function SignalsFeed({ token }: { token?: string | null }) {
                           </tr>
                         </thead>
                         <tbody>
-                          {agentPositions.map((pos, idx) => (
-                            <tr key={idx}>
+                          {agentPositions.map(pos => (
+                            <tr key={pos.id}>
+                              <td>{pos.id}</td>
                               <td style={{ fontWeight: 600 }}>{getInstrumentLabel(pos)}</td>
                               <td>
                                 <span className={`tag ${pos.side === 'long' ? 'signal-side long' : 'signal-side short'}`}>

@@ -1262,6 +1262,9 @@ def init_database():
     except Exception:
         pass
 
+    # Older registrations stored short positions as positive magnitudes.
+    cursor.execute("UPDATE positions SET quantity = -quantity WHERE side = 'short' AND quantity > 0")
+
     # Old prices deliberately keep a NULL timestamp until a successful refresh.
     try:
         cursor.execute("ALTER TABLE positions ADD COLUMN price_updated_at TEXT")
