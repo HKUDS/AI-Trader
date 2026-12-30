@@ -1,0 +1,75 @@
+import Std
+
+/-!
+NVDA（Zacks 报告，2026-02-27）审计模型。全部为精确整数线性推理（omega）。
+-/
+namespace Audit
+
+/-! ### 模型1（p.2, p.5）：Q4 FY26 分部口径 vs 终端市场口径 -/
+-- p.5：Graphics 6480 + Compute & Networking 61650 = 68127（$M）
+theorem seg_sum : (6480 + 61650 : Int) = 68127 := by omega
+-- p.5：DC 62310 + Gaming 3730 + ProViz 1320 + Auto 604 + OEM 161 = 68125（$M）
+theorem plat_sum : (62310 + 3730 + 1320 + 604 + 161 : Int) = 68125 := by omega
+-- 两个百分比各自与自身金额一致（排除四舍五入/版面丢失）
+theorem pct_selfcheck :
+    9145 * 68127 ≤ 62310 * 10000 ∧ 62310 * 10000 ≤ 9155 * 68127 ∧
+    9045 * 68127 ≤ 61650 * 10000 ∧ 61650 * 10000 ≤ 9055 * 68127 := by omega
+-- p.2：C&N “comprises Data Center platforms and systems” ⇒ DC ⊆ C&N
+theorem dc_outside_cn : ¬ ((62310 : Int) ≤ 61650) := by omega
+-- 报告数据与包含关系不可同时成立
+theorem model1_unsat :
+    ¬ ((62310 : Int) ≤ 61650 ∧ 62310 + 3730 + 1320 + 604 + 161 ≤ 68127
+        ∧ 6480 + 61650 = 68127) := by omega
+
+/-! ### 模型2（p.1, p.7, p.8）：目标价倍数隐含的盈利基数
+    单位：价格=美分；e = EPS×10000；倍数=1/1000（±0.005 舍入） -/
+-- p.7：184.89 = 25.85x 远期12个月盈利 ⇒ e ∈ [7.1511, 7.1538]
+theorem p7_eps_from_price (e : Int)
+    (h1 : 25845 * e ≤ 1848900000) (h2 : 1848900000 ≤ 25855 * e) :
+    71511 ≤ e ∧ e ≤ 71538 := by omega
+-- p.7：213(±0.5) = 29.73x ⇒ e ∈ [7.1465, 7.1825]
+theorem p7_eps_from_target (e : Int)
+    (h1 : 29725 * e ≤ 2135000000) (h2 : 2125000000 ≤ 29735 * e) :
+    71465 ≤ e ∧ e ≤ 71825 := by omega
+-- p.7 两条倍数彼此自洽（同一基数）
+theorem p7_selfconsistent :
+    ∃ e : Int, 71511 ≤ e ∧ e ≤ 71538 ∧ 71465 ≤ e ∧ e ≤ 71825 :=
+  ⟨71520, by omega, by omega, by omega, by omega⟩
+-- p.1/p.8 的 F1 EPS = 7.39 不能作为 p.7 的 25.85x 分母
+theorem f1_eps_incompatible (e : Int)
+    (h1 : 25845 * e ≤ 1848900000) (h2 : 1848900000 ≤ 25855 * e)
+    (h3 : e = 73900) : False := by omega
+-- p.8 的 25.02x 与 7.39 吻合
+theorem p8_consistent :
+    25015 * 73900 ≤ 1848900000 ∧ 1848900000 ≤ 25025 * 73900 := by omega
+-- 以 7.39×29.73 得 219.70，超出目标价 213.50
+theorem target_at_f1_eps : (2135000000 : Int) < 29730 * 73900 := by omega
+
+/-! ### 模型3（p.1, p.5）：FY27Q1 指引 vs 共识 EPS
+    收入/费用=$M；毛利率=bp；OI = rev*bp - 10000*opex（1e-4 $M）；
+    NI = EPS(美分)*股数(M)*100（1e-4 $M） -/
+-- 股数：市值 4492.83B ÷ 184.89 = 24300M
+theorem shares_pinned (sh : Int)
+    (h1 : 18489 * sh ≤ 449283000) (h2 : 449283000 ≤ 18489 * (sh + 1)) :
+    sh = 24300 := by omega
+-- 共识 Q1 收入落在指引 78B±2% 内
+theorem guidance_contains_consensus : (76440 : Int) ≤ 78419 ∧ 78419 ≤ 79560 := by omega
+-- Q4 FY26：OI=68,127*75.20%-5,100；NI=1.62*24300 ⇒ 拖累占 OI 14.66%~14.67%
+theorem q4_drag_ratio (d4 o4 : Int)
+    (ho : o4 = 68127 * 7520 - 10000 * 5100)
+    (hd : d4 = o4 - 162 * 24300 * 100) :
+    1466 * o4 ≤ 10000 * d4 ∧ 10000 * d4 ≤ 1467 * o4 := by omega
+-- FY27Q1：OI=78,419*75.00%-7,500；NI=1.64*24300 ⇒ 拖累占 OI 22.33%~22.34%
+theorem q1_drag_ratio (d1 o1 : Int)
+    (ho : o1 = 78419 * 7500 - 10000 * 7500)
+    (hd : d1 = o1 - 164 * 24300 * 100) :
+    2233 * o1 ≤ 10000 * d1 ∧ 10000 * d1 ≤ 2234 * o1 := by omega
+-- 拖累比例差 ≥ 22.33% - 14.67% = 7.66pp
+theorem drag_gap_bp : (2233 : Int) - 1467 = 766 := by omega
+-- 若 Q1 维持 Q4 的拖累比例(≤14.67%)，共识 EPS 1.64 要求 EPS ≥ 181 美分
+theorem q1_eps_if_drag_stable (d1 o1 ni eps sh : Int)
+    (ho : o1 = 78419 * 7500 - 10000 * 7500)
+    (hd : d1 = o1 - ni) (hdrag : 10000 * d1 ≤ 1467 * o1)
+    (hsh : sh = 24300) (hni : ni = eps * sh * 100) : 181 ≤ eps := by omega
+
+end Audit

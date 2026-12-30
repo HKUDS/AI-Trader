@@ -1,0 +1,787 @@
+{
+  "metrics": {
+    "a": {
+      "n": 20,
+      "rows": 184,
+      "ratings": {
+        "G": 35,
+        "V": 42,
+        "D": 17,
+        "F": 17,
+        "K": 27,
+        "H": 17,
+        "U": 10,
+        "E": 19
+      },
+      "accepted": 157,
+      "initial": 18,
+      "ok": 20,
+      "revision": 2,
+      "important": 76,
+      "important_docs": 20,
+      "economic": 93,
+      "economic_docs": 20,
+      "focus": 41,
+      "focus_docs": 18,
+      "unique": 23,
+      "unique_docs": 13,
+      "broad": 0,
+      "broad_docs": 0,
+      "deeper": 0,
+      "deeper_docs": 0,
+      "strict": 0,
+      "strict_docs": 0,
+      "extra": 0,
+      "extra_docs": 0,
+      "seconds_median": 166.775,
+      "seconds_total": 3457.99,
+      "input_median": 39793.5,
+      "input_total": 806771,
+      "cached_median": 4608.0,
+      "cached_total": 89812,
+      "output_median": 21560.5,
+      "output_total": 433357
+    },
+    "b": {
+      "n": 20,
+      "rows": 171,
+      "ratings": {
+        "G": 21,
+        "V": 46,
+        "D": 19,
+        "H": 19,
+        "K": 33,
+        "F": 4,
+        "E": 17,
+        "U": 12
+      },
+      "accepted": 155,
+      "initial": 18,
+      "ok": 20,
+      "revision": 2,
+      "important": 73,
+      "important_docs": 20,
+      "economic": 90,
+      "economic_docs": 20,
+      "focus": 45,
+      "focus_docs": 20,
+      "unique": 17,
+      "unique_docs": 14,
+      "broad": 0,
+      "broad_docs": 0,
+      "deeper": 0,
+      "deeper_docs": 0,
+      "strict": 0,
+      "strict_docs": 0,
+      "extra": 0,
+      "extra_docs": 0,
+      "seconds_median": 225.07,
+      "seconds_total": 4318.56,
+      "input_median": 39649.5,
+      "input_total": 807229,
+      "cached_median": 4608.0,
+      "cached_total": 89332,
+      "output_median": 27042.0,
+      "output_total": 536039
+    },
+    "c": {
+      "n": 20,
+      "rows": 141,
+      "ratings": {
+        "V": 37,
+        "G": 21,
+        "D": 14,
+        "H": 9,
+        "K": 27,
+        "E": 16,
+        "F": 9,
+        "U": 8
+      },
+      "accepted": 124,
+      "initial": 12,
+      "ok": 18,
+      "revision": 7,
+      "important": 66,
+      "important_docs": 20,
+      "economic": 82,
+      "economic_docs": 20,
+      "focus": 39,
+      "focus_docs": 20,
+      "unique": 10,
+      "unique_docs": 10,
+      "broad": 13,
+      "broad_docs": 9,
+      "deeper": 0,
+      "deeper_docs": 0,
+      "strict": 0,
+      "strict_docs": 0,
+      "extra": 0,
+      "extra_docs": 0,
+      "seconds_median": 268.355,
+      "seconds_total": 5503.0,
+      "input_median": 43419.0,
+      "input_total": 842045,
+      "cached_median": 4608.0,
+      "cached_total": 92228,
+      "output_median": 31811.5,
+      "output_total": 707356,
+      "theorems": 341,
+      "levels": {
+        "point": 32,
+        "none": 27,
+        "general": 18,
+        "partial": 51,
+        "missing": 13
+      },
+      "importantLevels": {
+        "point": 10,
+        "general": 13,
+        "none": 14,
+        "partial": 24,
+        "missing": 6
+      }
+    }
+  },
+  "pairs": {
+    "b-a": [
+      8,
+      5,
+      7
+    ],
+    "c-b": [
+      3,
+      7,
+      10
+    ],
+    "c-a": [
+      4,
+      8,
+      8
+    ]
+  },
+  "sensitivity": {
+    "全部": [
+      20,
+      76,
+      73,
+      66,
+      0
+    ],
+    "仅晨星": [
+      9,
+      33,
+      27,
+      28,
+      0
+    ],
+    "仅 Zacks": [
+      6,
+      24,
+      25,
+      21,
+      0
+    ],
+    "去晨星": [
+      11,
+      43,
+      46,
+      38,
+      0
+    ],
+    "其余来源": [
+      5,
+      19,
+      21,
+      17,
+      0
+    ],
+    "去高校基金": [
+      17,
+      62,
+      60,
+      55,
+      0
+    ],
+    "全部执行成功": [
+      18,
+      69,
+      67,
+      60,
+      0
+    ]
+  },
+  "integrity": {
+    "distinct_sessions": 199,
+    "models": {
+      "MiniMax-M4": 199
+    },
+    "experiment_tools": 71,
+    "usage": {
+      "input_tokens": 4397829,
+      "output_tokens": 2402849,
+      "cache_read_input_tokens": 452256
+    },
+    "report_count": 20,
+    "num_candidates": 496,
+    "kernel_version": [
+      "leanprover--lean4---v4.36.0"
+    ],
+    "errors": 10
+  },
+  "detail": {
+    "a": {
+      "E": {
+        "raw": 19,
+        "groups": 19,
+        "material": 9,
+        "docs": 13
+      },
+      "K": {
+        "raw": 27,
+        "groups": 26,
+        "material": 17,
+        "docs": 13
+      },
+      "G": {
+        "raw": 35,
+        "groups": 35,
+        "material": 26,
+        "docs": 17
+      },
+      "H": {
+        "raw": 17,
+        "groups": 17,
+        "material": 17,
+        "docs": 9
+      },
+      "D": {
+        "raw": 17,
+        "groups": 17,
+        "material": 8,
+        "docs": 13
+      },
+      "V": {
+        "raw": 42,
+        "groups": 42,
+        "material": 0,
+        "docs": 18
+      },
+      "F": {
+        "raw": 17,
+        "groups": 17,
+        "material": 0,
+        "docs": 10
+      },
+      "U": {
+        "raw": 10,
+        "groups": 10,
+        "material": 0,
+        "docs": 7
+      },
+      "sensitivity_equal": 69,
+      "familymean": 3.81,
+      "e_overlap": 3
+    },
+    "b": {
+      "E": {
+        "raw": 17,
+        "groups": 17,
+        "material": 8,
+        "docs": 10
+      },
+      "K": {
+        "raw": 33,
+        "groups": 32,
+        "material": 19,
+        "docs": 16
+      },
+      "G": {
+        "raw": 21,
+        "groups": 21,
+        "material": 17,
+        "docs": 14
+      },
+      "H": {
+        "raw": 19,
+        "groups": 19,
+        "material": 18,
+        "docs": 14
+      },
+      "D": {
+        "raw": 19,
+        "groups": 19,
+        "material": 12,
+        "docs": 14
+      },
+      "V": {
+        "raw": 46,
+        "groups": 45,
+        "material": 0,
+        "docs": 19
+      },
+      "F": {
+        "raw": 4,
+        "groups": 4,
+        "material": 0,
+        "docs": 4
+      },
+      "U": {
+        "raw": 12,
+        "groups": 12,
+        "material": 0,
+        "docs": 9
+      },
+      "sensitivity_equal": 66,
+      "familymean": 4.024,
+      "e_overlap": 2
+    },
+    "c": {
+      "E": {
+        "raw": 16,
+        "groups": 16,
+        "material": 8,
+        "docs": 9
+      },
+      "K": {
+        "raw": 27,
+        "groups": 27,
+        "material": 19,
+        "docs": 15
+      },
+      "G": {
+        "raw": 21,
+        "groups": 21,
+        "material": 20,
+        "docs": 11
+      },
+      "H": {
+        "raw": 9,
+        "groups": 8,
+        "material": 7,
+        "docs": 7
+      },
+      "D": {
+        "raw": 14,
+        "groups": 14,
+        "material": 12,
+        "docs": 11
+      },
+      "V": {
+        "raw": 37,
+        "groups": 37,
+        "material": 0,
+        "docs": 18
+      },
+      "F": {
+        "raw": 9,
+        "groups": 9,
+        "material": 0,
+        "docs": 5
+      },
+      "U": {
+        "raw": 8,
+        "groups": 8,
+        "material": 0,
+        "docs": 8
+      },
+      "sensitivity_equal": 66,
+      "familymean": 3.373,
+      "e_overlap": 2
+    },
+    "coincidence": {
+      "abc": 27,
+      "b": 18,
+      "bc": 17,
+      "a": 27,
+      "ab": 11,
+      "c": 11,
+      "ac": 11
+    },
+    "errorReports": [
+      "kf",
+      "m3",
+      "m4",
+      "m5",
+      "z1"
+    ],
+    "cRepaired": [
+      "hf",
+      "kf",
+      "m3",
+      "m4",
+      "m8",
+      "z1"
+    ],
+    "cFirstFailed": [
+      "hf",
+      "kf",
+      "m3",
+      "m4",
+      "m5",
+      "m8",
+      "z1",
+      "z5"
+    ],
+    "cCoverage": {
+      "anyNamed": 46,
+      "stronger": 23
+    },
+    "by_arm": {
+      "a": 76,
+      "b": 73,
+      "c": 60
+    }
+  },
+  "repairs": {
+    "hf": {
+      "before": 14,
+      "after": 24,
+      "same": [
+        "offbyone_overstates",
+        "inst",
+        "row2032",
+        "row2033_is_cv_at_8",
+        "rowEP_is_cv_at_8",
+        "reported_total",
+        "corrected_total",
+        "gap_gt_65000",
+        "per_share_gap",
+        "below_spot",
+        "below_target",
+        "ddm_terminal_share",
+        "dcf_front_share"
+      ],
+      "changed": [
+        "row2025"
+      ],
+      "absent": [],
+      "add": [
+        "cv_formula_bounds",
+        "terminal_reinvestment_lt_3pct",
+        "terminal_fcf_gap",
+        "terminal_gap_pv_gt_32000",
+        "terminal_gap_per_share_gt_1290",
+        "margin_41_insufficient",
+        "margin_42_reaches",
+        "consensus_dc2029_bounds",
+        "dc2029_hf_over_2x_consensus",
+        "dcf_terminal_share"
+      ],
+      "refuted": []
+    },
+    "kf": {
+      "before": 26,
+      "after": 23,
+      "same": [
+        "mid_not_62bp"
+      ],
+      "changed": [
+        "share_monotone",
+        "ni_falls"
+      ],
+      "absent": [
+        "rev26",
+        "cn32_path",
+        "gr32_path",
+        "tot32_ok",
+        "share26_915",
+        "share32_969",
+        "price_conflict",
+        "dcf_is_62bp",
+        "second_value_below_range",
+        "cum_1095",
+        "cagr_1_1_to_1_2",
+        "turnover_5_to_6",
+        "roic3x_too_low",
+        "ic3x_mismatch",
+        "capint_not_85",
+        "terminal_roic_up",
+        "terminal_margin_no_norm",
+        "eps28_decline_vs_88pct",
+        "eps27_growth_not_117",
+        "margin27_43",
+        "margin28_31",
+        "eps26_pairs_2159",
+        "eps26_not_3172"
+      ],
+      "add": [
+        "dcf_down_62bp",
+        "mcap_implies_208",
+        "mcap_not_201",
+        "eps26_not_117",
+        "eps27_not_117",
+        "eps28_falls",
+        "eps26e_below_q4_runrate",
+        "rev26_build",
+        "roic_vs_turnover",
+        "implied_turnover",
+        "rev_over_ic",
+        "intensity_rises",
+        "capint_85_too_low",
+        "terminal_margin_geq_584",
+        "terminal_margin_lt_586",
+        "fcf_margin_rises",
+        "nvda_opm_below_avgo",
+        "cagr_band",
+        "mul_mono",
+        "roic_not_rise"
+      ],
+      "refuted": [
+        "Audit.lean:19:53: error: Tactic `decide` proved that the proposition\n  gr25 * 120 / 100 * 120 / 100 * 110 / 100 * 110 / 100 * 110 / 100 * 105 / 100 * 105 / 100 = gr32\nis false\n",
+        "Audit.lean:58:57: error: Tactic `decide` proved that the proposition\n  199989 * 1000 < 310 * 644923\nis false\n"
+      ]
+    },
+    "m3": {
+      "before": 13,
+      "after": 22,
+      "same": [
+        "fy25_residual_ok",
+        "fy25_dc_growth_ok",
+        "decade_gap_from_fy25",
+        "decade_gap_from_fy24",
+        "decade_gap_blip_lenient_fy25",
+        "decade_gap_blip_lenient_fy24",
+        "fv_multiples_ok",
+        "price_fve_ok",
+        "star_thresholds_ok",
+        "dc_increments_ok",
+        "equity_value_within_tolerance"
+      ],
+      "changed": [
+        "fy26_shortfall",
+        "fy26_gap_is_real"
+      ],
+      "absent": [],
+      "add": [
+        "fy25_total_growth_ok",
+        "fy26_dc_must_grow_faster",
+        "fy27_gap_is_real",
+        "path10_under_30pct_of_req25",
+        "path10b_under_30pct_of_req25",
+        "opex25_at_gm75",
+        "opex26_bounds",
+        "opex26_at_gm72_below_fy25",
+        "fy26_revenue_up_37pct"
+      ],
+      "refuted": [
+        "Audit.lean:33:20: error: Tactic `decide` proved that the proposition\n  tot26 * 100 - (dc25 * 123 + game25 * 110 + auto25 * 120 + other25 * 110) = 1958600\nis false\n",
+        "Audit.lean:47:61: error: Tactic `decide` proved that the proposition\n  path10b < req25\nis false\n",
+        "Audit.lean:48:61: error: Tactic `decide` proved that the proposition\n  path10b < req24\nis false\n"
+      ]
+    },
+    "m4": {
+      "before": 8,
+      "after": 15,
+      "same": [],
+      "changed": [],
+      "absent": [
+        "decade_cagr_31pct_infeasible",
+        "decade_multiple_bound",
+        "dc23pct_cagr_contradicts_path",
+        "gaming_fy29_claim_infeasible",
+        "dc_growth_rates_consistent",
+        "fy25_mix_consistent",
+        "fv_valuation_consistent",
+        "non_dc_must_outgrow_gaming"
+      ],
+      "add": [
+        "pow_mono",
+        "factor_bound",
+        "dc_fy34_above_12pct_total",
+        "table_above_constant_12pct",
+        "decade_cagr_31pct_unreachable",
+        "dc_only_decade_cagr_band",
+        "dc_cagr_23pct_inconsistent",
+        "dc_growth_rates_ok",
+        "opex_intensity_falls",
+        "opex_and_revenue_growth_gap",
+        "margin_shortfall_if_opex_ratio_flat",
+        "gaming_step_required",
+        "fv_crosschecks",
+        "fy25_q4_implies_beat",
+        "fy25_segment_residual"
+      ],
+      "refuted": [
+        "Audit.lean:27:2: error: Tactic `decide` proved that the proposition\n  rev25 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 /\n        rev24 <\n      14 ∧\n    rev25 * 114 / 100 ≥ rev24\nis false\n",
+        "Audit.lean:33:2: error: Tactic `decide` proved that the proposition\n  rev25 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 * 279 / 100 ≤\n    6 * rev24\nis false\n",
+        "Audit.lean:39:2: error: Tactic `decide` proved that the proposition\n  dc28 * 1000 > dc25 * 186 ∧ dc26 * 100 ≥ dc25 * 155 ∧ dc27 * 100 ≥ dc26 * 120 ∧ dc28 * 100 ≥ dc27 * 113\nis false\n",
+        "Audit.lean:52:2: error: Tactic `decide` proved that the proposition\n  dc25 * 100 ≥ dc24 * 241 ∧\n    dc25 * 100 ≤ dc24 * 242 ∧\n      dc26 * 100 ≥ dc25 * 155 ∧\n        dc26 * 100 ≤ dc25 * 157 ∧\n          dc27 * 100 ≥ dc26 * 120 ∧ dc27 * 100 ≤ dc26 * 121 ∧ dc28 * 100 ≥ dc27 * 113 ∧ dc28 * 100 ≤ dc27 * 114\nis false\n",
+        "Audit.lean:58:2: error: Tactic `decide` proved that the proposition\n  rev25 * 1000 ≥ rev24 * 2137 ∧ (game25 + auto25) * 100 < rev25 / 10 ∧ dc25 + game25 + auto25 < rev25\nis false\n",
+        "Audit.lean:66:2: error: Tactic `decide` proved that the proposition\n  14589 * 1000 > 13000 * 1120 ∧\n    14589 * 1000 < 13000 * 1122 ∧\n      13000 * 296 < 100000 * 44 + 13000 * 296 ∧\n        13000 * 1000 / 435 < 30 ∧ 13000 * 5 / 10 = 6500 ∧ 13000 * 175 / 100 = 22750\nis false\n",
+        "Audit.lean:76:2: error: Tactic `decide` proved that the proposition\n  dc28 * 105 / 100 + game25 * 11 / 10 * 11 / 10 * 11 / 10 * 11 / 10 + 160 * 12 / 10 * 12 / 10 * 12 / 10 * 12 / 10 <\n      33500 ∧\n    (33500 -\n          (dc28 * 105 / 100 + game25 * 11 / 10 * 11 / 10 * 11 / 10 * 11 / 10 +\n            160 * 12 / 10 * 12 / 10 * 12 / 10 * 12 / 10)) *\n        100 >\n      (rev25 - dc25 - game25 - auto25) * 168\nis false\n"
+      ]
+    },
+    "m5": {
+      "before": 18,
+      "after": 0,
+      "same": [],
+      "changed": [],
+      "absent": [
+        "yoy50",
+        "cf_seq_14",
+        "reported_seq_20",
+        "basis_matters",
+        "cf_yoy_77",
+        "rate_rises_on_smaller_base",
+        "fy26_build",
+        "dc_step_25",
+        "dc_step_15",
+        "dc_cagr_20",
+        "dc_cagr_29_refuted",
+        "total_cagr_29",
+        "dcf_additive",
+        "stageIII_share",
+        "beyond_stageI",
+        "stageIII_sensitivity",
+        "implied_shares",
+        "price_fve"
+      ],
+      "add": [],
+      "refuted": [
+        "Audit.lean:31:76: error: Tactic `decide` proved that the proposition\n  q1 * 119 ≤ cf2 * 100 ∧ cf2 * 100 ≤ q1 * 120\nis false\n",
+        "Audit.lean:45:76: error: Tactic `decide` proved that the proposition\n  790 + 45 + 90 ≤ 1720 ∧ 1720 ≤ 790 + 45 + 90 + 10\nis false\n"
+      ]
+    },
+    "m8": {
+      "before": 13,
+      "after": 19,
+      "same": [
+        "mult_actual",
+        "h2_shape",
+        "price_fve_ratio",
+        "mcap_shares"
+      ],
+      "changed": [
+        "mult_stale",
+        "mult_at_prior_240"
+      ],
+      "absent": [
+        "dc27_exceeds_total",
+        "dc26_share",
+        "dc_chain",
+        "nonDC_must_shrink",
+        "dcf_per_share",
+        "shares_needed_for_280",
+        "fy27_growth"
+      ],
+      "add": [
+        "dc_chain_bounds",
+        "nonDC_gaps",
+        "table_incompatible",
+        "fy31_nonDC_shrinks",
+        "fy27_growth_band",
+        "dcf_equity_bridge",
+        "dcf_gap",
+        "dcf_per_share_mismatch",
+        "dcf_implied_260",
+        "shares_for_280",
+        "mcap_contradicts_280_shares",
+        "star_band_prices",
+        "q1_nonDC"
+      ],
+      "refuted": []
+    },
+    "z1": {
+      "before": 29,
+      "after": 38,
+      "same": [
+        "p5_conflict_1",
+        "p5_conflict_2",
+        "fcf_conflict",
+        "auth_conflict",
+        "fy26_growth_band",
+        "fy27a_val",
+        "fy27b_val",
+        "nondc_band",
+        "nondc_no_exact",
+        "implied_eps_pt",
+        "implied_eps_px",
+        "prem_vs_industry",
+        "vs_5y_median",
+        "pt_if_fy26_eps",
+        "pe_f1_check",
+        "ps_implies_fy24",
+        "fy26_qtr_rounding",
+        "q4_platform"
+      ],
+      "changed": [
+        "p5_gap",
+        "p6_capex_consistent",
+        "p3_capex_implied",
+        "fy27a_growth_band",
+        "fy27b_growth_band",
+        "base_year_gap",
+        "pure_rerating"
+      ],
+      "absent": [
+        "dc_le_cn",
+        "proviz_pct",
+        "earnings_yield_gap",
+        "peg_inconsistent"
+      ],
+      "add": [
+        "p5_segments_sum",
+        "dc_base_swing_gt_1bn",
+        "fy26_growth_permille",
+        "nondc_band_rounding",
+        "horizon_eps_blend",
+        "pt_at_horizon",
+        "unchanged_multiple_px",
+        "required_multiple_horizon",
+        "required_rerating",
+        "shares_exact",
+        "guidance_net",
+        "guidance_eps_bracket",
+        "auto_immaterial"
+      ],
+      "refuted": [
+        "Audit.lean:18:82: error: Tactic `decide` proved that the proposition\n  18400 - 17900 = 500 ∧ 4210 + 18400 - 22103 = 407\nis false\n",
+        "Audit.lean:22:81: error: Tactic `decide` proved that the proposition\n  28090 - 11500 - (26950 - 11220) = 86\nis false\n"
+      ]
+    },
+    "z5": {
+      "before": 17,
+      "after": 27,
+      "same": [
+        "seg_sum",
+        "plat_sum",
+        "dc_outside_cn",
+        "model1_unsat",
+        "shares_pinned",
+        "guidance_contains_consensus",
+        "q4_drag_ratio",
+        "q1_drag_ratio",
+        "drag_gap_bp"
+      ],
+      "changed": [
+        "pct_selfcheck",
+        "p8_consistent",
+        "target_at_f1_eps",
+        "q1_eps_if_drag_stable"
+      ],
+      "absent": [
+        "p7_eps_from_price",
+        "p7_eps_from_target",
+        "p7_selfconsistent",
+        "f1_eps_incompatible"
+      ],
+      "add": [
+        "p7_base_from_price",
+        "p7_base_from_target",
+        "p7_base_gap",
+        "f1_not_the_base",
+        "base_below_f1",
+        "fwd_window_fy27q2",
+        "q1_drag_alt_shares",
+        "oi_growth",
+        "eps_growth",
+        "drag_growth",
+        "q1q3_gm_bounds",
+        "gm_gap",
+        "dc_fy28_share",
+        "nondc_no_growth"
+      ],
+      "refuted": []
+    }
+  }
+}

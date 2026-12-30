@@ -1,0 +1,4 @@
+sha256 b3b3701de5fa4ecf5ec9555e57375322a5865b91430eec7c483e7dee6bcc210d
+'Bounds.twoIntervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounds.threeIntervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+

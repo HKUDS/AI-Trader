@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><link rel="icon" href="data:,"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投资论证审计 · NVIDIA</title><style>__CSS__</style></head>
+<body>
+<header><div class="top wrap"><a class="brand" href="review.html"><b>F<span>∴</span></b> FINLEAN</a><span class="ticker">NVDA</span><span class="spacer"></span><a href="portfolio_p0.html">四项审计</a><a href="review.html">研报工作台</a><a id="stress">情景压力测试 ↗</a></div></header>
+<main class="wrap">
+<div class="intro"><div><p class="eyebrow">NVIDIA &nbsp; / &nbsp; INVESTMENT RESEARCH</p><h1>原文前提与投资论证</h1>
+<p class="sub">固定每一步的原文输入，检查数字能否相容、前提能否推出结论。</p></div>
+<div id="totals"></div></div>
+<div id="reports" role="group" aria-label="选择英伟达研报"></div>
+<div id="route" aria-label="各环节独立判断"></div>
+<div class="board">
+<aside>
+<div class="controls"><div class="controlrow"><strong>审计问题</strong><span id="count"></span></div>
+<div class="controlrow"><select id="filter" aria-label="筛选判断"></select><input id="query" aria-label="搜索问题" placeholder="搜索指标或年份" type="search"></div></div>
+<div id="list"></div>
+</aside>
+<article id="detail" aria-live="polite"></article>
+</div>
+<details id="policy"><summary>如何看待这些结果？</summary>
+<p>每项只检查列出的前提。先证明至少有一个可行状态，再谈结论。局部相容表示找到一个满足对应数值关系的组合，不能保证不同组合共享同一个可行状态。条件冲突表示在显示精度与同口径假设下，三个数和一条等式无法同时满足。需核实重述、定义与版本。</p>
+<p>两种结果均可表示同一组输入存在支持和不支持该推论的数学见证。它们不表示市场预测、情景概率或整份报告被驳倒。缺少评级标准时，系统保留披露不足。模型补充、未知股息、类别归属和报价时点分别列明。</p>
+<p>原始资料是两份 DBS 英文 PDF 和四份 Phillip 英文公开正文。自动核验只针对形式化后的局部命题，原文解读尚未通过独立语义验收，本轮没有留出样本。数字表仅检查有连续基数的同比与 EBITDA、净利润两种利润率。将半单位舍入宽度视为闭区间，避免把临界点误判为矛盾。</p>
+</details>
+<footer><span id="build"></span><a href="source_audit.json">命题与依赖图 JSON</a><a href="verification/source_audit_result.json">Lean 核验记录 ↗</a></footer>
+</main>
+<script id="auditData" type="application/json">__DOC__</script><script>__JS__</script>
+</body></html>

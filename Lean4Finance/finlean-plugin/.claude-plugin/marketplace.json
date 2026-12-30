@@ -1,0 +1,17 @@
+{
+  "name": "finlean-local",
+  "owner": {
+    "name": "FinLean project"
+  },
+  "plugins": [
+    {
+      "name": "finlean",
+      "source": "./plugins/finlean",
+      "version": "1.1.1",
+      "description": "Compile anchored English NVIDIA company reports in PDF or HTML to financial DSL and Lean. Compare report versions and inspect source-linked evidence."
+    }
+  ],
+  "metadata": {
+    "description": "FinLean tools for source-linked NVIDIA company research audits."
+  }
+}

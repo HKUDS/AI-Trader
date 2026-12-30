@@ -1,0 +1,137 @@
+{
+  "version": "0.1-draft",
+  "status": "preparation_only_not_executed",
+  "purpose": "独立核查原文理解、关键论断覆盖、证据支持与推导前提；不是重复运行数值模型。",
+  "suite": "development_corpus_semantic_review_not_heldout",
+  "independence": {
+    "reviewer_assignments": [],
+    "minimum_initial_readers": 2,
+    "adjudicator_required_for_disagreements": true,
+    "initial_reader_access": "仅原始来源、本文协议和空白任务，不提供候选论断、生成的 Lean、模型结果或差异清单。",
+    "initial_annotation_freeze": "两位读者独立提交带哈希的完整标注后，才匹配候选输出并启动差异裁决。",
+    "access_separation_implemented": false,
+    "limitations": "生成来源包不等于已建立盲审或已取得独立审阅者；本项目开发者此前看过的资料永远不计为本版本未见留出。"
+  },
+  "reading_instructions": [
+    "按原始文档逐页或逐个语义区块阅读，包括图、表、轴、图例、脚注、侧栏、评级定义与披露。保留其他公司和行业背景范围。",
+    "先独立列出关键论断及其重要性，再查看候选系统输出，避免只复核系统已经成功抽出的对象。",
+    "对每个论断记录主体、指标、单位、币种、期间、截至时点、发布日期、预测期限、会计或调整口径、情态、条件和比较对象。未说明的字段保持未知。",
+    "区分原文记载的历史值、已对照的历史值、指引、预测、假设、评级、因果解释和构造反例。原文标为 Actual 不自动获得外部真实性认证。",
+    "每条引用、证据支持、反对、条件限定、假设和计算推导单独标边。链接存在、位置相近和算术相符都不自动建立支持关系。",
+    "表格数据保留行列标题和单位倍率；图形仅转写可读标签或有明确误差范围的估读。不得用回算值替换难辨数字、缺失值或原文不一致。",
+    "供应商名单不自动给出数值份额；数量、收入、利润、存量、流量、财年和日历年不能静默互换。",
+    "多处重复表格、镜像、同事件转载和同一官方披露的转引标记来源依赖，不计为多份独立证据。",
+    "必要的外部资料由读者自行说明需求和来源依据，记录检索时点及文档版本；晚于研报的信息不得用于重新解释当时预测。",
+    "允许多个合理解释、歧义、证据不足、不可读及不适用。缺少前提的推导只在补充明确假设后条件成立，不能用倒推结果充当独立输入。"
+  ],
+  "annotation_schema": {
+    "document": [
+      "source_id",
+      "source_sha256",
+      "reviewer_id",
+      "started_at",
+      "submitted_at",
+      "access_attestation",
+      "reviewed_pages_or_regions",
+      "unreadable_or_unavailable_regions"
+    ],
+    "claim": [
+      "reader_claim_id",
+      "source_locator",
+      "verbatim_excerpt",
+      "normalized_statement",
+      "subject",
+      "metric",
+      "unit_and_scale",
+      "period",
+      "as_of",
+      "accounting_basis",
+      "epistemic_role",
+      "modality",
+      "conditions",
+      "importance",
+      "importance_reason",
+      "allowed_interpretations",
+      "unresolved_fields"
+    ],
+    "source_locator": [
+      "page_or_dom_path",
+      "bbox_or_text_range",
+      "row_header",
+      "column_header",
+      "footnote_locator"
+    ],
+    "edge": [
+      "from_reader_id",
+      "to_reader_id",
+      "relation",
+      "supporting_source_locator",
+      "rationale",
+      "needed_assumptions",
+      "independence_group",
+      "status"
+    ],
+    "relation_options": [
+      "contains",
+      "cites",
+      "reports",
+      "supports",
+      "opposes",
+      "qualifies",
+      "assumes",
+      "derives",
+      "repeats",
+      "supersedes"
+    ],
+    "edge_status_options": [
+      "supported_by_literal_source",
+      "conditional_on_explicit_assumptions",
+      "plausible_but_not_established",
+      "unsupported",
+      "ambiguous",
+      "unreadable"
+    ],
+    "coverage_disposition": [
+      "source_region",
+      "reviewed",
+      "contains_key_claims",
+      "reader_claim_ids",
+      "context_or_disclosure",
+      "unresolved_reason"
+    ]
+  },
+  "comparison_after_freeze": {
+    "match_rule": "按来源定位、命题主体及逻辑含义匹配，不能只按数值一致或字符串相似判断。多种获准解释不强行裁为一个答案。",
+    "counts_to_report_separately": [
+      "eligible_documents",
+      "unavailable_documents",
+      "reviewed_documents",
+      "complete_documents",
+      "critical_claims_in_independent_reading",
+      "matched_critical_claims",
+      "missed_critical_claims",
+      "unsupported_extra_claims",
+      "ambiguous_claims",
+      "correct_evidence_edges",
+      "incorrect_evidence_edges",
+      "missed_evidence_edges",
+      "unit_period_role_errors",
+      "unresolved_adjudications"
+    ],
+    "metrics": [
+      "关键论断召回率：匹配到且含义获准的独立关键论断 / 所有可读范围内的独立关键论断，同时报告未读范围。",
+      "候选论断精确率：获准候选论断 / 纳入比较的候选论断；歧义和弃权单列，不能偷偷删除。",
+      "证据关系精确率与召回率：区分引用、经验支持、限定条件和演绎关系。",
+      "主体、指标、单位、期间、会计口径、预测身份和模态分别报告准确性与未知率。",
+      "按报告族聚合差异和不确定性；不把一个大表的重复单元当作大量独立样本。"
+    ],
+    "acceptance_thresholds": null,
+    "threshold_status": "试点标注及裁决后再冻结验收阈值；当前不得报告最终验收或留出分数。"
+  },
+  "actual_results": {
+    "independent_annotations": 0,
+    "adjudicated_documents": 0,
+    "heldout_evaluations": 0
+  },
+  "source_language_scope": "English reports only; review instructions and interface may be Chinese"
+}

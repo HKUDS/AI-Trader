@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "upstream_commit": "715f0c4dc28b577fc60adf6a6a27e456bdeb356d",
+  "upstream_toolchain": "leanprover/lean4:v4.35.0",
+  "checked_with": "leanprover/lean4:v4.36.0",
+  "upstream_sources_modified": false,
+  "audited_theorems": [
+    "UsLaw.Ref.ok_sound",
+    "ReferenceCheck.valid_reference",
+    "ReferenceCheck.missing_reference_rejected",
+    "ReferenceCheck.reading_record_passes_record_check",
+    "ReferenceCheck.reading_record_is_not_a_proof"
+  ],
+  "scope": "Pinned upstream structure/evidence core with synthetic examples; not full legal corpus or tax model reproduction."
+}

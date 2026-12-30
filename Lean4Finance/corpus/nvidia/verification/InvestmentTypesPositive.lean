@@ -1,0 +1,6 @@
+module
+import ReportModels.NVDAInvestment
+open ResearchCore.InvestmentChain ResearchCore.Finance ReportModels.NVDAInvestment
+#check typedTarget forwardEPS reportPE
+#check funding_to_return_monotone
+#check funding_buy_iff

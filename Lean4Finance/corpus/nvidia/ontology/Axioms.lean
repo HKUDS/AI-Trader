@@ -1,0 +1,8 @@
+module
+import ResearchCore.FinancialOntology
+#print axioms ResearchCore.FinancialOntology.missing_basis
+#print axioms ResearchCore.FinancialOntology.same_concept
+#print axioms ResearchCore.FinancialOntology.margin_formula
+#print axioms ResearchCore.FinancialOntology.book_agrees
+#print axioms ResearchCore.FinancialOntology.rating_agrees
+#print axioms ResearchCore.FinancialOntology.scale_roundtrip

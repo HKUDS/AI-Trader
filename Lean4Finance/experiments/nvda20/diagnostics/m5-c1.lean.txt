@@ -1,0 +1,80 @@
+import Std
+
+/-!
+来源（PDF 物理页）：
+p.1  Q1 收入 44.1bn；Q1 foregone 2.5bn；Q2 指引 45bn，同比 +50%
+p.2  "about 3% sequentially"；若可售 8.0bn H20 则 "14% sequentially, 77% YoY"
+p.6  DC: H1 FY26 79bn，10月/1月季各 +4.5bn → FY26 172bn；FY27 216bn(+25%)；
+     FY28 248bn(+15%)；"29% CAGR from fiscal 2026 to fiscal 2028"
+p.7  "three-year CAGR of 29%"（公司总收入）
+p.15 总收入 130,497 → 278,992 (USD mil)
+p.16 PV I/II/III 840,819/799,169/1,635,677；firm 3,275,665；cash 43,210；
+     debt 8,463；equity 3,310,412；projected shares 24
+-/
+
+namespace NVDA
+
+-- 收入单位：0.1 十亿美元（p.1, p.2）
+def q1 : Int := 441      -- 报告口径 Q1
+def q1lost : Int := 25   -- Q1 foregone H20
+def q2 : Int := 450      -- Q2 指引
+def q2lost : Int := 80   -- Q2 foregone H20
+def prior : Int := 300   -- 由 q2 = prior * 1.5 反推的去年同季
+def cf1 : Int := q1 + q1lost
+def cf2 : Int := q2 + q2lost
+
+-- p.1: 45 = +50% YoY
+theorem yoy50 : q2 * 2 = prior * 3 := by decide
+-- p.2 的 14% 只在反事实基数 46.6 上成立：13.7%
+theorem cf_seq_14 : cf1 * 113 ≤ cf2 * 100 ∧ cf2 * 100 ≤ cf1 * 114 := by decide
+-- 报告口径基数 44.1 上为 20.2%
+theorem reported_seq_20 : q1 * 119 ≤ cf2 * 100 ∧ cf2 * 100 ≤ q1 * 120 := by decide
+theorem basis_matters : q1 * 114 < cf2 * 100 := by decide
+-- p.2 的 77% YoY 成立
+theorem cf_yoy_77 : prior * 176 ≤ cf2 * 100 ∧ cf2 * 100 ≤ prior * 177 := by decide
+
+-- 一般结论：同一分子在较小基数上隐含的增长率更高（基数混用会抬高表观增速）
+theorem rate_rises_on_smaller_base (n q d p : Int) (h : n * 100 = (q + d) * p) :
+    n * 100 = q * p + d * p := by rw [Int.add_mul] at h; exact h
+
+-- p.6 数据中心（单位：bn）
+def dc26 : Int := 172
+def dc27 : Int := 216
+def dc28 : Int := 248
+
+theorem fy26_build : 790 + 45 + 90 ≤ 1720 ∧ 1720 ≤ 790 + 45 + 90 + 10 := by decide
+theorem dc_step_25 : dc26 * 125 ≤ dc27 * 100 ∧ dc27 * 100 ≤ dc26 * 126 := by decide
+theorem dc_step_15 : dc27 * 114 ≤ dc28 * 100 ∧ dc28 * 100 ≤ dc27 * 115 := by decide
+-- FY26→FY28 两年 CAGR 落在 [20%,21%)
+theorem dc_cagr_20 : dc26 * 120 * 120 ≤ dc28 * 100 * 100 ∧
+    dc28 * 100 * 100 ≤ dc26 * 121 * 121 := by decide
+-- p.6 所述 "29% CAGR from fiscal 2026 to fiscal 2028" 被自身数字否定
+theorem dc_cagr_29_refuted : dc28 * 100 * 100 < dc26 * 129 * 129 := by decide
+
+-- p.15 总收入（USD mil）：FY25→FY28 三年 CAGR 落在 [28%,29%)
+def r25 : Int := 130497
+def r28 : Int := 278992
+theorem total_cagr_29 : r25 * 128 * 128 * 128 ≤ r28 * 100 * 100 * 100 ∧
+    r28 * 100 * 100 * 100 ≤ r25 * 129 * 129 * 129 := by decide
+
+-- p.16 DCF（USD mil）
+def pv1 : Int := 840819
+def pv2 : Int := 799169
+def pv3 : Int := 1635677
+def firm : Int := 3275665
+def cash : Int := 43210
+def debt : Int := 8463
+def equity : Int := 3310412
+
+theorem dcf_additive : pv1 + pv2 + pv3 = firm ∧ firm + cash - debt = equity := by decide
+-- 第三阶段（永续）占企业价值 [49%,50%)
+theorem stageIII_share : firm * 49 ≤ pv3 * 100 ∧ pv3 * 100 < firm * 50 := by decide
+theorem beyond_stageI : firm * 74 < (pv2 + pv3) * 100 := by decide
+-- 一般结论：若第三阶段 ≥ 企业价值一半，则其 10% 波动 ≥ 企业价值 5%
+theorem stageIII_sensitivity (f v : Int) (h : f * 50 ≤ v * 100) : f * 5 ≤ v * 10 := by omega
+-- p.16 "24" 股为取整：隐含股数 23.6–23.7bn
+theorem implied_shares : 140 * 23600 ≤ equity ∧ equity ≤ 140 * 23700 := by decide
+-- p.1 Price/FVE 0.96 为向下取整
+theorem price_fve : 14000 * 96 ≤ 13481 * 100 ∧ 13481 * 100 ≤ 14000 * 97 := by decide
+
+end NVDA

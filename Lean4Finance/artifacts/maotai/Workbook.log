@@ -1,0 +1,151 @@
+sha256 39d47037c896da954e122c50094c24d0c7d749608f820d195d0a6d6a58a2fb4b
+'Workbook.legacy_G5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.legacy_H5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.legacy_I5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.legacy_J5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.legacy_K5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.legacy_G8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.legacy_I8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.legacy_J8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.legacy_K8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.legacy_B9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.legacy_E9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.legacy_K9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.legacy_B22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.legacy_B24' does not depend on any axioms
+'Workbook.legacy_B25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.legacy_B30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.legacy_B32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.public_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.public_C31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.public_B40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.public_B43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.public_B48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.public_B50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.public_B52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.public_B54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2025_55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annual_2024_56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.control_53' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:337:22: warning: Variable name `sales` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _sales
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<stdin>:337:28: warning: Variable name `cash` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _cash
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Workbook.needs_H8' does not depend on any axioms
+<stdin>:340:23: warning: Variable name `sales` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _sales
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<stdin>:340:29: warning: Variable name `cash` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _cash
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Workbook.needs_H10' does not depend on any axioms
+'Workbook.needs_B30' does not depend on any axioms
+'Workbook.needs_B32' does not depend on any axioms
+'Workbook.positive_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.different_capital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.annualized_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.observed_B40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.observed_B43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.observed_B48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.observed_B50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.observed_B52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Workbook.observed_B54' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit 0

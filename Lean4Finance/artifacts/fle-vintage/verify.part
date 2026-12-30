@@ -1,0 +1,17 @@
+def verify():
+ text=emit();p=Path('Vintage.lean');p.write_text(text)
+ sys.path.insert(0,str(BASE.parents[1]))
+ from research_pipeline.ontology_host import remote
+ from research_pipeline.verification_helpers import ALLOWED_AXIOMS
+ remote(['artifacts/fle-vintage/Vintage.lean','artifacts/fle-vintage/run_lean.py'],'python -m artifacts.fle-vintage.run_lean')
+ cfg=Path.home()/'.config/finlean';prof=read(cfg/'config.json')
+ ssh=['ssh','-oBatchMode=yes','-oConnectTimeout=12']
+ if prof.get('private_config'):ssh+=['-F',str(cfg/'ssh_config')]
+ log=subprocess.check_output([*ssh,prof['alias'],'cd '+prof['project']+' && cat artifacts/fle-vintage/Vintage.log'],text=True,timeout=45)
+ assert log.startswith('sha256 '+sha(p)) and log.endswith('exit 0\n')
+ checks=re.findall(r"'Vintage\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])",log)
+ assert [n for n,v in checks]==[x['name'] for x in read(R/'freeze.json')['items']] and all(not v or set(v.split(', '))<=ALLOWED_AXIOMS for n,v in checks)
+ Path('Vintage.log').write_text(log)
+ save('verified.json',dict(host='Claude Code',source=sha(R/'freeze.json'),lean=sha(p),log=sha(Path('Vintage.log')),theorems=[n for n,v in checks]))
+ print('checked',len(checks))
+

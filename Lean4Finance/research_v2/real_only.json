@@ -1,0 +1,20 @@
+{
+  "effective": "2026-12-18",
+  "scope": "NVDA published English company research",
+  "active": "published",
+  "allowSynthetic": false,
+  "allowStressAsQuestions": false,
+  "allowMutants": false,
+  "disabled": [
+    "R1",
+    "transport_v2",
+    "H1/PE",
+    "H1/PB",
+    "H1/DCF",
+    "H1/rating",
+    "H1/evidence"
+  ],
+  "archived": "Historical mixed results remain immutable. Only H1/published may appear in active scoring.",
+  "denominator": "All eligible real items, including missing answers. Separate actual report diagnostics from performance evaluation.",
+  "newQuestions": "A real source, stable document fingerprint, page or passage, metric, period and independently observable reference are required. Otherwise mark unverified."
+}

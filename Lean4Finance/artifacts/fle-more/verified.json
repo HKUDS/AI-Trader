@@ -1,0 +1,29 @@
+{
+  "host": "Claude Code",
+  "source": "0123c2d696f5327821a4dde5fc780bed79ab16557e567ece8d66a5acb9989c4a",
+  "lean": "584b3d0450aac2710787ffa9592d7f09fd0286324190b519ec326f1a4dfcb958",
+  "log": "dc3932353c9b853f9126b99a91efb7fba7ae5aafc7e189ae278e288a705ab3a7",
+  "theorems": [
+    "output_gap",
+    "change_both",
+    "mixed_fit",
+    "no_single_version",
+    "consistent_difference",
+    "derived_gap",
+    "growth_21",
+    "growth_41",
+    "growth_53",
+    "growth_55",
+    "growth_64",
+    "growth_101",
+    "whole_pct_compatible",
+    "growth_103",
+    "above_midpoints",
+    "mean_premium",
+    "income_basis",
+    "brand_1",
+    "brand_2",
+    "brand_3",
+    "core_brands"
+  ]
+}

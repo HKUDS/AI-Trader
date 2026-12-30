@@ -1,0 +1,21 @@
+module
+import ReportModels.StrategyCases
+#print axioms ResearchCore.Strategy.long_short_opposites
+#print axioms ResearchCore.Strategy.costs_do_not_improve_pnl
+#print axioms ResearchCore.Strategy.long_fill_below_stop_worse
+#print axioms ResearchCore.Strategy.short_fill_above_stop_worse
+#print axioms ResearchCore.Strategy.zero_entry_rejected
+#print axioms ResearchCore.Strategy.negative_exit_rejected
+#print axioms ResearchCore.Strategy.zero_planned_risk_rejected
+#print axioms ResearchCore.Strategy.equal_component_returns_do_not_identify_weight
+#print axioms ResearchCore.Strategy.mixture_between
+#print axioms ReportModels.StrategyCases.S590189897a330a_value
+#print axioms ReportModels.StrategyCases.S83622c5333fbe4_value
+#print axioms ReportModels.StrategyCases.S4611ea96db5871_value
+#print axioms ReportModels.StrategyCases.Sbbef4d11ffdf93_value
+#print axioms ReportModels.StrategyCases.Sbbef4d11ffdf93_display
+#print axioms ReportModels.StrategyCases.Sf0b3f063452a60_value
+#print axioms ReportModels.StrategyCases.Sec165ad7313fae_value
+#print axioms ReportModels.StrategyCases.Scad6ee49f58b2a_value
+#print axioms ReportModels.StrategyCases.S0aabbcc2a28e14_value
+#print axioms ReportModels.StrategyCases.S2029f8bbd366a8_value

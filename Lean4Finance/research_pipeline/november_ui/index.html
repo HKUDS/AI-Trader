@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DBS · NVIDIA 全局论证审计</title><style>__CSS__</style></head>
+<body>
+<header><div class="wrap bar"><a href="review.html" class="brand">FINLEAN</a><span class="ticker">NVDA / DBS</span><i></i><a href="source_audit.html?report=dbs-nov">六份研报</a><a href="source_lean.html?report=dbs-nov#ng_no_original">PDF × Lean ↗</a></div></header>
+<main class="wrap">
+<div class="intro"><div><small>DBS GROUP RESEARCH　 /　18 NOV 2026</small><h1>原始前提能推出 BUY 吗？</h1>
+<p>英伟达公司 · 12 个月目标价 200 美元 · CY27F 市盈率 13 倍</p></div><div id="stats"></div></div>
+<nav id="tabs"></nav>
+<section id="panel-result">
+<div class="summary"><div><small>全量联合模型　 /　UNSAT</small><h2>原表的同口径约束不能同时成立</h2>
+<p>34 条关系中，16 条即使放宽到完整的舍入区间仍各自无解。没有满足全部约束的世界，因此不能据此证明 BUY，也没有满足全量前提的反例。</p></div>
+<a class="btn" href="source_lean.html?report=dbs-nov#ng_no_original">定位冲突与证明 ↗</a></div>
+<div class="panel"><h2>四种问题，四个不同的判定</h2><p class="fine">各行分别列出前提。后面三行固定全部金额区间，隔离 16 条冲突的比例关系，不能当作原文全量结论。</p>
+<div id="decisions"></div><div class="links"><a href="november_p0.html">证据、业务机制与多模型检验 →</a><a href="november_attribution.html">逐项核对 16 处差异的来源与评级影响 →</a></div></div>
+<div class="panel bridge"><small>不依赖月度拆分的充要条件</small><h2>要保证通过 BUY，CY27F 每股盈利至少要多少？</h2>
+<p>用 125.53 ÷ 8.19 计算首页隐含远期 EPS，约为 15.3272 美元。只用显示点值、固定的 13 倍和含息规则，允许任何非负同期股息。</p>
+<div class="bridges"><div>大盘股 · 超过 10%<b>CY27F EPS &gt; 69.30% × 远期 EPS</b><span>严格高于约 10.621769 美元</span></div>
+<div>小盘股 · 超过 15%<b>CY27F EPS &gt; 72.45% × 远期 EPS</b><span>严格高于约 11.104577 美元</span></div></div>
+<p class="fine">最弱性限定于这种比例下界。等号处取零股息即可让相应评级失效。若已知股息为正，实际所需 EPS 可以更低。原文没有明确给出这个跨期下界。</p>
+<div class="links" id="repairLinks"></div></div>
+<div class="columns">
+<div class="panel"><h3>从经营叙述到盈利</h3><div id="reasoning"></div></div>
+<div class="panel"><h3>从盈利到评级</h3><div id="valuation"></div></div>
+</div>
+<div class="panel"><h3>原文还有两处需要区分</h3>
+<p>标题日期为 11 月 18 日，收盘价标注 11 月 20 日。此处只做留存快照内部审计，无法认定标题日已知报价。</p>
+<p>第 3 页的 BUY 是 12 个月含息回报条件。强买与卖出另用 3 个月和催化剂，负收益区间按字面存在重叠。即使通过 BUY 门槛，也没有证明五档标签唯一或未来实际获利。</p>
+<div class="links" id="caveats"></div></div>
+</section>
+<section id="panel-accounting" hidden>
+<div class="panel"><h2>用同一套金额复核 34 条关系</h2>
+<p>两期相邻的同比和同年利润率共享 30 项金额。印刷金额允许 ±0.5 百万美元，比例允许 ±0.05 个百分点。以闭区间保留所有舍入端点。</p>
+<p>固定全部金额范围，只允许解除比例等式时，18 条关系可共同成立，另外 16 条中加回任何一条都会使系统无解。这个最小删除集合只对上述修改范围有效。</p><div id="accountLinks" class="links"></div></div>
+<div class="panel"><div class="line"><h3>逐条查看</h3><select id="mode" aria-label="筛选勾稽"><option value="failed">冲突关系 · 16</option><option value="ok">共同相容 · 18</option><option value="all">全部 · 34</option></select></div><div class="scroll" id="rules"></div>
+<p class="fine">替代基数只作诊断，表示为保留印刷比例与结果而反算的基数。报告未披露这些基数，不代表原文采用了重述。点击指标定位原文与局部最小冲突证明。</p></div>
+</section>
+<section id="panel-witness" hidden>
+<div class="panel"><small>条件模型　 /　不属于原始全量反例</small><h2>只改变 2028 年 1 月的利润分配</h2>
+<p>保持财年金额、股数、13 倍估值、股息、市场数据和交付条件相同。模型从评级不等式反解临界值，未用 200 美元挑选正反两组见证。</p>
+<div class="eq">CY27 利润 = FY28 利润 − 2028 年 1 月利润 + 2027 年 1 月利润</div>
+<div class="scroll" id="models"></div>
+<div id="proofLinks" class="links"></div></div>
+<div class="panel">
+<h3>连续区间内，评级在哪里改变？</h3>
+<p class="fine">横轴为 2028 年 1 月占 FY28 年利润的比例。彩条表示数学可行区间的分段，不表示概率。滑动只在补充模型中演算。</p>
+<div class="legend"><span>两档均通过</span><span>仅大盘通过</span><span>两档均未通过</span></div>
+<input id="slider" aria-label="一月利润占比" type="range" min="0" max="100" step=".001" value="8.333">
+<div class="line fine"><span>0%</span><span>小盘临界 38.47%　 大盘临界 41.35%</span><span>100%</span></div>
+<div id="presets" class="links"></div>
+<div id="output" aria-live="polite"></div>
+<p class="fine">临界点按精确分数判断。41.35% 的单月利润集中度极高。这个见证揭示了模型缺失的约束，无法据此判断现实中发生的可能性。</p>
+<div id="boundLinks" class="links"></div></div>
+<div class="panel"><h3>为构造见证额外采用的约定</h3>
+<ol>
+<li>用两列财年 P/E、净利润与 125.53 美元报价推算两期股数，按一个月与十一个月加权。假设两年利润可直接作为同口径 EPS 的分子。</li>
+<li>取 2027 年 1 月利润为 FY27 的十二分之一。2028 年 1 月与余下 11 个月利润均非负，没有事先指定季节性上限。</li>
+<li>例中让同期股息等于参考价乘首页 0.03% 的股息率。报告没有确认该股息率的预测期间。一般收益判据只要求同期间股息非负。</li>
+<li>交付金额取资金和部署后订单与产能中的较小者。例中订单和产能采用 FY28 销售额，资金与部署系数取 1。季度毛利率取原区间中点。</li>
+<li>两组见证均不强制 8.19 倍的盈利口径等于 CY27F。加入该条件后，反例会被排除。用 200 美元反解的行仅展示目标价可达。</li></ol></div>
+</section>
+<section id="panel-evidence" hidden>
+<div class="panel"><h2>逐页证据与作用</h2><p>7 页、558 个文本块，按 37 组陈述与 33 行表格登记。点击可在内嵌 PDF 中查看原文。图表只保留图形语境，不从像素猜测价格。法律披露和联系信息不作为投资前提。</p>
+<div id="pages" class="links"></div></div><div id="ledger"></div>
+</section>
+<section id="panel-proof" hidden><div class="panel">
+<h2>Lean 定理与核验记录</h2><p id="proofStatus"></p>
+<div class="links"><a href="verification/november_global_result.json">公理审计 JSON</a><a href="november_global.json">模型账本 JSON</a><a href="verification/november_global_execution.log">执行记录</a></div>
+<input id="search" type="search" aria-label="查找证明" placeholder="搜索定理名称、主题或代码"><div id="proofList"></div></div></section>
+<footer>本页验证编码后的局部语义和联合模型。未完成独立语义验收，未作价格预测或留出检验。<br><span id="digest"></span></footer>
+</main><script id="data" type="application/json">__DOC__</script><script>__JS__</script></body></html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FinLean · 投资论证覆盖复测</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f4;color:#18302f;font:15px/1.6 system-ui,"PingFang SC",sans-serif;margin:0}header{background:#112e31;color:#f8f7ef}main,header div{max-width:1420px;margin:auto;padding:24px 4%}h1{font-size:clamp(22px,3vw,34px);margin:5px 0}h2{font-size:19px;margin:3px 0 10px}h3{font-size:15px;margin:12px 0 4px}header small{color:#a8dbcf;letter-spacing:2px}p{margin:6px 0}small,footer{color:#536a67;font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.box,section{border:1px solid #dce3de;background:white;border-radius:9px;padding:16px;min-width:0;overflow-wrap:anywhere}section,nav{margin:16px 0}.grid b{display:block;font-size:26px}.grid span{font-size:14px}nav{display:flex;gap:7px;flex-wrap:wrap}.scroll{overflow:auto}table{border-spacing:0;width:100%;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid #e2e8e4;padding:8px}th{background:#eaf1ee}button{border:1px solid #c7d4d1;background:white;color:#1d4743;font:inherit;padding:7px 13px;border-radius:6px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}button.on,button:hover{background:#156056;color:white}.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;align-items:start}#list{max-height:615px;overflow:auto}#list button{display:block;text-align:left;width:100%;margin-bottom:5px;font-size:14px}.badge{display:inline-block;margin:2px;padding:2px 7px;font-size:12px;border-radius:4px}.yes{background:#d9f2e8;color:#12604a}.no{background:#fceddc;color:#964117}summary,a{cursor:pointer;color:#156056}aside{background:#eff5f2;border-left:3px solid #438375;padding:9px;margin:10px 0}details{margin:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:370px;overflow:auto;font:13px/1.6 Menlo,monospace;background:#183938;color:#e9f3ef;padding:11px;border-radius:5px}#detail{min-height:340px}footer{margin:18px 0}footer p{max-width:1000px}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}#list{max-height:240px}.box,section{padding:10px}main{padding:13px}.grid b{font-size:21px}button{padding:7px 9px}}
+
+input,select{min-width:0;max-width:100%;padding:8px;border:1px solid #d9e0dc;border-radius:7px;font:inherit}.mini{font-size:13px;padding:3px 8px;margin:2px}#detail{max-height:690px;overflow:auto}.grid b{font-size:clamp(17px,1.8vw,26px)}#search{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}input{flex:1 1 190px}tr:hover td{background:#eff6f4}
+</style><header><div><small>FINLEAN　/　P0-6b.1　/　开发复测</small><h1>取消固定条数后，保留了多少投资论证？</h1><p>英伟达 · 4 份英文研报 · 140 页 · 48 个固定主题。按章节与页面提取，复核每条陈述及其依据。</p></div></header>
+<main><nav id="bench"><button>上轮封存成绩</button><button>旧稿同流程复评</button></nav>
+<div id="cards" class="grid"></div><section><h2>各篇变化</h2><div id="summary" class="scroll"></div><aside id="msg"></aside><p class="sub">左侧为固定条数旧稿，右侧为自适应新稿。陈述及数学命题均为各自生成，只有 48 个主题能逐项配对。</p><details><summary>完整指标与分母</summary><div class="scroll" id="compare"></div></details></section>
+<section><h2>从原始文本到数值核验</h2><div id="flow" class="scroll"></div><small>未关联的候选可能是重复、背景信息或遗漏。引用同一数字不代表直接证明。原文块可反查所支持的陈述和命题。</small></section>
+<nav id="reports"></nav><nav id="tabs"></nav><div id="search"><input id="find" placeholder="检索当前标签中的陈述、原文或公式"><select id="filter" aria-label="状态"></select><button id="clear">重置</button><small id="count"></small></div>
+<div class="split"><div id="list" class="list"></div><div id="detail" class="box"></div></div>
+<footer><p>F 为完整支持，P 为部分支持，X 为实质错误，M 为遗漏。D 为直接检验，R 为局部旁证，N 为未表达，B 为口径错配。二审 D 要求独立数学审核和第二位全文评审认可同一直接命题。严格 D 进一步要求三方一致、命题及其输入有充分依据。</p>
+<p>Claude Code 默认模型 <span id="backend"></span>。同一批已见报告，不能代表新样本。图形及未能读取的证据仍待人工复核。~ 只放宽右侧印刷值的半个末位，反证仅针对给定表达式和参数条件。</p>
+<details><summary>Lean 内核日志</summary><pre id="log"></pre></details></footer></main><script>
+const d=__SCORES__,$=x=>document.getElementById(x),e=x=>String(x??'—').replace(/[<>"'&]/g,c=>'&#'+c.charCodeAt(0)+';'),put=(s,h)=>$(s).innerHTML=h,p=x=>'<p>'+e(x)+'</p>',det=(n,h)=>'<details><summary>'+e(n)+'</summary>'+h+'</details>',code=x=>'<pre>'+e(x)+'</pre>',tag=(s,v)=>'<span class="badge '+(v?'yes':'no')+'">'+e(s)+'</span>',note=z=>tag(z[0],['D','F'].includes(z[0]))+e(z.at(-1))+'<br>',pct=(x,n)=>n?(x*100/n).toFixed(1)+'%':'—',arr=(a,b)=>a+' → '+b
+const table=(head,rows)=>'<table><thead><tr>'+head.map(s=>'<th>'+e(s)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(s=>'<td>'+e(s)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+let c=d.cases[0],tab=0,j=0,base=0,items=[]
+const fields=[['两轮语义忠实','both','rows'],['引用整行充分','loc','rows'],['语义和引文均通过','joint','rows'],['完整主题','topics',48],['数学评审 D','direct',48],['二审 D','confirmed',48],['严格 D','strict',48],['完整论证','complete',4],['Lean 检验','kernel','tests'],['命题三审忠实','aligned','kernel'],['命题与输入均充分','grounded','kernel'],['输入引用充分','supported','inputs']]
+const prior=t=>base?t.repeat:t.previous
+function overview(){
+ let a=base?d.control:d.old,b=d.now
+ for(let [i,v] of Array.from($('bench').children).entries())v.classList.toggle('on',i===base)
+ put('cards',[0,2,3,6].map(i=>{let [t,k,g]=fields[i],n=a[g]??g,m=b[g]??g;return '<div class="box"><small>'+t+'</small><b>'+arr(pct(a[k],n),pct(b[k],m))+'</b><span>'+arr(a[k]+'/'+n,b[k]+'/'+m)+'</span></div>'}).join(''))
+ put('summary',table(['报告','陈述数','语义忠实','引文充分','两者兼备','完整 / 12','二审 D','严格 D'],d.cases.map(x=>{let a=base?x.control:x.before,b=x.now;return[x.name,arr(a.rows,b.rows),...['both','loc','joint'].map(k=>arr(pct(a[k],a.rows),pct(b[k],b.rows))),...['topics','confirmed','strict'].map(k=>arr(a[k],b[k]))]})))
+ put('compare',table(['指标','旧稿','自适应','变化'],fields.map(([t,k,g])=>{let n=a[g]??g,m=b[g]??g;return[t,a[k]+'/'+n,b[k]+'/'+m,(100*b[k]/m-100*a[k]/n).toFixed(1)+' 个百分点']})))
+ let ts=d.cases.flatMap(x=>x.topics)
+ $('msg').textContent='固定主题中 '+ts.filter(x=>!prior(x).current&&x.current).length+' 个新增完整，'+ts.filter(x=>prior(x).current&&!x.current).length+' 个失去完整支持。四篇等权的语义与引文共同通过率为 '+arr(pct(d.macro[base?'control':'old'].joint,1),pct(d.macro.now.joint,1))+'。整篇通过 '+b.complete+'/4。'
+}
+put('flow',table(['报告','页数','分段','文本块','初始候选','未关联','正式陈述','支持边','Lean / 提交'],d.cases.map(x=>{let n=x.counts;return[x.name,n.pages,n.sections,n.sourceBlocks,n.raw,n.rawUnlinked,x.now.rows,n.edges,x.now.kernel+'/'+x.now.tests]})))
+$('log').textContent=d.log;$('backend').textContent=d.model.join(', ')
+const go=(t,i,s)=>'<button class="mini" data-tab="'+t+'" data-row="'+i+'">'+e(s)+'</button>',rl=xs=>xs.map(n=>go(1,n-1,'陈述 '+n)).join('')||'无',fl=xs=>xs.map(n=>go(2,Object.keys(c.goals).indexOf(n),n)).join('')||'无',cl=xs=>xs.map(n=>go(3,n-1,'候选 '+n)).join('')||'无',ev=xs=>xs.map(([n,t])=>'<p>'+go(4,n,'p'+c.index.trace[n][1]+' #'+n)+e(t)+'</p>').join('')
+function show(idx){
+ j=idx;let h='',pg=1
+ if(tab===0){
+  let t=c.topics[j],o=prior(t);pg=t.page
+  h='<h2>'+t.id+' · '+e(t.topic)+'</h2>'+tag(t.current?'完整':'不完整',t.current)+p('主题　'+arr(o.current?'通过':'未通过',t.current?'通过':'未通过'))+p('参考页 '+pg+'　数学等级 '+arr(o.math[1],t.math[1]))+tag('二审 D',t.confirmed)+tag('严格 D',t.strict)+'<h3>两轮语义审核与数学评语</h3>'+note(t.a.slice(1))+note(t.b.slice(1))+note(t.math.slice(1))+det('旧稿意见',note(o.a.slice(1))+note(o.b.slice(1))+note(o.math.slice(1)))+'<h3>评审引用的陈述</h3>'+rl([...new Set(t.a[2].concat(t.b[2]))])+'<h3>数学复核映射</h3>'+fl(t.math[2])+det('该主题下登记的全部陈述',rl(c.rows.filter(x=>x.topic===t.id).map(x=>x.id)))
+ }else if(tab===1){
+  let r=c.rows[j];pg=r.pages[0]
+  h='<h2>陈述 '+r.id+' · '+e(r.kind)+'</h2>'+p(r.claim)+p(r.reviewStatus)+go(0,r.topic-1,c.topics[r.topic-1].topic)+tag(r.all?'共同通过':'待核',r.all)+'<h3>两轮语义与引用复核</h3>'+[r.a,r.b,r.loc].map(note).join('')+'<h3>上游陈述</h3>'+rl(r.parents)+'<h3>本行支持的陈述</h3>'+rl(c.rows.filter(x=>x.parents.includes(r.id)).map(x=>x.id))+'<h3>同主题且引用相同数字块的公式</h3>'+fl(r.formulaHints)+'<h3>原始候选</h3>'+cl(r.rawIds)+'<h3>原文证据</h3>'+ev(r.citations)
+ }else if(tab===2){
+  let f=Object.values(c.goals)[j];h='<h2>'+e(f.id)+'</h2>'+tag(f.direction==='prove'?'成立':'反证',f.direction==='prove')+tag(f.strict?'命题与输入通过':'语义或证据待核',f.strict)+p(f.meaning)+code(f.expr)+p('左式 '+f.lhs+'　右式 '+f.rhs+'　容差 '+f.tolerance)+p(f.limits)+[f.a,f.b,f.formal].map(note).join('')+det('实际 Lean 命题',code(d.theorems[c.key+'.'+(f.direction==='prove'?'verify_':'reject_')+f.id]))+'<h3>共用原始数字的同主题陈述</h3>'+rl(c.rows.filter(x=>x.formulaHints.includes(f.id)).map(x=>x.id))
+  for(let n of f.depends.concat(f.against)){let x=c.inputs[n];h+=det(n+' · '+x.label+' · '+x.token+' '+x.unit,p(x.period+' · '+x.role)+note(c.inputChecks[n])+ev(x.context))}
+ }else if(tab===3){
+  let x=c.index.candidates[j];pg=c.index.trace[x.refs[0]][1]
+  h='<h2>候选 '+x.id+'</h2>'+tag(x.mapped.length?'已关联':'未直接关联',x.mapped.length)+p(x.claim)+p(x.disposition.join(' · '))+'<h3>对应正文</h3>'+rl(x.mapped)+'<h3>其中至少共享一个原始块</h3>'+rl(x.sameSource)+'<h3>原始引用</h3>'+ev(x.refs.map(n=>[n,c.blocks[n]]))
+ }else if(tab===4){
+  let [n,page,cs,rs,fs]=c.index.trace[j];pg=page
+  h='<h2>第 '+page+' 页 · 块 '+n+'</h2>'+p(c.blocks[n])+'<h3>邻近原文</h3>'+ev(c.index.trace.slice(Math.max(0,n-3),n+4).filter(x=>x[1]===page&&x[0]!==n).map(x=>[x[0],c.blocks[x[0]]]))+'<h3>候选</h3>'+cl(cs)+'<h3>引用本块的陈述</h3>'+rl(rs)+'<h3>本块直接供数</h3>'+fl(fs)
+ }else h='<h2>未证及阻断</h2><small>下列原始评语可能与逐项记录冲突，统计以逐项 ID 和核验结果为准。</small>'+c.notes.map(p).join('')+'<h3>输入与公式阻断</h3>'+code(JSON.stringify(c.blocked,null,2))+det('未决条件',code(JSON.stringify(c.gaps,null,2)))+det('分段记录',code(JSON.stringify(c.index.sections,null,2)))+det('初始候选解析问题',code(JSON.stringify(c.index.problems)))+det('格式和支持关系诊断',code(JSON.stringify(c.formatNotes)))+det('修订与归并记录',code(JSON.stringify([c.index.corrections,c.index.merges])))
+ put('detail',h+'<p><a target="_blank" rel="noopener" href="'+e(c.url)+'#page='+pg+'">打开英文原件第 '+pg+' 页 ↗</a></p>');$('detail').scrollTop=0
+ for(let el of $('list').children)el.classList.toggle('on',+el.dataset.i===j)
+}
+function button(t,i,a){return '<button data-i="'+i+'" class="'+(a?'on':'')+'">'+e(t)+'</button>'}
+function search(){
+ let q=$('find').value.toLowerCase(),pos=$('filter').selectedIndex
+ let matches=items.filter(([s,i,b])=>(!pos||pos===(b?1:2))&&s.toLowerCase().includes(q))
+ $('count').textContent=matches.length+' / '+items.length
+ put('list',matches.map(([s,i])=>button(s.slice(0,76),i,false)).join(''));$('list').scrollTop=0
+ if(matches.length)show(matches.some(x=>x[1]===j)?j:matches[0][1]);else put('detail','无匹配内容')
+}
+function render(n=0){
+ j=n
+ put('reports',d.cases.map((x,i)=>button(x.name,i,x===c)).join(''));put('tabs',['12 个主题',c.rows.length+' 条陈述','Lean 与输入','原始候选','原文反查','缺口及阻断'].map((x,i)=>button(x,i,tab===i)).join(''))
+ let data=[c.topics,c.rows,Object.values(c.goals),c.index.candidates,c.index.trace,[null]][tab]
+ items=data.map((x,i)=>{
+ if(tab===0)return [x.id+'　'+x.topic+'　·　'+(x.current?(prior(x).current?'保留':'新增完整'):prior(x).current?'退步':'不完整'),i,x.current]
+ if(tab===1)return [x.id+' · '+(x.all?'通过':'待核')+'　'+x.claim,i,x.all]
+ if(tab===2)return [x.id+'　'+x.expr+'　'+x.meaning,i,x.strict]
+ if(tab===3)return [x.id+' · '+(x.mapped.length?'关联':'未关联')+'　'+x.claim,i,x.mapped.length]
+ if(tab===4)return ['p'+x[1]+' #'+x[0]+'　'+c.blocks[i],i,x[3].length]
+ return ['缺口与阻断',i,true]})
+ $('find').value='';put('filter',['全部',tab>2?'已关联':'通过',tab>2?'未关联':'待核'].map(x=>'<option>'+x+'</option>').join(''));search()
+}
+$('find').oninput=search;$('filter').onchange=search;$('clear').onclick=()=>render()
+for(let id of ['reports','tabs','list'])$(id).onclick=x=>{let n=x.target.dataset.i;if(n===undefined)return;if(id==='list')return show(+n);if(id==='tabs')tab=+n;else{c=d.cases[+n];tab=0}render()}
+$('detail').onclick=x=>{if(x.target.dataset.tab!==undefined){tab=+x.target.dataset.tab;render(+x.target.dataset.row);$('list').querySelector('.on')?.scrollIntoView({block:'nearest'})}}
+$('bench').onclick=x=>{if(x.target.tagName==='BUTTON'){base=[...$('bench').children].indexOf(x.target);overview();render(j)}}
+overview();render()
+</script></html>

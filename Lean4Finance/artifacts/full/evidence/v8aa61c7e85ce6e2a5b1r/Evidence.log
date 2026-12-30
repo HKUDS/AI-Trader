@@ -1,0 +1,7 @@
+sha256 efd143aa0aac30d72f4c637350b0a7987d52948e9e8c561f1333892c391fe99a
+'Evidence.p0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Evidence.p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Evidence.p2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Evidence.p3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Evidence.p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+

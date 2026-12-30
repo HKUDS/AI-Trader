@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 -I "$(dirname "$0")/finlean_cli.py" "$@"

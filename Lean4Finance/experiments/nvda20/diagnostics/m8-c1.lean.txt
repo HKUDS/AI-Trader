@@ -1,0 +1,68 @@
+import Std
+
+/- Sources: p.1 (price 223.47, FVE 280, "from $260", Q1 81.6, guide 91);
+   p.6 (DC 3->194->361; +50/20/15/8%; >806 FY31; 30x/20x);
+   p.7 (80% FY27 total revenue growth);
+   p.12 (Revenue 215,938 / 357,720 / 824,603; AdjEPS 8.00 / 12.02);
+   p.13 (Equity 6,252,859; shares 24; FVE 280; prior 240). Units: USD Mil, cents where noted. -/
+
+-- 1. DC share > 100% of total revenue in FY2027 (p.6 vs p.12)
+theorem dc27_exceeds_total (rev dc nd : Int)
+    (hrev : rev = 357720) (hdc : dc = 361000)
+    (hdec : rev = dc + nd) (hnd : 0 ≤ nd) : False := by omega
+
+theorem dc26_share (rev dc : Int) (hrev : rev = 215938) (hdc : dc = 194000) :
+    1000 * dc > 890 * rev := by omega
+
+-- 2. Growth-rate chain p.6, exact linear encoding of 50/20/15/8%
+theorem dc_chain (dc27 dc28 dc29 dc30 dc31 : Int)
+    (h27 : dc27 = 361000)
+    (h28 : 2 * dc28 = 3 * dc27) (h29 : 5 * dc29 = 6 * dc28)
+    (h30 : 20 * dc30 = 23 * dc29) (h31 : 25 * dc31 ≥ 27 * dc30) :
+    806000 ≤ dc31 ∧ dc31 ≥ 807052 := by omega
+
+-- non-DC revenue must shrink below its FY2026 level
+theorem nonDC_must_shrink (dc31 rev31 nd31 nd26 : Int)
+    (hdc : dc31 ≥ 807052) (hrev : rev31 = 824603)
+    (hdec : rev31 = dc31 + nd31) (hnd : 0 ≤ nd31)
+    (h26 : nd26 = 215938 - 194000) :
+    nd31 < nd26 ∧ 1000 * dc31 > 975 * rev31 := by omega
+
+-- 3. Stated multiples (30x/20x) incompatible with FVE 280 and p.12 EPS
+theorem mult_stale (fve e27 e28 : Int)
+    (hf : fve = 28000) (h27 : e27 = 800) (h28 : e28 = 1202)
+    (hc27 : fve ≤ 30 * e27) (hc28 : fve ≤ 20 * e28) : False := by omega
+
+theorem mult_actual (fve e27 e28 : Int)
+    (hf : fve = 28000) (h27 : e27 = 800) (h28 : e28 = 1202) :
+    fve = 35 * e27 ∧ 23 * e28 < fve ∧ fve < 24 * e28 := by omega
+
+theorem mult_at_prior_240 (fve e27 e28 : Int)
+    (hf : fve = 24000) (h27 : e27 = 800) (h28 : e28 = 1202) :
+    fve = 30 * e27 ∧ fve ≤ 20 * e28 := by omega
+
+-- 4. p.13 DCF: equity value / stated shares implies ~260, not 280
+theorem dcf_per_share (equity sh fve : Int)
+    (he : equity = 6252859) (hs : sh = 24000) (hf : fve = 280) :
+    260 * sh ≤ equity ∧ equity < 261 * sh ∧ fve * sh > equity := by omega
+
+theorem shares_needed_for_280 (equity sh : Int)
+    (he : equity = 6252859) (h : 280 * sh ≥ equity) : sh ≥ 22332 := by omega
+
+-- 5. FY2027 growth: table ~65.7%, text claims 80%
+theorem fy27_growth (r26 r27 : Int) (h26 : r26 = 215938) (h27 : r27 = 357720) :
+    1656 * r26 < 1000 * r27 ∧ 1000 * r27 < 1658 * r26 ∧ ¬ (5 * r27 = 9 * r26) := by omega
+
+-- H2 shape implied by Q1 81.6 + guide 91 (p.1) under each growth path
+theorem h2_shape (q1 q2 r27 r80 : Int)
+    (hq1 : q1 = 81600) (hq2 : q2 = 91000) (hr : r27 = 357720)
+    (h80 : 5 * r80 ≥ 9 * 215938) :
+    r27 - q1 - q2 = 185120 ∧ 2 * q2 < r27 - q1 - q2 ∧ r27 - q1 - q2 < 2 * 93000
+      ∧ 2 * 108000 < r80 - q1 - q2 := by omega
+
+-- 6. Passes: Price/FVE 0.80 and market-cap share count
+theorem price_fve_ratio (p f : Int) (hp : p = 22347) (hf : f = 28000) :
+    79 * f ≤ 100 * p ∧ 100 * p < 80 * f := by omega
+
+theorem mcap_shares (mc px : Int) (hm : mc = 5412560) (hp : px = 22347) :
+    24000 * px ≤ 100 * mc ∧ 100 * mc < 25000 * px := by omega

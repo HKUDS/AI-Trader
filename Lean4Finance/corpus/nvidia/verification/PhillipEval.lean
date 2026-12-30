@@ -1,0 +1,53 @@
+module
+import ReportModels.PhillipRevisions
+public meta import ResearchCore.Finance
+public meta import ResearchCore.Revisions
+open ResearchCore.Finance ResearchCore.Revisions
+def emit (key : String) (value : Option ℚ) : IO Unit :=
+  match value with
+  | none => IO.println s!"NONE|{key}"
+  | some q => IO.println s!"NUM|{key}|{q.num}|{q.den}"
+#eval emit "psr-51bd260a8b2e:model:0" (some (factorChangePercent (relativeFactor (30 / 1 : ℚ) (52 / 1 : ℚ))))
+#eval emit "psr-51bd260a8b2e:model:1" (targetChangePercent (315 / 1 : ℚ) (440 / 1 : ℚ))
+#eval emit "psr-ef67454c35cd:model:0" (some (factorChangePercent (relativeFactor (35 / 1 : ℚ) (69 / 1 : ℚ))))
+#eval emit "psr-ef67454c35cd:model:1" (targetChangePercent (440 / 1 : ℚ) (645 / 1 : ℚ))
+#eval emit "psr-a62f0a57fc24:model:0" (some (factorChangePercent (relativeFactor (13 / 1 : ℚ) (27 / 1 : ℚ))))
+#eval emit "psr-a62f0a57fc24:model:1" (targetChangePercent (645 / 1 : ℚ) (685 / 1 : ℚ))
+#eval emit "psr-833ec09ca83b:model:0" (some (factorChangePercent (relativeFactor (29 / 1 : ℚ) (35 / 1 : ℚ))))
+#eval emit "psr-833ec09ca83b:model:1" (targetChangePercent (685 / 1 : ℚ) (970 / 1 : ℚ))
+#eval emit "psr-9ed0841615d9:model:0" (some (multiplier (14 / 1 : ℚ)))
+#eval emit "psr-9ed0841615d9:model:1" (some (multiplier (38 / 1 : ℚ)))
+#eval emit "psr-9ed0841615d9:model:2" (targetChangePercent (970 / 1 : ℚ) (1400 / 1 : ℚ))
+#eval emit "psr-42f13d8c52a6:model:0" (some (multiplier (9 / 1 : ℚ)))
+#eval emit "psr-42f13d8c52a6:model:1" (some (multiplier (9 / 1 : ℚ)))
+#eval emit "psr-42f13d8c52a6:model:2" (targetChangePercent (140 / 1 : ℚ) (155 / 1 : ℚ))
+#eval emit "psr-0ce9c438973e:model:0" (some (factorChangePercent (relativeFactor (5 / 1 : ℚ) (7 / 1 : ℚ))))
+#eval emit "psr-0ce9c438973e:model:1" (targetChangePercent (155 / 1 : ℚ) (160 / 1 : ℚ))
+#eval emit "psr-6bca51b9ae4c:model:0" (some ((160 / 1 : ℚ)-(160 / 1 : ℚ)))
+#eval emit "psr-a6414dbbc2d6:model:0" (some (factorChangePercent (relativeFactor (5 / 1 : ℚ) (-3 / 1 : ℚ))))
+#eval emit "psr-a6414dbbc2d6:model:1" (targetChangePercent (160 / 1 : ℚ) (130 / 1 : ℚ))
+#eval emit "psr-a6414dbbc2d6:model:2" (some (percentagePointChange (34 / 5 : ℚ) (79 / 10 : ℚ)))
+#eval emit "psr-4efd12b8a7ff:model:0" (some (factorChangePercent (relativeFactor (0 / 1 : ℚ) (-3 / 1 : ℚ))))
+#eval emit "psr-4efd12b8a7ff:model:1" (targetChangePercent (130 / 1 : ℚ) (145 / 1 : ℚ))
+#eval emit "psr-4efd12b8a7ff:model:2" (some (percentagePointChange (79 / 10 : ℚ) (15 / 2 : ℚ)))
+#eval emit "psr-a403d3c6e067:model:0" (some (factorChangePercent (relativeFactor (24 / 1 : ℚ) (31 / 1 : ℚ))))
+#eval emit "psr-a403d3c6e067:model:1" (targetChangePercent (145 / 1 : ℚ) (185 / 1 : ℚ))
+#eval emit "psr-97a098b2da17:model:0" (some (factorChangePercent (relativeFactor (4 / 1 : ℚ) (10 / 1 : ℚ))))
+#eval emit "psr-97a098b2da17:model:1" (targetChangePercent (185 / 1 : ℚ) (200 / 1 : ℚ))
+#eval emit "psr-22e09fd66e9b:model:0" (some (factorChangePercent (relativeFactor (12 / 1 : ℚ) (4 / 1 : ℚ))))
+#eval emit "psr-22e09fd66e9b:model:1" (targetChangePercent (200 / 1 : ℚ) (220 / 1 : ℚ))
+#eval emit "psr-22e09fd66e9b:model:2" (some (percentagePointChange (9 / 2 : ℚ) (21 / 5 : ℚ)))
+#eval emit "psr-22e09fd66e9b:model:3" (valuationDiscount (24 / 1 : ℚ) (28 / 1 : ℚ))
+#eval emit "psr-a678231475c6:model:0" (some (factorChangePercent (relativeFactor (11 / 1 : ℚ) (17 / 1 : ℚ))))
+#eval emit "psr-a678231475c6:model:1" (targetChangePercent (220 / 1 : ℚ) (285 / 1 : ℚ))
+#eval emit "psr-a678231475c6:model:2" (some (percentagePointChange (15 / 2 : ℚ) (79 / 10 : ℚ)))
+#eval emit "psr-2738337cf82a:model:0" (some (factorChangePercent (relativeFactor (11 / 1 : ℚ) (11 / 1 : ℚ))))
+#eval emit "psr-2738337cf82a:model:1" (targetChangePercent (285 / 1 : ℚ) (300 / 1 : ℚ))
+#eval emit "psr-2738337cf82a:model:2" (some (percentagePointChange (79 / 10 : ℚ) (42 / 5 : ℚ)))
+#eval emit "psr-2738337cf82a:model:3" (some (factorChangePercent (relativeFactor (43 / 1 : ℚ) (53 / 1 : ℚ))))
+#eval emit "psr-2738337cf82a:model:4" (valuationDiscount (24 / 1 : ℚ) (35 / 1 : ℚ))
+#eval emit "psr-66e204c2ef4c:model:0" (targetChangePercent (300 / 1 : ℚ) (225 / 1 : ℚ))
+#eval emit "psr-66e204c2ef4c:model:1" (some (percentagePointChange (42 / 5 : ℚ) (10 / 1 : ℚ)))
+#eval emit "psr-66e204c2ef4c:model:2" (some (factorChangePercent (relativeFactor (70 / 1 : ℚ) (75 / 1 : ℚ))))
+#eval emit "psr-66e204c2ef4c:model:3" (some (factorChangePercent (relativeFactor (53 / 1 : ℚ) (65 / 1 : ℚ))))
+#eval emit "psr-66e204c2ef4c:model:4" (valuationDiscount (68 / 5 : ℚ) (18 / 1 : ℚ))

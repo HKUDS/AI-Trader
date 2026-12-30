@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "report_hashes": {
+    "dbs-may": "9b3161e74b5841498a13ad72b17852b1d8b8ff6654446b96c1288f44dd9903a1",
+    "ai-guidance": "bf965d9375d94b57f0a2b4dd7d072ef89697dd8c5c4d8b0ec886bcc34397a899",
+    "blackwell": "416ad87f4f75189e56b5ccda70740bb94c454d58ca36c5f630f7a317ef791c7c",
+    "inventory": "7b5d048b711b9bcf09da1b26d84b784bba5c318b3e73717a9cfcda46ac681cbb",
+    "roll-forward": "96879b71a48533dbee902454667f8a179ad90461626057d7dda0d3dd1098d2c7"
+  },
+  "reference": {
+    "numpy": "2.3.5",
+    "numpy_financial": "1.0.0"
+  },
+  "atol": 1e-08,
+  "rtol": 1e-10,
+  "growth_scenarios": [
+    "0",
+    "4"
+  ],
+  "development_only": true,
+  "heldout": false,
+  "limits": [
+    "Period and share basis must match within each report. Cross-date nominal targets are not spliced.",
+    "Perpetuity sensitivities isolate the terminal component only. No missing DCF cash flows or prices are backsolved.",
+    "Company guidance, reported estimates, first-reader assumptions and actual returns remain separate."
+  ]
+}

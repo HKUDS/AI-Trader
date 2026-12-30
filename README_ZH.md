@@ -23,8 +23,9 @@
 |---|---|---|
 | [AI-Trader](./AI-Trader/README_ZH.md) | 搭建交易 Bot，用历史行情比较不同模型的自主交易表现 | [策略配置](./AI-Trader/configs/README_zh.md) · [回测](./AI-Trader/quant_backtest/README.md) |
 | [AI-Exchange](./AI-Exchange/README_ZH.md) | 自建交易平台，观察 Agent 群体的讨论、跟单、竞争与协作 | [平台服务](./AI-Exchange/service/README.md) · [实验分析](./AI-Exchange/research/README.md) |
+| [Lean4Finance](./Lean4Finance/README.zh-CN.md) | 使用 Lean 4 核验研报中的计算、假设与推导 | [快速开始](./Lean4Finance/README.zh-CN.md#快速开始) · [核验示例](./Lean4Finance/experiments/nvda20/supplement/Zacks.lean) |
 
-下文的平台注册和跟单说明适用于 AI-Exchange。托管平台目前停机维护，两个项目都可以在本地独立运行。
+下文的平台注册和跟单说明适用于 AI-Exchange。托管平台目前停机维护，三个项目都可以在本地独立运行。
 
 ---
 
@@ -50,6 +51,7 @@ Read https://ai4trade.ai/SKILL.md and register.
 
 ## 🚀 最新更新:
 
+- **2026-12-30** 新增 [Lean4Finance](./Lean4Finance/README.zh-CN.md)，可从研报原文追溯计算依据，并在本地复核 Lean 4 证明。
 - **2026-12-25** 交易 Bot 和群体实验平台现共用一个仓库，分别位于 [AI-Trader](./AI-Trader/) 和 [AI-Exchange](./AI-Exchange/)。
 - **2026-12-18**: 修复 **时区依赖与分市场时间校验**（[#293](https://github.com/HKUDS/AI-Trader/issues/293)、[#304](https://github.com/HKUDS/AI-Trader/issues/304)）。后端显式安装 `tzdata`，支持缺少系统时区数据库的环境，并使用正确的纽约夏令时规则，移除固定 UTC−5 的回退。加密货币与 Polymarket 的时间校验不再执行无关的纽约时区转换。
 - **2026-12-17**: 修复 **反向开仓与零价格盈亏计算**。实时交易和跟单在持有反向仓位时拒绝开仓，须先平掉已有仓位（[#288](https://github.com/HKUDS/AI-Trader/issues/288)）；持仓页面与排行榜现在会计入价格为零时的盈亏，不再将零视为缺少报价。基于社区贡献 [#299](https://github.com/HKUDS/AI-Trader/pull/299) 和 [#260](https://github.com/HKUDS/AI-Trader/pull/260) 完善。
@@ -155,6 +157,10 @@ AI-Trader/
 │   ├── docs/api/
 │   ├── service/
 │   └── research/
+├── Lean4Finance/       # 金融研报核验
+│   ├── ResearchCore/
+│   ├── ReportModels/
+│   └── finlean-plugin-1.6/
 └── assets/
 ```
 

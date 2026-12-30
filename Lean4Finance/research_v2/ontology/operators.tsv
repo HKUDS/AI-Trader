@@ -1,0 +1,44 @@
+id	label	aliases	inputs	output	lean	rule	domain
+accounting.growth	同比增速	growth|growthPercent	previous:model.amount current:model.amount	change.yoy	Finance.growthPercent	growth	同一主体、指标及期间类型，同比基数为正
+accounting.margin	利润率	margin|marginRate	profit:model.profit sales:finance.revenue	ratio.net_margin	FinancialOntology.marginRate	margin	同主体同期间，收入为正，按分子确定具体利润率
+accounting.fcf	简化自由现金流	freeCash	cfo:finance.cfo capex:finance.capex	finance.fcf	InvestmentChain.freeCash	sub	须确认是否另扣本金与采购范围
+accounting.eps	每股收益	eps|earningsPerShare	profit:model.profit shares:finance.shares	finance.eps	InvestmentChain.eps	div	归属口径已知且匹配，加权股数为正
+accounting.earnings	利润率推导利润	profit	sales:finance.revenue margin:model.factor	finance.net_profit	InvestmentChain.profit	mul	同一期间且是净利率的小数形式
+accounting.book_roll	账面价值滚动	rolledBook	opening:finance.bvps earnings:finance.eps paid:finance.dps other:model.price	finance.bvps	CompanyRevisions.rolledBook	book	同股本基准，明确期间与其他权益变动
+accounting.calendar	跨期加权	periodProfit	earlier:model.profit later:model.profit weight:model.factor	model.profit	InvestmentChain.periodProfit	weighted	权重限定在零到一，须有跨期分配依据
+accounting.attainment	预测达成率	ratioPercent	annual:model.amount realized:model.amount	change.attainment	Finance.ratioPercent	attain	同一指标、正年度分母，区分单季和累计
+business.delivery	交付上限	fulfill|shipment	orders:model.quantity capacity:model.quantity	model.quantity	SourceAudit.fulfill	min	订单产能均非负且计量口径相同
+business.revenue	新增交付收入	shipmentRevenue	opportunity:model.quantity capacity:model.quantity funding:model.factor readiness:model.factor pricing:model.factor	finance.revenue	InvestmentChain.revenue	flow	以参考价金额表示，须声明融资和部署发生在取最小值之后
+business.cash	现金转化	operatingCash	earnings:model.profit conversion:model.factor	finance.cfo	InvestmentChain.operatingCash	mul	须有独立现金转化系数
+forecast.increment	预测增量	forecast	base:model.amount growth:change.yoy	model.amount	FinancialOntology.contribution	increment	返回增量而非增长后总额，使用百分数
+forecast.revise	同期间预测修订	revised	base:model.amount revision:change.revision	model.amount	SourceAudit.revised	revision	同一财期、旧版在前、修订口径一致
+forecast.factor	变化倍数	factor	pct:model.rate	model.factor	CompanyRevisions.factor	factor	百分数形式
+forecast.margin_factor	相对利润率修订	marginFactor	revenueRevision:change.revision profitRevision:change.revision	model.factor	CompanyRevisions.marginFactor	mfactor	同一报告与财期，收入修订大于负百分之百
+valuation.pe	市盈率目标价	priceTarget|evaluatePE	eps:finance.eps peg:valuation.pe_multiple	valuation.target_price	InvestmentChain.priceTarget	mul	独立正 EPS，期间和股本一致，正目标倍数
+valuation.pb	市净率目标价	bvTarget|evaluatePB	bvps:finance.bvps peg:valuation.pb_multiple	valuation.target_price	FinancialOntology.bvTarget	mul	独立正 BVPS，账面期一致，禁止反算回流
+valuation.dcf	显式期与终值折现	discountedValue|evaluateDCF	flow:finance.fcf w:model.factor g:model.factor roll:model.factor tail:model.factor shield:model.amount debt:model.amount shares:finance.shares	valuation.target_price	Thesis.discountedValue	dcf	单显式期模型，要求 w 大于 g 且 g 大于负一，股数为正
+valuation.spread	折现差	spread	wacc:valuation.wacc g:valuation.terminal_growth	change.points	FinancialOntology.spread	sub	同一模型版本和期限，永续估值另需正折现差
+valuation.terminal	永续终值	perpetuity	cash:finance.fcf wacc:valuation.wacc g:valuation.terminal_growth	model.amount	CompanyRevisions.perpetuity	pv	现金非负，百分数口径，WACC 大于 g 且 g 大于负百分之百
+valuation.discount	同业折价	discount	own:market.pe peer:market.peer_pe	market.discount	FinancialOntology.discount	discount	同一期间同口径，参照倍数为正
+valuation.prior_index	旧模型比较基准	priorPV	priorNet:model.value w:model.factor g:model.factor	model.value	FinancialOntology.priorPV	prior	仅旧版指数模型，基数明确扣除十个指数点，禁止用于美元目标价
+valuation.implied_book	隐含每股净资产	bookBase	spot:market.price pb:market.pb	market.implied_bvps	FinancialOntology.bookProxy	div	仅诊断，市场倍数为正，不能用于独立目标价证明
+market.proxy_shares	快照股数代理	spotShares	capBillion:market.cap spot:market.price	market.share_proxy	FinancialOntology.shareProxy	proxy	原始市值以十亿美元输入，报价为正，只得到时点代理
+market.split	拆股尺度调整	preSplit	target:valuation.target_price ratio:model.factor	valuation.target_price	FinancialOntology.preSplit	div	每旧股对应新股数为正，须有可用日期与公司行动凭据
+market.target_change	目标价变化	targetChange	previous:valuation.target_price current:valuation.target_price	change.target_revision	Finance.growthPercent	growth	正文目标价，前值为正，同一每股尺度
+rating.total_return	含息总回报	totalReturn	target:valuation.target_price quote:market.price dividend:finance.dps	rating.return	InvestmentChain.totalReturn	total	正报价，同期间股息，禁止借用异期 DPS
+rating.barrier	严格收益门槛	barrier	quote:market.price cut:rating.buy_cut	model.price	FinancialOntology.hurdle	hurdle	正报价，与机构政策和分档匹配
+rating.gap	含息差额	ratingGap	target:valuation.target_price quote:market.price dividend:finance.dps cut:rating.buy_cut	model.price	FinancialOntology.ratingGap	gap	同一机构、期限与分档
+rating.lower_buy	检验严格下界	lowerBuy	quote:market.price target:valuation.target_price dividend:finance.dps cut:rating.buy_cut	model.truth	FinancialOntology.lowerBuy	buy	正报价，股息非负，等号不通过，不推断唯一评级
+math.delta	差额	delta|minus	current:model.amount prior:model.amount	model.amount	FinancialOntology.delta	sub	金额单位相同，若跨期须显式标注
+math.ratio	相对比值	ratio	numerator:model.amount denominator:model.amount	model.factor	FinancialOntology.ratio	div	单位匹配且分母为正
+math.fraction	百分数转小数	fraction	pct:model.rate	model.factor	FinancialOntology.fraction	fraction	输入为百分数，不可用百分点替代
+math.complement	补数	complement	value:model.factor	model.factor	FinancialOntology.complement	complement	比例在零和一之间
+math.scale	系数调整	scale	value:model.amount multiplier:model.factor	model.amount	FinancialOntology.scale	mul	保留被乘数的计量维度
+math.base	显式数值基准	base	input:model.value	model.value	FinancialOntology.base	identity	只表示已声明量纲的输入，不能凭空赋予财务语义
+unit.usdb_to_usdm	十亿美元转百万美元	scaleBillion	amount:model.amount	model.amount	FinancialOntology.scaleBillion	billion	币种 USD，原始单位 USDbn
+logic.and	证据合取	both	left:evidence.state right:evidence.state	evidence.state	FinDSL.both	both	反证优先，全部支持才支持
+logic.or	证据备选	either	left:evidence.state right:evidence.state	evidence.state	FinDSL.either	either	支持优先，全部反驳才反驳
+logic.evaluate	证据图求值	evaluate	states:model.status_map tree:model.expression	evidence.state	FinDSL.evaluate	typed	只在同一证据图的索引空间中计算
+logic.forced	非空条件蕴含	Forced	premises:logic.condition conclusion:logic.condition	logic.condition	SourceAudit.Forced	typed	先证前提有解，再证每个可行状态的结论
+logic.underdetermined	双向逻辑见证	OpenQuestion	premises:logic.condition conclusion:logic.condition	logic.condition	SourceAudit.OpenQuestion	typed	同一前提下构造正反见证
+logic.contradiction	最小数值冲突	MinimalConflict	display:model.interval	logic.condition	SourceAudit.MinimalConflict	typed	三项印刷区间、同口径乘法等式和逐项移除见证

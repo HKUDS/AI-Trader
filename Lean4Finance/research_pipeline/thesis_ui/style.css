@@ -1,0 +1,30 @@
+#thesis{font-variant-numeric:tabular-nums;color:#1a352e}
+#thesis .p0-lead,#p0Links,#p0Presets,#p0Totals{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#thesis .p0-lead{justify-content:space-between}
+#thesis h2,#thesis h3,#thesis p{margin:8px 0 14px}
+#thesis summary{cursor:pointer;font-size:15px;color:#28654e}
+#thesis small{font-size:13px;color:#506b5e}
+#p0Totals{margin:17px 0}
+#p0Totals span{font-size:14px;border-radius:6px;background:#e0eae2;padding:5px 10px}
+#p0Cases,#p0Selectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#p0Cases button{text-align:left;white-space:normal;padding:12px 16px;border-radius:9px}
+#p0Cases button.active small{color:#d6e8e0}
+#p0Cases button b{font-size:15px;font-weight:550}
+#thesis .p0-panel{padding:22px;margin-top:17px;background:white;border:1px solid #ceddd4;border-radius:14px}
+#thesis .p0-details{padding:10px 0;border-top:1px solid #dee8df;margin-top:15px}
+#p0Criterion,#p0Outcome{padding:13px 17px;margin:14px 0;background:#edf6f2;border-left:4px solid #2e8466;border-radius:5px}
+#p0Outcome.flip{background:#ffefd9;border-left-color:#bc7623}
+#p0Outcome b{font-size:18px}
+#p0Links a{font-size:14px;padding:4px 8px;background:#f3f7f3;border-radius:5px}
+#p0Presets{margin:16px 0}
+#p0Presets button{padding:7px 12px;font-size:14px}
+#p0Selectors select{margin:0;padding:7px 10px;font-size:15px}
+#p0Selectors label{font-size:14px;color:#3a5d4f}
+#p0Selectors label.changed select{border-color:#bc7623;background:#fff6e7}
+#p0Trace,#p0Subset,#p0Exact{overflow:auto}
+#thesis td,#thesis th{font-size:14px;padding:9px 12px;text-align:right}
+#thesis td:first-child,#thesis th:first-child{text-align:left}
+#thesis td:first-child{min-width:140px}
+#thesis tr.p0-focus{background:#edf6f2;font-weight:600}
+#p0Exact{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:820px){#p0Cases,#p0Selectors{grid-template-columns:repeat(2,minmax(0,1fr))}#thesis .p0-panel{padding:12px}#thesis td,#thesis th{font-size:13px;padding:7px 9px}}

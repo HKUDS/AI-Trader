@@ -1,0 +1,21 @@
+import ReportModels.NovemberAttribution
+open ResearchCore.GlobalThesis ReportModels.NovemberTable ReportModels.NovemberGlobal ReportModels.NovemberAttribution
+def printRat (key : String) (v : ℚ) : IO Unit := IO.println s!"RAT|{key}|{v.num}|{v.den}"
+#eval printRat "00uniform" (uniform .reported .reported)
+#eval printRat "00boundary" (price .reported .reported edge.jan28)
+#eval printRat "01uniform" (uniform .reported .byGrowth)
+#eval printRat "01boundary" (price .reported .byGrowth edge.jan28)
+#eval printRat "02uniform" (uniform .reported .byMargin)
+#eval printRat "02boundary" (price .reported .byMargin edge.jan28)
+#eval printRat "10uniform" (uniform .byGrowth .reported)
+#eval printRat "10boundary" (price .byGrowth .reported edge.jan28)
+#eval printRat "11uniform" (uniform .byGrowth .byGrowth)
+#eval printRat "11boundary" (price .byGrowth .byGrowth edge.jan28)
+#eval printRat "12uniform" (uniform .byGrowth .byMargin)
+#eval printRat "12boundary" (price .byGrowth .byMargin edge.jan28)
+#eval printRat "20uniform" (uniform .byMargin .reported)
+#eval printRat "20boundary" (price .byMargin .reported edge.jan28)
+#eval printRat "21uniform" (uniform .byMargin .byGrowth)
+#eval printRat "21boundary" (price .byMargin .byGrowth edge.jan28)
+#eval printRat "22uniform" (uniform .byMargin .byMargin)
+#eval printRat "22boundary" (price .byMargin .byMargin edge.jan28)

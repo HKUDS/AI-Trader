@@ -1,0 +1,4 @@
+module
+import ReportModels.NVDAInvestment
+open ResearchCore.InvestmentChain ResearchCore.Finance ReportModels.NVDAInvestment
+#check typedTarget inverseEPS reportPE

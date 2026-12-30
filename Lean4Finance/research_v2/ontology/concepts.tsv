@@ -1,0 +1,93 @@
+id	unit	中文名	English aliases	定义与边界
+finance.revenue	USDm	营业收入	Revenue|Sales|Net Sales Revenue	公司或分部同一期间确认的销售收入，必须保留主体范围
+finance.gross_profit	USDm	毛利润	Gross Profit	收入扣除销售成本，调整项随原表
+finance.ebitda	USDm	EBITDA	EBITDA	保留是否包含股权激励等调整，不自动当作营业利润
+finance.net_profit	USDm	净利润	Net Profit|Net Income	原表 Net Profit，未证明归属口径或 GAAP 政策
+finance.patmi	USDm	归母利润	PATMI|Profit After Tax and Minority Interests	扣除少数股东权益后的净利润，不能直接替换未明确归属的净利润
+finance.adjusted_patmi	USDm	调整后归母利润	adj. PATMI|Adjusted PATMI	需要独立核对具体调整项
+finance.fcf	USDm	自由现金流	FCF|Free Cash Flow	保留资本性采购和本金偿付口径
+finance.cfo	USDm	经营现金流	CFO|Cash from Operations	不能从 FCF 在未核对定义时直接反推
+finance.capex	USDm	资本开支	CAPEX|Capital expenditure	需区分客户投资与本公司资本开支
+finance.inventory_charge	USDm	库存减记	inventory charge|inventory write down|inventory write-down	一次性费用按正的费用金额登记，不能重复扣减
+finance.eps	USD/share	每股盈利	EPS|Earnings Per Share	注明每股基础、稀释、财务期间及利润口径
+finance.bvps	USD/share	每股净资产	BVPS|book value per share	依赖时点权益及股数，不得用目标价反推验证自身
+finance.dps	USD/share	每股股息	DPS|Dividend Per Share|Dividend Per Share (DPS)	财年 DPS 不自动等于评级所需的未来十二个月股息
+finance.shares	million_shares	股数	shares outstanding|weighted average shares	须在观测中区分时点、加权平均和稀释
+ratio.gross_margin	pct	毛利率	Gross Margin|Gross Margin (%)	毛利除以同口径销售额
+ratio.ebitda_margin	pct	EBITDA 利润率	EBITDA Margin|EBITDA Margin (%)	相同调整政策下的 EBITDA 与销售额之比
+ratio.net_margin	pct	净利润率	Net Margin|Net Margin (%)|net profit margin	净利润与收入之比，不与毛利率合并
+ratio.patmi_margin	pct	归母利润率	PATMI margin	归母利润与收入之比
+ratio.roa	pct	资产回报率	ROA|ROA (%)	资产平均值与时点口径待确认
+ratio.roe	pct	权益回报率	ROE|ROE (%)	权益平均值与时点口径待确认
+ratio.tax	pct	税率	Tax Rate|Tax Rate (%)	不推定为现金税率或边际税率
+ratio.debt_equity	pct	债务权益比	Debt / Equity (%)	总债务相对权益
+ratio.net_debt_equity	multiple	净债务权益倍数	Net Debt / Equity (x)	净债务与权益之比，按倍数记录
+ratio.net_debt_equity_pct	pct	净债务权益百分比	Net Debt to Equity (%)|Net Debt/Equity (%)	百分数形式，Cash 保留定性含义
+ratio.debt_assets	pct	债务资产比	Debt / Assets (%)	债务除以资产
+ratio.net_debt_assets	multiple	净债务资产倍数	Net Debt / Assets (x)	净债务除以资产
+ratio.interest_cover	pct	利息保障率	EBITDA / Int Exp (%)	原表标记为百分数时保留原始单位，禁止无依据转换
+ratio.st_debt_share	multiple	短债占比	ST Debt / Total Debt (x)	短债与总债务比值
+ratio.debt_ebitda	multiple	债务与 EBITDA	Debt / EBITDA (x)	保留 EBITDA 定义
+ratio.cash_cover	pct	短债现金保障	[Cash + CFO] / ST Debt (%)	分母无效时保留 nm
+ratio.dso	days	应收天数	Receivables Days	应收账款周转天数
+ratio.dpo	days	应付天数	Days Payable	应付账款周转天数
+ratio.dio	days	存货天数	Inventory Days	存货周转天数
+market.share_proxy	million_shares	快照推算股数	market-cap implied shares	同日总市值除以股价得到的近似量，不属于加权平均或稀释股数
+market.implied_bvps	USD/share	市场隐含每股净资产	price-implied BVPS	报价除以市场市净率，仅用于诊断，不能充当独立估值依据
+market.price	USD/share	参考股价	Share Price|Closing Price|Share Price (USD)|Share Price(USD)	实际报价按收盘日标记
+market.cap	USDm	市值	Market Cap|Market Cap (USDb)|Market Cap (USDbn)	时点市值不等于未来股本
+market.volume	million_shares	成交量	Volume (m shares)|Volume (mn shares)	交易量不能用作 EPS 分母
+market.float	pct	自由流通比例	Free float (%)	na 不等于零
+market.pe	multiple	交易市盈率	P/E|P/E (x)|PER|Fwd. P/E (x)|forward PE	市场价与盈利之比，不能自动当作目标倍数
+market.pb	multiple	交易市净率	P/B|P/B (x)|P/Book (x)|P/BV	市场价与每股净资产之比
+market.peer_pe	multiple	参照市盈率	peers’ average|peers' average|P/E	同业或指数的参照值，须注明对象
+market.discount	pct	估值折价	discount	有明确比较对象才可复核
+market.ev_ebitda	multiple	企业价值倍数	EV/EBITDA (x)	企业价值与 EBITDA 之比
+market.dividend_yield	pct	股息率	Dividend Yield (%)|Dividend yield	保留预测期，不代替实际股息
+market.fcf_yield	pct	自由现金流收益率	FCF Yield (%)	分子与市值需匹配
+valuation.pe_multiple	multiple	目标市盈率	P/E|PE|P/E peg	分析师目标定价倍数，与交易倍数分离
+valuation.pb_multiple	multiple	目标市净率	P/B|P/BV|P/BV valuation peg	目标每股账面值的定价倍数
+valuation.implied_pe	multiple	目标价隐含市盈率	implies an FY28e P/E|P/E	目标价倒推所得，只作比较
+valuation.target_price	USD/share	每股目标价	Target Price|Price Target|TP|12-mth Target Price (USD)|12-mth Target Price	原文结论可进入收益复核，不可回流至正向估值
+valuation.wacc	pct	加权平均资本成本	WACC	折现输入，保留版本
+valuation.terminal_growth	pct	永续增长率	terminal growth rate|g|growth	终值假设，不能当作业务增速
+valuation.dcf	text	现金流折现方法	DCF|DCF-derived	记录方法披露，不推断完整现金流
+rating.label	text	机构评级	DBS Rating|PSR Recommendation|BUY|ACCUMULATE	评级标签依赖机构及适用政策
+rating.buy_cut	pct	买入门槛	BUY|total return over the next 12 months	严格下界，保留期限和市值分档
+rating.return	pct	含息总回报	total return|Share price appreciation + dividends	同一持有期间的价格回报与派息
+rating.upside	pct	价格涨幅	upside|share price appreciation	不含股息
+change.yoy	pct	同比变化	% y/y|YoY|y-o-y|growth	需要指定基础指标及同一期间跨度
+change.target_revision	pct	目标价调整幅度	target price change	同股本尺度的新旧目标价变化，区别于经营预测修订
+change.revision	pct	预测修订	forecast revision|raised|lowered|unchanged	同一预测期相对旧版的变化，需保留正负方向
+change.attainment	pct	预测达成率	of our forecasts|forecast attainment	按单季或累计窗口与年度分母配对
+change.tolerance	pct	指引容差	+/-|±	相对容差，不能当成百分点
+change.points	pp	百分点变化	bps|percentage points	100 基点等于 1 个百分点
+change.share	pct	分部占比	share of revenue	分部收入除以合计，公司份额另列
+business.ai_demand	text	AI 需求	AI demand|AI applications	方向性支持，不构成确认收入
+business.customer_capex	text	客户资本投入	CAPEX|hyperscalers’ CAPEX	客户支出不等于本公司收入
+business.cloud_backlog	USDm	行业云积压订单	industry cloud backlog	行业口径，不能直接映射为英伟达订单
+business.capacity	text	供应能力	advanced packaging capacity|memory	定性保障不等于定量产能下界
+business.rollout	text	产品放量	Blackwell ramp|Vera Rubin	记录产品、成本和放量语境
+business.execution	text	客户资金与部署	customer funding|deployment readiness	收入兑现条件，提及不等于满足
+business.cost_saving	text	费用节省	lower-than-expected operating expenses	未给节省幅度时禁止数值化
+business.competition	text	竞争风险	Rising competition|competition	竞争是风险语境
+business.risk	text	估值与政策风险	tariff|export|leadership succession	不赋予自设概率
+valuation.roll	text	估值展期	roll forward|roll over	估值日变动不等于现金流自然增长
+meta.date	date	日期	Closing Price as of|report date	以角色区分报价、标题、引用期
+meta.disclosure	text	方法与限制	valuation methodologies|no assurance	保留披露局限
+evidence.state	status	证据状态	支持|反驳|未知	只针对特定命题和证据范围
+logic.condition	prop	条件命题	condition|premise	形式证明谓词
+model.amount	USDm	通用金额	monetary amount	算子占位类型，不可替代具体金融概念
+model.factor	ratio	无量纲系数	factor	比例值，百分数转入需显式转换
+model.rate	pct	百分数	percent	只有单位意义，未绑定含义时不能自动选择算子
+model.price	USD/share	通用每股量	per share	算子占位，不能将股价与 EPS 互换
+model.multiple	multiple	无量纲倍数	multiple	算子占位，需限定用途
+model.interval	interval	显示区间	rounding interval	由单位精度确定
+model.expression	rule	证据表达式	evidence formula	支持合取和备选路径
+model.cash_per_share	USD/share	权益现金流每股值	cash per share	权益现金流与企业现金流分开
+model.quantity	volume	可交付量	shipment|orders	仅限相同实物或参考价等值单位
+model.value	index	比较指数	value index	不能当作美元目标价
+model.truth	bool	逻辑判定	decision	未确定时不得默认为假
+model.profit	USDm	同一口径利润	earnings	算子形参，需先确定利润归属
+model.note	note	研报快照	report snapshot	联合审计的版本化输入
+model.status_map	states	证据状态环境	evidence assignments	仅以同一证据图的叶节点索引解释

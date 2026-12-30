@@ -1,0 +1,4 @@
+sha256 e7866477ad3aeadd108d3afbf1a9297149b26d4ba23ec145190f5b8d5082fce7
+'Bridges.bridge0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.bridge1' depends on axioms: [propext, Classical.choice, Quot.sound]
+

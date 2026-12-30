@@ -1,0 +1,6 @@
+{
+ "base":"1.0.0","version":"1.1.0",
+ "concept":{"id":"change.wacc_bps","label":"加权平均资本成本修订幅度","group":"change","unit":"bps","aliases":["WACC change in bps","WACC revision (bp)"],"definition":"同一报告明示的新旧 WACC 之差，保留正负方向，单位为基点。"},
+ "operator":{"id":"valuation.wacc_change","label":"WACC 修订基点","aliases":["waccChangeBps"],"inputs":[{"name":"prior","type":"valuation.wacc"},{"name":"current","type":"valuation.wacc"}],"output":"change.wacc_bps","domain":"同一报告同一估值模型，须明示前值、现值，输入单位为百分数。","lean":"ResearchCore.ReportBridge.waccBps","path":"ResearchCore/ReportBridge.lean","rule":"wacc_bps"},
+ "properties":["wacc_recover","wacc_positive","wacc_chain"]
+}

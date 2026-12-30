@@ -1,0 +1,94 @@
+{
+  "host": "Claude Code",
+  "stages": {
+    "e_select": {
+      "stage": "select",
+      "sessionHash": "665535dfc6908a61d872c03ef00c8e959fccc6d4610b8985dede73f78ec3708a",
+      "model": "MiniMax-M2.7-highspeed"
+    },
+    "e_sources2": {
+      "stage": "official",
+      "sessionHash": "2907c7b1e132799f76ab3163399487db728b8e8826bc00157ae68b83bcac511c",
+      "model": "MiniMax-M2.7-highspeed"
+    },
+    "factsB": {
+      "stage": "facts",
+      "sessionHash": "dc407145d271c00e99eb55b145af3bcaf8ee9ccd56a036c7d08edf37189834a6",
+      "model": "MiniMax-M2.7-highspeed"
+    },
+    "globalG": {
+      "stage": "globalcheck",
+      "sessionHash": "f63cb89d5833c06b34dd484fb5a2c4397bc95c88c5315077e4e9a6e2f5d27f11",
+      "model": "MiniMax-M2.7-highspeed"
+    },
+    "p0preview": {
+      "stage": "prep",
+      "sessionHash": "bff0f6ea7e20ea76c385e62a401a3196ce1ac29f9d4fc6bb941c84e6d444a1c7",
+      "model": "MiniMax-M2.7-highspeed"
+    },
+    "srcChecks": {
+      "stage": "reconcile",
+      "sessionHash": "3475b3a4b9da6202e294c386482cb7c8bdcc96f8de63f15fc9351e3c03200944",
+      "model": "MiniMax-M2.7-highspeed"
+    },
+    "Qthree": {
+      "stage": "quarter",
+      "sessionHash": "97081dc34c89836d29c29c7f8670826f77df0007d35f3d43eafff7b14b576503",
+      "model": "MiniMax-M2.7-highspeed"
+    },
+    "frozenEH": {
+      "stage": "freeze",
+      "sessionHash": "5d1ddda7cd1a3131871faf61e2bf943781b50915ea56e96f041aae88ed169816",
+      "model": "MiniMax-M2.7-highspeed"
+    },
+    "kernelEH": {
+      "stage": "kernel",
+      "sessionHash": "696d314d1bdee14791612d0553cdf472f7d8253349ef50f5368a8359ebd267fd",
+      "model": "MiniMax-M2.7-highspeed"
+    },
+    "contextEH": {
+      "stage": "context",
+      "sessionHash": "10f77c8bb454f7abbf44a312aec63d0016e774bc6b41b96d2c04997f50938e49",
+      "model": "MiniMax-M2.7-highspeed"
+    },
+    "timelineEH": {
+      "stage": "timeline",
+      "sessionHash": "6fd415f7ebcc8efdec9c5f4668468ffd7c93fa2255db78a25a410b1401270907",
+      "model": "MiniMax-M2.7-highspeed"
+    },
+    "ledgerEH": {
+      "stage": "grouping",
+      "sessionHash": "1dcf45a58081ce625553c0005b70a369ef1726484e7505ce37cfaaa9e7c6c1e8",
+      "model": "MiniMax-M2.7-highspeed"
+    },
+    "viewsEH": {
+      "stage": "view",
+      "sessionHash": "be6fff9266ff18d5d794ae2ebc4b8c5b7324166fd8df56dfe9fe13ccd8c84c8c",
+      "model": "MiniMax-M2.7-highspeed"
+    }
+  },
+  "novelty": {
+    "priorManifests": [
+      "../fle-data/sources.json",
+      "../maotai/evidence/sources.json",
+      "../maotai/replay.json"
+    ],
+    "priorHTML": 50,
+    "duplicateHash": 0,
+    "holdout": 28
+  },
+  "immutable": {
+    "results/lineage.json": "edfa833af1ed673ec6524b35250d5a1b00ff92303d3c421addc0bfbf95c7e7e7",
+    "results/groups.json": "b39f152a37aaea295e3bc341b8ae8439b50bbbf1a08b9f83409fabd90ead9752",
+    "results/groups.csv": "59a6f902352e64f4ca950a69140fea7966b2a95839d005346b05bfd27f2021a6",
+    "results/sources.json": "d58f0c69126d948462824d95563861b6c1b572544e3f5db733f9c01304bca2ce",
+    "results/meta.json": "c228c8ba01fda22e9d12a4163f80ebfb295e7bdafe2639e8926676db0cdf4356",
+    "results/cash.json": "90ff8917e81daaa2e06026dccd6fe58697b41371078f3e1062b1c9cf357248fc",
+    "results/holdout.json": "8a189d8f5eab8d6242a84fb7ee7dd6986e1adc2dfcfc663b1551daea16d5520b",
+    "results/quarter.json": "42f0c55cc736d4c7cef60b19f844e48fa8ebb67aaf389a6752ccd3fdab448972",
+    "results/period.json": "7a310fd317771ac9ae469665eb24be822c408cc340ca6368d685542dcce77c79",
+    "index.html": "70ee1054bafcc24b757b97f9316652caf286650517081e7d52cce75553ea3b8e"
+  },
+  "kernel": "aa6476db89f28f0185b1f7d8146b522fda3a887c9aa70cef03c47787e3c2ac1c",
+  "blind": "c72d08512803f38bbd580cbceb316b703d67fcdb8a36feb135a7d466ae8e7d04"
+}

@@ -1,0 +1,747 @@
+{
+  "schema_version": "0.1",
+  "instruction": "仅处理以英伟达公司本身为研究对象的英文研报；删除综合行业、多公司及纯技术交易资料和派生内容。中文界面保留。",
+  "keep_report_ids": [
+    "DBS26",
+    "PSR25",
+    "dbs-nvda-2025-09-01-linked",
+    "dbs-nvidia-2026-11-18",
+    "psr-0ce9c438973e",
+    "psr-1c896873b1ab",
+    "psr-22e09fd66e9b",
+    "psr-2738337cf82a",
+    "psr-42f13d8c52a6",
+    "psr-483a679045a0",
+    "psr-4efd12b8a7ff",
+    "psr-51bd260a8b2e",
+    "psr-66e204c2ef4c",
+    "psr-6bca51b9ae4c",
+    "psr-833ec09ca83b",
+    "psr-97a098b2da17",
+    "psr-9ed0841615d9",
+    "psr-9f3c11be892d",
+    "psr-a403d3c6e067",
+    "psr-a62f0a57fc24",
+    "psr-a6414dbbc2d6",
+    "psr-a678231475c6",
+    "psr-ef67454c35cd",
+    "psr-pdf-2023-05-29"
+  ],
+  "keep_reference_ids": [
+    "NVDA-Blackwell-announcement-2024",
+    "NVDA-GB200-technical-2024",
+    "NVDA-H100-current-spec",
+    "NVDA-Q1-FY2026-newsroom",
+    "NVDA-Q1-FY2026-release",
+    "NVDA-Q2-FY2024-release",
+    "NVDA-Q2-FY2026-CFO",
+    "NVDA-Q2-FY2026-newsroom",
+    "NVDA-Q2-FY2026-release",
+    "NVDA-Q3-FY2024-release",
+    "NVDA-US-manufacturing-2025",
+    "NVDA-split-2024"
+  ],
+  "removed_sources": {
+    "DBS25": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "index-246c0fb7b7ad4817": {
+      "kind": "discovery_index",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "index-a591c4f7bb8ee949": {
+      "kind": "discovery_index",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "psr-efe0240f4590": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "psr-89ccd7b3ee18": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "psr-b77eb2e74450": {
+      "kind": "non_report_asset",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "psr-89eb0dc84ff4": {
+      "kind": "non_report_asset",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "psr-84347e529b46": {
+      "kind": "non_report_asset",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "index-1b8265aadd2f32bf": {
+      "kind": "discovery_index",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "psr-1ca89ca0541d": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "index-515dafe3dd86ca86": {
+      "kind": "discovery_index",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "psr-f8143733be5e": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "psr-f7f62ed3dad5": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "psr-068c15fd2854": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "psr-099d52ab31be": {
+      "kind": "non_report_asset",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "index-1ca8a88e056a6dbc": {
+      "kind": "discovery_index",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "index-5a49eff021b9f930": {
+      "kind": "discovery_index",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "psr-7708685fef3f": {
+      "kind": "non_report_asset",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "psr-f331b52186c5": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "psr-34c0aad2b764": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "psr-d84762f8eb62": {
+      "kind": "non_report_asset",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "psr-53d564d6daf5": {
+      "kind": "non_report_asset",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "psr-3e091dc89d87": {
+      "kind": "non_report_asset",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "index-bbd80ce53ad52a9e": {
+      "kind": "discovery_index",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "psr-6057c81cdeec": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "psr-95e4fb2f99ba": {
+      "kind": "non_report_asset",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "psr-e0046b45a9db": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "dbs-weekly-2025-09-03": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "dbs-technology-2024-09-23": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "dbs-cio-2025-04-21": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "bocom-2025-03-20": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "safra-2026-04-29": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "cmbi-tech-2025-01-02": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "cmbi-nvidia-growth-update": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "investor-gov-stop-order-bulletin": {
+      "kind": "official_methodology_reference",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "bocom-nvda-2025-03-20-full": {
+      "kind": "report",
+      "reason": "not_an_NVDA_company_analysis_report"
+    },
+    "HPQ-FY2024-Q4-release": {
+      "kind": "official_reference",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "apple-iphone16-2024-release": {
+      "kind": "official_reference",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "google-tensorg5-2025-release": {
+      "kind": "official_reference",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "qualcomm-elite-ai-oct2024": {
+      "kind": "official_reference",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "qualcomm-elite-product-current": {
+      "kind": "official_reference",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "apple-iphone16pro-2024-release": {
+      "kind": "official_reference",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "qy-mobile-camera-5514455": {
+      "kind": "official_reference_candidate",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "canalys-ai-pc-jan2024-insight": {
+      "kind": "official_reference",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "microsoft-copilot-pc-may2024": {
+      "kind": "official_reference",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "meta-quest3-2023-release": {
+      "kind": "official_reference",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "meta-rayban-2023-release": {
+      "kind": "official_reference",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "essilor-rayban-2023-release": {
+      "kind": "official_reference",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "doe-afdc-ev-emissions": {
+      "kind": "official_reference",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    },
+    "gasgoo-cpca-oct2024": {
+      "kind": "reference",
+      "reason": "not_required_company_reference_or_discovery_artifact"
+    }
+  },
+  "removed_source_ids": [
+    "DBS25",
+    "HPQ-FY2024-Q4-release",
+    "apple-iphone16-2024-release",
+    "apple-iphone16pro-2024-release",
+    "bocom-2025-03-20",
+    "bocom-nvda-2025-03-20-full",
+    "canalys-ai-pc-jan2024-insight",
+    "cmbi-nvidia-growth-update",
+    "cmbi-tech-2025-01-02",
+    "dbs-cio-2025-04-21",
+    "dbs-technology-2024-09-23",
+    "dbs-weekly-2025-09-03",
+    "doe-afdc-ev-emissions",
+    "essilor-rayban-2023-release",
+    "gasgoo-cpca-oct2024",
+    "google-tensorg5-2025-release",
+    "index-1b8265aadd2f32bf",
+    "index-1ca8a88e056a6dbc",
+    "index-246c0fb7b7ad4817",
+    "index-515dafe3dd86ca86",
+    "index-5a49eff021b9f930",
+    "index-a591c4f7bb8ee949",
+    "index-bbd80ce53ad52a9e",
+    "investor-gov-stop-order-bulletin",
+    "meta-quest3-2023-release",
+    "meta-rayban-2023-release",
+    "microsoft-copilot-pc-may2024",
+    "psr-068c15fd2854",
+    "psr-099d52ab31be",
+    "psr-1ca89ca0541d",
+    "psr-34c0aad2b764",
+    "psr-3e091dc89d87",
+    "psr-53d564d6daf5",
+    "psr-6057c81cdeec",
+    "psr-7708685fef3f",
+    "psr-84347e529b46",
+    "psr-89ccd7b3ee18",
+    "psr-89eb0dc84ff4",
+    "psr-95e4fb2f99ba",
+    "psr-b77eb2e74450",
+    "psr-d84762f8eb62",
+    "psr-e0046b45a9db",
+    "psr-efe0240f4590",
+    "psr-f331b52186c5",
+    "psr-f7f62ed3dad5",
+    "psr-f8143733be5e",
+    "qualcomm-elite-ai-oct2024",
+    "qualcomm-elite-product-current",
+    "qy-mobile-camera-5514455",
+    "safra-2026-04-29"
+  ],
+  "removed_raw_hashes": [
+    "047e95525f9e680d81dbf40b4a1c206fbade1955f71868ee30fa3eb7ce0e737d",
+    "0f3a6640e1c7eafccf0a5117cc41c216f277cb34d86b878fc7471acec9ff3503",
+    "0f4141aca16ff0badaee38a51ace43b2669991159a09c0892490b751fee6b4b0",
+    "12341be789ba8d3a7a2ff25f459eb82ef2b3e0923301bf7586dd572fe28619a4",
+    "1f11b0c9d37ea032ae049d00f5f69f7abae805dec28a3cf55752c003b2925e51",
+    "1f9aa537ecd68b3e32592920e6248c2c4965b52eeb18361ba45f71c338408769",
+    "2132d617dde962d98e2330a5b23a376680f3394cc3d28bb2247770a07f5fc756",
+    "27b510245de32b86dfb9a8a64ef231613fdb181b0470c5efa31a28fbe129f7d0",
+    "2f5bf8c624bcfdc1c8fe75d9a7fcb3648a9010b33fba225f231a594870f52a45",
+    "3503b23cfed64fe2348398688208dbba28a1cf04f5b4669c914aad78d815fdda",
+    "3ce1ae81f32330e017b78e0be069bbfc09597e2ff38eb2a09cb81e2804b815d0",
+    "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "459c80993b70a9e01a8f3f50b91a91454d95f864e90c7ab99cda4193840fa628",
+    "4adc98667bcfdf9b6d544ba519c5f740fd01bc7cafc07379ccb940c38af230ea",
+    "5698d8f41cb488612088c9fda35f2d018eebf184dab6c8a21768427f629cc459",
+    "6146521630383817dd3b9e393d440358150f3d93dcbee0dbb2c4be1b53c65a41",
+    "65f30a04a22aa9acf8d89fd182659628727c800c5a40b19783830ee98f06548b",
+    "6c6db76fedc4ddca68d51ca40832d2c5502a140b706dc9a00b8be4f18d56dc20",
+    "7f7541b3dfc4bca0e9853998a4f7a7ffb608b72b63fb7985f3ce83cf8696ca01",
+    "82386ae49ebc64c4a598b69dfc59086d9a08727e912f45704b793259fa52f39f",
+    "85841b7b47d2c88be3641a23db7138cc6f3184d19c25b199a0cb46b699952e48",
+    "866aff71317d5708e16323359009b1f710a9cbc71ae01cb03b8ed0a5066f2d2e",
+    "875b862d27104a98c8a49bae5d2bb5b2800754b918a3463be2bdbb456587dfa8",
+    "8ce4537844c79c89db3e3b4bfa6a15a1e07aa81adc074f77101b7d2b012384df",
+    "9299b782a0a701b4e78339c4fb966d1a793a0fff1d71c61f37360560053bf932",
+    "956490960e025c615e1d1484731ff24abc23b9b497d7f282a7511e9a47796ec3",
+    "97e7d1eea6ad6038a922e8a7119dfcc26132cdcc87ca5920c4278d2b24f45c01",
+    "9c9de37beaf8e95c8aed8a8c25a9ec6fae1a67a58b70be464ad7a8062b91c12b",
+    "a2ce6da860f6339ab8e240cf673c27affd1eeac2e95a8f34eafe9e97026e9081",
+    "a3733e607265158c0b390fa46cd603483d45c4ef7d98542417f380d932a9e72c",
+    "b196dbbabc2527dce5ce3666deb273ee1465581338ed57d6f68af0b5c2638922",
+    "b42d8260c31840c27345f43d0be5fca373cf4be432681aa344975ff94ffca3e4",
+    "b8a83800a47fe3dafbb520cf318482f7c54a7c2eb22497e8454c5e09711219f2",
+    "c79c81cc8c60d5b1f9ccc60f6fca6b98bbdd793815fad9f7654efa363f8d3b56",
+    "ca8b317ccd07899e1277fe76d7abbc5fedd3f6a0fdfbd91cad3548c814d8b1be",
+    "df9076c5dc4429350fef23dff862c69ed8dcdd046b7fecbbb3c8fa31526462cb",
+    "e50f9d1e3a0d40d15e842564a2df288ca530dbb30b264f27a11beca129f0880a",
+    "f4355757cdd91531ee7a112f82e5b8d840f86422e6590d4564146f7f772b136c",
+    "fa431508e9c78d80a3e461332bfd132151b63cb3f7f3f9f170661cba24ff9302"
+  ],
+  "preserve_source_snapshots": {
+    "PSR25": [
+      {
+        "sha256": "49412915865214c1f5849081a6b34fc02dcfe0a88cc3fee48fff21ebab57f978",
+        "file": "raw/49412915865214c1f5849081a6b34fc02dcfe0a88cc3fee48fff21ebab57f978.html",
+        "bytes": 235384,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:20:44+00:00",
+        "effective_url": "https://www.poems.com.sg/stock-research/NVDA/nvidia-corporation-data-centre-segment-still-growing/",
+        "http_status": null,
+        "imported_from": "./nvidia/sources/phillip_2025-09-04.html"
+      }
+    ],
+    "DBS26": [
+      {
+        "sha256": "45c24f501aad0d4db812470e0cc1f052ce691e7ea4b89f95b05e8a9864602abd",
+        "file": "raw/45c24f501aad0d4db812470e0cc1f052ce691e7ea4b89f95b05e8a9864602abd.pdf",
+        "bytes": 285291,
+        "kind": "pdf",
+        "retrieved_at": "2026-12-09T13:20:44+00:00",
+        "effective_url": "https://www.dbs.com/content/article/pdf/US_clover/Nvdia.pdf",
+        "http_status": null,
+        "imported_from": "./nvidia/sources/dbs_2026-05-25.pdf"
+      }
+    ],
+    "psr-1c896873b1ab": [
+      {
+        "sha256": "395488974f35b53bc3389f7b752b69069e6b08b19ce2519fd7b73dea6385339f",
+        "file": "raw/395488974f35b53bc3389f7b752b69069e6b08b19ce2519fd7b73dea6385339f.html",
+        "bytes": 156890,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:31:35+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-buy-trade-position-open/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-483a679045a0": [
+      {
+        "sha256": "ad04a0d2e43f706066834052812e16c0b84c8d8e43b21731e6bb46b09b1dc9df",
+        "file": "raw/ad04a0d2e43f706066834052812e16c0b84c8d8e43b21731e6bb46b09b1dc9df.html",
+        "bytes": 155786,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:31:38+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-earnings-highlights/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-9f3c11be892d": [
+      {
+        "sha256": "47e93b50d205bd6061b894ea2e4afdecac28fc3a8d8cd2637e7ea02290c5f10e",
+        "file": "raw/47e93b50d205bd6061b894ea2e4afdecac28fc3a8d8cd2637e7ea02290c5f10e.html",
+        "bytes": 171682,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:31:47+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-ai-is-the-future/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-51bd260a8b2e": [
+      {
+        "sha256": "d1673cba5571adebe070c76a4a11e1769aeeb6f62fbc9d1d7dd20f605b07ed83",
+        "file": "raw/d1673cba5571adebe070c76a4a11e1769aeeb6f62fbc9d1d7dd20f605b07ed83.html",
+        "bytes": 155230,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:31:49+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-ai-turbocharged-guidance/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-ef67454c35cd": [
+      {
+        "sha256": "f4ef23244ba00290e12acef3f72daeba49850b6ac1a7eafbb826b2edafaebb44",
+        "file": "raw/f4ef23244ba00290e12acef3f72daeba49850b6ac1a7eafbb826b2edafaebb44.html",
+        "bytes": 156031,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:31:51+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-market-monopoly-blowout-results-and-guidance/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-a62f0a57fc24": [
+      {
+        "sha256": "b29f59c82bca14a67499c587e57ad1a7c6f42399e58212191127936e44fc6801",
+        "file": "raw/b29f59c82bca14a67499c587e57ad1a7c6f42399e58212191127936e44fc6801.html",
+        "bytes": 156459,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:31:53+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-uncertainty-over-china-but-demand-still-robust/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-833ec09ca83b": [
+      {
+        "sha256": "e398c45d8635ca2d1825cf483e81c962d5ade1912a49235b44fe10578941bdec",
+        "file": "raw/e398c45d8635ca2d1825cf483e81c962d5ade1912a49235b44fe10578941bdec.html",
+        "bytes": 157751,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:31:55+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corp-more-upside-from-ai-demand/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-9ed0841615d9": [
+      {
+        "sha256": "d947cf588aa198cf14adcd164aa4dbf9f0f753e07c111cea01f9346c606a5fb1",
+        "file": "raw/d947cf588aa198cf14adcd164aa4dbf9f0f753e07c111cea01f9346c606a5fb1.html",
+        "bytes": 155366,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:32:02+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-extending-market-dominance/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-42f13d8c52a6": [
+      {
+        "sha256": "d7bb41e56057ca22f0c3e092242130a7e9334a70a549b529118e119a0cc87ccd",
+        "file": "raw/d7bb41e56057ca22f0c3e092242130a7e9334a70a549b529118e119a0cc87ccd.html",
+        "bytes": 153672,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:32:04+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corp-no-change-in-the-growth-story/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-0ce9c438973e": [
+      {
+        "sha256": "786eaf7278911b74e4ef0f84e6ff1be4c972144551e64ea3e2f145c1c17a8901",
+        "file": "raw/786eaf7278911b74e4ef0f84e6ff1be4c972144551e64ea3e2f145c1c17a8901.html",
+        "bytes": 154447,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:32:07+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-waiting-for-blackwell-ramp/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-6bca51b9ae4c": [
+      {
+        "sha256": "8f6812377797d47e61a7257d429c062ee230bcbf86a4074ee9abe4c63306ca20",
+        "file": "raw/8f6812377797d47e61a7257d429c062ee230bcbf86a4074ee9abe4c63306ca20.html",
+        "bytes": 154528,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:32:09+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-moving-more-ai-into-autos-consumer-and-robotics/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-a6414dbbc2d6": [
+      {
+        "sha256": "a49ca9f3f362423dace211385a120842c5f3b6953f900ea138aaf2dad2c5f611",
+        "file": "raw/a49ca9f3f362423dace211385a120842c5f3b6953f900ea138aaf2dad2c5f611.html",
+        "bytes": 154520,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:32:10+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-short-term-headwinds-but-blackwell-starts-to-ramp/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-4efd12b8a7ff": [
+      {
+        "sha256": "3c30ebc12ad80d15c5105442c448e3f7a10c1bc5cd9242c67b73eed7178e7d30",
+        "file": "raw/3c30ebc12ad80d15c5105442c448e3f7a10c1bc5cd9242c67b73eed7178e7d30.html",
+        "bytes": 153823,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:32:12+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-blackwells-growth-offset-impact-from-china/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-a403d3c6e067": [
+      {
+        "sha256": "d3205294aa1860538469c24ad85b5bc753ce311b10f30428897c14de7c5a6dfc",
+        "file": "raw/d3205294aa1860538469c24ad85b5bc753ce311b10f30428897c14de7c5a6dfc.html",
+        "bytes": 154385,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:32:15+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-data-centre-segment-still-growing/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-97a098b2da17": [
+      {
+        "sha256": "8c93486c8bc637c58449e929760c121b20103977ce16362b16592aaeea0da50d",
+        "file": "raw/8c93486c8bc637c58449e929760c121b20103977ce16362b16592aaeea0da50d.html",
+        "bytes": 154805,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:32:19+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-robust-earnings-visibility-on-ai-demand/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-22e09fd66e9b": [
+      {
+        "sha256": "ff4c39f445b7288d5e71f16e396cfe1c15d51dc2f1fa6a8f44f78eec36eee9a0",
+        "file": "raw/ff4c39f445b7288d5e71f16e396cfe1c15d51dc2f1fa6a8f44f78eec36eee9a0.html",
+        "bytes": 153932,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:32:21+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-de-risked-valuations-rapid-ai-momentum/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-a678231475c6": [
+      {
+        "sha256": "5bf23970e9d405f8a009e56c581ddb8886ae1082a1d8b2beb05cc4f589229ffa",
+        "file": "raw/5bf23970e9d405f8a009e56c581ddb8886ae1082a1d8b2beb05cc4f589229ffa.html",
+        "bytes": 154934,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:32:24+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-new-growth-drivers-signalled/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-2738337cf82a": [
+      {
+        "sha256": "cc76857885d2cc0222070e6cc0e2579bf08bab965628d6036952d2cf81ab58a0",
+        "file": "raw/cc76857885d2cc0222070e6cc0e2579bf08bab965628d6036952d2cf81ab58a0.html",
+        "bytes": 156031,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:32:26+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-acie-overtakes-hyperscale-growth/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-66e204c2ef4c": [
+      {
+        "sha256": "a1899cb9a7b1dcdb743ac7efd2133230858757e2cd53bed9a3c660614b9b1988",
+        "file": "raw/a1899cb9a7b1dcdb743ac7efd2133230858757e2cd53bed9a3c660614b9b1988.html",
+        "bytes": 156054,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T13:32:28+00:00",
+        "effective_url": "https://www.stocksbnb.com/reports/nvidia-corporation-greater-uncertainties-but-stronger-guidance/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "psr-pdf-2023-05-29": [],
+    "NVDA-split-2024": [
+      {
+        "sha256": "cb113840fb541c620b6a1e3f6ae117fef06131244ece6cd9f8ffa9afafe2d00e",
+        "file": "raw/cb113840fb541c620b6a1e3f6ae117fef06131244ece6cd9f8ffa9afafe2d00e.html",
+        "bytes": 305245,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T15:34:17+00:00",
+        "effective_url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "NVDA-US-manufacturing-2025": [
+      {
+        "sha256": "8e28e3293ced619310c39cdb86ba86d2467d893c51828d280e5b377bc2961920",
+        "file": "raw/8e28e3293ced619310c39cdb86ba86d2467d893c51828d280e5b377bc2961920.html",
+        "bytes": 106325,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T17:17:11+00:00",
+        "effective_url": "https://blogs.nvidia.com/blog/nvidia-manufacture-american-made-ai-supercomputers-us/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "NVDA-Q3-FY2024-release": [
+      {
+        "sha256": "b855b4b0dc901184c466502ac5df6347f8930bfd03a893deec588f149c01d423",
+        "file": "raw/b855b4b0dc901184c466502ac5df6347f8930bfd03a893deec588f149c01d423.html",
+        "bytes": 418694,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T17:41:44+00:00",
+        "effective_url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2024",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "NVDA-Q2-FY2024-release": [
+      {
+        "sha256": "700abc272313fd9af52e8074b062e718e8a5cf51aa1b4108099e12d1e2f510ad",
+        "file": "raw/700abc272313fd9af52e8074b062e718e8a5cf51aa1b4108099e12d1e2f510ad.html",
+        "bytes": 385087,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T17:44:09+00:00",
+        "effective_url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2024",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "NVDA-Q1-FY2026-release": [],
+    "NVDA-Q2-FY2026-release": [],
+    "NVDA-Q2-FY2026-CFO": [
+      {
+        "sha256": "2de27db9468a80c05f5d33d7fba005e057d38e4923c953fe17490e27bc842aa2",
+        "file": "raw/2de27db9468a80c05f5d33d7fba005e057d38e4923c953fe17490e27bc842aa2.pdf",
+        "bytes": 82638,
+        "kind": "pdf",
+        "retrieved_at": "2026-12-09T18:50:00+00:00",
+        "effective_url": "https://s201.q4cdn.com/141608511/files/doc_financials/2026/Q226/Q2FY26-CFO-Commentary.pdf",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "NVDA-Q1-FY2026-newsroom": [
+      {
+        "sha256": "12d10f470c04fb478345e1eccc7be4f8861a99de7171cb362f1d0b14011250d6",
+        "file": "raw/12d10f470c04fb478345e1eccc7be4f8861a99de7171cb362f1d0b14011250d6.html",
+        "bytes": 365116,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T18:51:15+00:00",
+        "effective_url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "NVDA-Q2-FY2026-newsroom": [
+      {
+        "sha256": "2712f4fe6e3228e9110d3b72b50cc92b1b491d3091ae89089b03a35f69aa3fe6",
+        "file": "raw/2712f4fe6e3228e9110d3b72b50cc92b1b491d3091ae89089b03a35f69aa3fe6.html",
+        "bytes": 426926,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T18:51:16+00:00",
+        "effective_url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "dbs-nvda-2025-09-01-linked": [
+      {
+        "sha256": "aa61c7e85ce6e2a5b1aa539f9c33b4b82b0eebe9f42f3543436f79bf65974f81",
+        "file": "raw/aa61c7e85ce6e2a5b1aa539f9c33b4b82b0eebe9f42f3543436f79bf65974f81.pdf",
+        "bytes": 231036,
+        "kind": "pdf",
+        "retrieved_at": "2026-12-09T19:04:43+00:00",
+        "effective_url": "https://www.dbs.com.sg/wrapperapi/generic/download-pdf?pdfpath=%2Fcontent%2Farticle%2Fpdf%2FUS_clover%2FNvidia.pdf",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "dbs-nvidia-2026-11-18": [
+      {
+        "sha256": "aa61c7e85ce6e2a5b1aa539f9c33b4b82b0eebe9f42f3543436f79bf65974f81",
+        "file": "raw/aa61c7e85ce6e2a5b1aa539f9c33b4b82b0eebe9f42f3543436f79bf65974f81.pdf",
+        "bytes": 231036,
+        "kind": "pdf",
+        "retrieved_at": "2026-12-09T19:07:34+00:00",
+        "effective_url": "https://www.dbs.com.sg/wrapperapi/generic/download-pdf?pdfpath=%2Fcontent%2Farticle%2Fpdf%2FUS_clover%2FNvidia.pdf",
+        "http_status": 200,
+        "imported_from": "raw/aa61c7e85ce6e2a5b1aa539f9c33b4b82b0eebe9f42f3543436f79bf65974f81.pdf"
+      }
+    ],
+    "NVDA-Blackwell-announcement-2024": [
+      {
+        "sha256": "59eb4c05517d45b418ee9e8d1f113dd3fd67260f08f4295e0ba779013f4293e4",
+        "file": "raw/59eb4c05517d45b418ee9e8d1f113dd3fd67260f08f4295e0ba779013f4293e4.html",
+        "bytes": 95972,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T21:40:15+00:00",
+        "effective_url": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "NVDA-GB200-technical-2024": [
+      {
+        "sha256": "eecadb87ba163c8836cdd3b35f64fd7a77e2c64d66f8cdd35324fc0835f64b1f",
+        "file": "raw/eecadb87ba163c8836cdd3b35f64fd7a77e2c64d66f8cdd35324fc0835f64b1f.html",
+        "bytes": 266559,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T21:40:16+00:00",
+        "effective_url": "https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ],
+    "NVDA-H100-current-spec": [
+      {
+        "sha256": "cb3957c29422406e05d14a376f94e14723674053abd40f97099ab93a631ded71",
+        "file": "raw/cb3957c29422406e05d14a376f94e14723674053abd40f97099ab93a631ded71.html",
+        "bytes": 299083,
+        "kind": "html",
+        "retrieved_at": "2026-12-09T23:25:48+00:00",
+        "effective_url": "https://www.nvidia.com/en-eu/data-center/h100/",
+        "http_status": 200,
+        "imported_from": null
+      }
+    ]
+  },
+  "scope_rule": "English company research on NVIDIA business, financial performance, products, competition, risks or valuation. Sector/multi-company reports are excluded even when they mention NVIDIA. Pure technical/trade execution notes excluded.",
+  "kept_fundamental_trade_note": {
+    "id": "psr-1c896873b1ab",
+    "basis": "Acquired text analyzes NVIDIA gaming, AI, automotive businesses, balance sheet and valuation, in addition to technical trade commentary."
+  },
+  "goal_status": "paused",
+  "payload_backups_created": false
+}

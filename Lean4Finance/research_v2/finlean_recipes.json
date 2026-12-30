@@ -1,0 +1,61 @@
+{
+ "version": "finlean/1",
+ "operations": ["sales0","net0","demand","capacity","funding","deployment","price","unitCost","ramp","saving","charge","tax"],
+ "fields": {
+   "PE":["previous","priorWeight","shares","multiple"],
+   "PB":["opening","distribution","otherEquity","shares","multiple"],
+   "DCF":["wacc","growth","roll","tail","shield","debt","shares"]
+ },
+ "reports": {
+   "dbs-nov": {
+     "valuation":"PE","asOf":"2026-11-20","basis":"FY Jan → CY27F","scale":"USD_million",
+     "bindings":{"capacity":"delta(revenue28,revenue27)","demand":"forecast(revenue27,managementGrowth)","unit":"complement(ratio(delta(profit28,profit27),capacity))","denom":"scale(spotShares(marketCap,price),dilution)"},
+     "ops":["revenue27","profit27","demand","capacity","funding","deployment","priceIndex","unit","ramp",0,0,0],
+     "cash":["minus(minus(profit28,fcf28),capex28)","capex28"],
+     "route":["profit27","1/12","denom","multipleAxis"],
+     "comparison":"barrier(price,largeThreshold)","policy":["price",0,"largeThreshold"],
+     "axisAlias":{"price":"priceIndex","multiple":"multipleAxis"},
+     "assumed":["managementGrowth","dilution","multipleAxis","funding","deployment","priceIndex","ramp","denom","unit","priorWeight","cash","dividend"]
+   },
+   "dbs-may":{
+     "valuation":"PB","basis":"FY Apr 2027F","asOf":"2026-05-25","scale":"USD_million",
+     "bindings":{"demand":"forecast(salesBase,growth)","rate":"fraction(margin)","denom":"spotShares(marketCap,quote)"},
+     "ops":["salesBase","scale(salesBase,rate)","demand","scale(demand,capacity)","funding",1,"price","complement(rate)","ramp",0,0,0],
+     "cash":[0,0],"route":["bookBase(quote,openingPB)","dps","other","denom","multiple"],
+     "comparison":"minus(barrier(quote,large),dps)","policy":["quote","dps","large"],
+     "assumed":["demand","rate","denom","capacity","funding","price","ramp","opening","dps","other","multiple","cash"]
+   },
+   "ai-guidance":{
+     "valuation":"DCF","basis":"FY24e","asOf":"2023-05-29","scale":"sales_index",
+     "bindings":{"demand":"forecast(base(100),salesDelta)","w":"fraction(wacc)","g":"fraction(growth)"},
+     "ops":[100,30,"demand","demand","funding",1,"price","45/100",0,"saving",0,"1/5"],
+     "cash":["working",10],"route":["w","g",1,"tail",0,0,1],
+     "comparison":"scale(priorPV(base(30),w,g),priceMove)","policy":null,
+     "assumed":["index","demand","funding","price","unitCost","saving","tax","cash","tail","oldSpread","priceMove","debt","shares"]
+   },
+   "blackwell":{
+     "valuation":"DCF","basis":"FY26e","asOf":"2025-03-04","scale":"sales_index",
+     "bindings":{"demand":"forecast(base(100),salesDelta)","w":"fraction(wacc)","w0":"fraction(oldWacc)"},
+     "ops":[100,40,"demand","demand",1,"deployment","price","1/2","ramp",0,0,"1/5"],
+     "cash":["working",10],"route":["w","g",1,"tail",0,0,1],
+     "comparison":"scale(priorPV(base(40),w0,g),1)","policy":null,
+     "assumed":["index","demand","deployment","price","unitCost","ramp","tax","cash","g","tail","debt","shares"]
+   },
+   "inventory":{
+     "valuation":"DCF","basis":"FY26e","asOf":"2025-06-02","scale":"USD_billion",
+     "bindings":{"demand":"forecast(base(200),salesDelta)","w":"fraction(wacc)","w0":"fraction(oldWacc)"},
+     "ops":[200,100,"demand","demand",1,1,1,"1/2","ramp",0,"charge","tax"],
+     "cash":["working","capex"],"route":["w","g",1,"tail","scale(charge,tax)",0,1],
+     "comparison":"scale(priorPV(base(100),w0,g),1)","policy":null,
+     "assumed":["sales0","net0","ramp","tax","cash","g","tail","shield","debt","shares"]
+   },
+   "roll-forward":{
+     "valuation":"DCF","basis":"FY27e","asOf":"2026-03-02","scale":"sales_index",
+     "bindings":{"demand":"forecast(base(100),salesDelta)","w":"fraction(wacc)","g":"fraction(growth)","g0":"fraction(oldGrowth)"},
+     "ops":[100,40,"demand","demand","funding",1,"price","1/2","ramp",0,0,"1/5"],
+     "cash":["working",10],"route":["w","g","roll","tail",0,0,1],
+     "comparison":"scale(priorPV(base(40),w,g0),1)","policy":null,
+     "assumed":["index","demand","funding","price","unitCost","ramp","tax","cash","roll","tail","debt","shares"]
+   }
+ }
+}

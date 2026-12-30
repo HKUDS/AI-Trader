@@ -1,0 +1,6 @@
+{
+  "verdict": "approve",
+  "rationale": "The definition and order correctly express the source revision as current minus prior: 7.5% minus 7.9% equals -40 bps. The percentage-point inputs and multiplication by 100 correctly yield basis points, while preserving direction. The three proofs are valid over \u211a; recovery divides by 100, positivity preserves ordering, and chaining telescopes. The dedicated WACC-change concept is specific rather than duplicating generic change.points, and its domain appropriately requires comparable prior/current estimates.",
+  "host": "Claude Code",
+  "input": "2f3649b001b9a90bafec6d346475dede2e4f2f13b1da541377c42e8a63d7e749"
+}

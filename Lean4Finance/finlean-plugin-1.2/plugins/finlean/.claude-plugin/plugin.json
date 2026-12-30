@@ -1,0 +1,8 @@
+{
+  "name": "finlean",
+  "version": "1.2.1",
+  "description": "Plan and compile anchored English NVIDIA company reports in PDF or HTML to financial DSL and Lean. Compare report versions and inspect source-linked evidence.",
+  "author": {
+    "name": "FinLean project"
+  }
+}

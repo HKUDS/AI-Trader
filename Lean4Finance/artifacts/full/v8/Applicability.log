@@ -1,0 +1,3 @@
+sha256 a2187d237dbc664bfbf8ff95f4fe3844e2b8366b46c108dcee5ca49cd607637c
+'Applicability.aggregate_iff_same_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+

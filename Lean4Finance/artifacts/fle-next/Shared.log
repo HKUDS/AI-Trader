@@ -1,0 +1,33 @@
+sha256 e45b96435bc37eda7fbd040401cb946c4bb330f42eee60fffdcef8f9328716ed
+'Shared.check_2023Q1' does not depend on any axioms
+'Shared.check_2023Q2' does not depend on any axioms
+'Shared.check_2023Q3' does not depend on any axioms
+'Shared.check_2023Q4' does not depend on any axioms
+'Shared.check_2024Q1' does not depend on any axioms
+'Shared.check_2024Q2' does not depend on any axioms
+'Shared.check_2024Q3' does not depend on any axioms
+'Shared.check_2024Q4' does not depend on any axioms
+'Shared.check_2025Q1' does not depend on any axioms
+'Shared.check_2025Q2' does not depend on any axioms
+'Shared.check_2025Q3' does not depend on any axioms
+'Shared.check_2025Q4' does not depend on any axioms
+'Shared.check_2026Q1' does not depend on any axioms
+'Shared.check_2026Q2' does not depend on any axioms
+'Shared.simultaneous' does not depend on any axioms
+'Shared.revisions_1' does not depend on any axioms
+'Shared.revisions_2' does not depend on any axioms
+'Shared.revisions_3' does not depend on any axioms
+'Shared.revisions_4' does not depend on any axioms
+'Shared.revisions_5' does not depend on any axioms
+'Shared.revisions_6' does not depend on any axioms
+'Shared.revisions_7' does not depend on any axioms
+'Shared.revisions_8' does not depend on any axioms
+'Shared.revisions_9' does not depend on any axioms
+'Shared.annual_R' does not depend on any axioms
+'Shared.annual_N' does not depend on any axioms
+'Shared.q3_standalone' does not depend on any axioms
+'Shared.q3_residual' does not depend on any axioms
+'Shared.capital' does not depend on any axioms
+'Shared.cash_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit 0

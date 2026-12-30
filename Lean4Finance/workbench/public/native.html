@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FinLean · 原生 Lean 审计</title>
+<link rel="icon" href="assets/brand.svg"><link rel="stylesheet" href="audit.css"><link rel="stylesheet" href="native.css"><script type="module" src="native.js"></script></head>
+<body><header><a href="./"><img src="assets/brand.svg" width="26" alt=""> FinLean</a><span>/</span><strong>原生 Lean</strong><select id="cases" aria-label="选择报告"></select><a class="archive" href="audit.html">历史 DSL</a><button id="catalog">金融库</button><button id="save">导出</button><button id="upload" class="primary">＋ 导入原件</button></header>
+<section id="state" hidden></section><div id="overview"></div><nav id="tabs"></nav>
+<main><section id="list"><div class="bar"><input id="query" type="search" placeholder="搜索声明、证据号或证明"><small id="number"></small></div><section id="rows"></section></section>
+<section id="detail"></section><section id="evidence"><div class="bar"><b>原始证据</b><div id="controls"></div></div><div id="paper"></div></section></main>
+<dialog id="dialog"><button id="close">关闭</button><article id="content"></article></dialog>
+</body></html>

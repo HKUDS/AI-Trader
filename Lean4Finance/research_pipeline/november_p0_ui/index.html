@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>DBS 英伟达 · 证据与经营推导</title><style>__CSS__</style></head>
+<body><header><div class="bar wrap"><a class="brand" href="review.html">FINLEAN</a><span class="ticker">NVDA / DBS</span><i></i><a href="portfolio_p0.html">六份研报</a><a href="november_global.html">全局模型</a><a href="november_attribution.html">16 处差异</a><a href="source_lean.html?report=dbs-nov#ngref_conversion">原文 ↗</a></div></header>
+<main class="wrap"><div class="intro"><div><small>DBS　/　18 NOV 2026　/　单篇审计</small><h1>从业务证据到 BUY</h1><p>检查证据能支持哪一步，改变经营条件，观察投资判断。</p></div><div id="stats"></div></div>
+<nav id="tabs"></nav>
+<section id="page-policy" hidden>
+<div class="summary"><div><small>01　/　金融语义</small><h2>口径未确认时，明确记录缺口</h2><p>原始金额与比例在统一口径下有 16 处不相容。逐行尝试不同解释可复现其中 5 处。解释可能来自不同版本或调整政策，不能把它们拼成一份已证实的底稿。</p></div><a class="btn" href="november_attribution.html">查看归因 ↗</a></div>
+<div class="columns"><div class="panel"><h3>哪些读法能复现印刷值？</h3><div id="readings"></div></div><div class="panel"><h3>哪些混用会被拒绝？</h3>
+<p>Lean 编译器拒绝了 10 个故意混用的输入，覆盖财年与日历年、未定远期、实际与情景、行业与公司、单位、指标、会计政策、股权激励、版本、百分比与百分点。</p>
+<p>特殊情况需要给出转换关系。例如，首页 8.19 倍远期 P/E 未注明盈利期间。把它和 CY27F EPS 绑定会改变模型结论。</p><p>标题日为 11 月 18 日，报价截至 20 日，不能用作标题日回测。只按冻结快照复算。</p><div class="links"><a href="verification/november_p0_invalid.log">类型拒绝记录</a><button data-proof="typed_target_agrees">类型化目标价</button></div></div></div>
+<div class="panel"><div class="line"><h2>指标登记表</h2><input type="search" id="metricQuery" placeholder="搜索 EPS、FY、SBC 或指标" aria-label="搜索指标"></div><div class="scroll tall" id="metrics"></div></div></section>
+<section id="page-evidence" hidden>
+<div class="summary"><div><small>02　/　证据与隐含假设</small><h2>融资与部署是原文条件，兑现比例仍未知</h2><p>仅靠原文定性证据，无法保证 FY28 销售达到 733,933 百万美元。沿经营路径需要补足数量下界。若独立取得跨期 EPS 的下界，可以单独检验评级。</p></div><button class="btn" data-page="business">进入经营模型 →</button></div>
+<div class="panel"><div class="line"><h2>选择待证结论</h2><button class="reset" id="reset">清除假设</button></div><div class="links" id="goals"></div><div class="fine" id="goalHint"></div></div>
+<div class="grid"><div class="panel"><h3>最小补充条件组合</h3><p class="fine">在所列充分规则内穷举 18 项候选条件的 262,144 种组合。选择路径，逐项点击查看依据。勾选仅模拟已补足此条件。</p><div id="paths"></div><div id="reach" aria-live="polite"></div></div>
+<div class="panel" id="inspector"><div id="assumption"></div><div id="facts"></div></div></div>
+<div class="panel"><h3>反推需要向分析师核实的数字</h3>
+<p>把其他收入固定为 FY27 的 424,153 百万美元，排除重复收入，售价指数取 1。要达到 FY28 销售预测，积压订单的五个条件比例相乘必须至少达到 12.3912%，存储和封装也须分别覆盖 309,780 百万美元的参考价等值量。原文未证明这些界限。</p>
+<div class="line"><label>待核系数　<select id="factor" aria-label="选择待核系数"></select></label><label>其余四项乘积　<input id="complement" aria-label="其他系数乘积" type="range" min="0" max="100" step=".1" value="20"></label></div><div id="inverse" class="result"></div>
+<p class="fine">其余四项乘积由你指定，用于提出取证要求。若乘积低于 12.3912%，即使第五项达到 100% 也不够。这里没有给行业积压订单指定真实转化率。</p><div class="links"><button data-proof="implied_conditions">收入达标的充要条件</button><button data-proof="product_gate">反推单项下界</button><button data-proof="price_capacity_tradeoff">价格与产能替代</button></div></div>
+<div class="panel"><h3>哪些条件不可替代？</h3><div id="essential"></div><div class="links"><button data-proof="all_paths">三条路径等价证明</button><button data-proof="missing_capacity">容量缺口</button><button data-proof="business_to_buy">数值充分性证明</button></div>
+<p class="fine">最小性限于已编码的证据路径，不能解释为现实世界唯一必要条件。每条路径都以报表口径一致、正股数、股息非负、有效参数为前提。销售路径还要求各比例下界的乘积与售价足以覆盖缺口，利润路径采用报告预期的毛利率下限，跨年利润与股数的界限必须共同越过评级门槛。</p></div>
+<div class="panel"><h3>全部原文证据</h3><div id="allEvidence"></div></div></section>
+<section id="page-business" hidden>
+<div class="summary"><div><small>03　/　业务机制</small><h2>订单增加，也可能无法多交付一件产品</h2><p>补充模型按参考售价的百万美元等值量计算。基准根据原表校准，未独立预测 FY28 收入。以下系数是构造值，不是券商预测。所有情景都固定 13 倍 P/E。</p></div><button class="btn" data-proof="sales_iff">交付条件证明</button></div>
+<div class="panel"><h3>选择单项干预</h3><div class="links" id="trials"></div><p id="trialNote"></p></div>
+<div class="grid"><div class="panel"><h3>从订单到目标价</h3><div class="scroll" id="pipeline"></div></div>
+<div><div class="panel"><h3>评级是否通过？</h3><div id="rating"></div><div class="links"><button data-proof="each_breaks_sales">收入失效证明</button><button data-proof="half_still_clears">减半后评级</button></div></div>
+<div class="panel"><h3>只改变资金兑现系数</h3><p class="fine">独立于左侧情景，固定其他输入为基准。滑动显示数值近似，边界由 Lean 按精确分数求出。</p><input id="fund" aria-label="资金兑现系数" type="range" min="0" max="100" value="80" step=".01"><div id="live"></div><div class="links"><button data-proof="finance_cut">连续边界证明</button><button data-proof="no_demand_growth_guarantee">瓶颈证明</button></div></div></div></div>
+<div class="panel"><h3>方程与参数来源</h3><div id="assumptions"></div></div></section>
+<section id="page-robust" hidden>
+<div class="summary"><div><small>04　/　多模型稳健性</small><h2>均匀分摊时 54 种组合均通过两档 BUY</h2><p>允许 2028 年 1 月的利润在零与全年总额之间变化时，每组都存在成立和不成立的情形。临界值严格不通过。组合数量不表示概率。</p></div><button class="btn" data-proof="all_repaired_iff">共同边界证明</button></div>
+<div class="panel"><h3>保证所有组合通过的共同条件</h3><div id="worst"></div><div class="links"><button data-proof="robust_uniform">均匀分摊</button><button data-proof="open_calendar">每组正反见证</button><button data-proof="least_cut">最严分支</button></div></div>
+<div class="panel"><h3>融资变化会不会放大口径分歧？</h3><p>把第 3 步的资金兑现变化作为利润增量，分别施加到 54 组重建值。此处按变动后的年度利润重新均匀分摊，股数沿用各组原值。第 3 步单项检验固定了两个一月的利润，因此临界值不同。</p>
+<div class="links" id="fundingCases"></div><div id="cross"></div>
+<div class="links"><button data-proof="robust_funding_iff">全组合融资边界</button><button data-proof="funding_matters_across_repairs">35% 两种判定</button></div></div>
+<div class="panel"><h3>分别检验跨年分配</h3><p class="fine">保留 2027 年 1 月为 FY27 利润的十二分之一。下表将 2028 年 1 月利润固定为相同金额，或分别取各组 FY28 利润的十二分之一。</p><div class="links" id="seasons"></div><p id="split"></p><div class="scroll tall" id="matrix"></div>
+<p class="fine">三个利润来源分别为原金额、按同比重建、按销售额和净利率重建。三种股数为基准股数、按重建利润及财年 P/E 重估、以市值除报价的快照代理。股息取零或假设首页 0.03% 与 12 个月匹配。所有代理均为条件解释，未证实为实际底稿。这些分支不要求满足全部 16 条相冲突的等式。</p></div>
+<div class="panel"><h3>其他口径的影响</h3><p>只变历史 CAPEX、SBC 调整或显示精度，没有通往 CY27F EPS 的独立映射，不能自动视作估值冲击。只改营运资金时 FCF 改变，固定盈利的 P/E 价格不变。若直接指定远期与 CY27F EPS 一致，价格为 199.254 美元，两档均通过。这条路径单独验证。</p>
+<div class="links"><button data-proof="pure_cash_change">现金流分支</button><a href="source_lean.html?report=dbs-nov#ng_aligned_buy">同口径 EPS 证明 ↗</a></div></div></section>
+<section id="page-lean" hidden><div class="panel"><div class="line"><h2>编译与证明</h2><input id="proofQuery" type="search" placeholder="搜索定理或定义" aria-label="搜索证明"></div><p class="fine" id="certificate"></p><div class="links"><a href="verification/november_p0_result.json">公理记录</a><a href="november_p0.json">条件与证据账本</a><a href="verification/november_p0_execution.log">数值核验日志</a></div><div id="proofs"></div></div></section>
+<footer>DBS 英伟达单篇研究 · 原文与补充机制分开记录。原始同口径约束无联合解。证据归属仍需独立语义复核，经营方程没有通过因果识别或留出样本验证。</footer>
+</main><script type="application/json" id="bundle">__DATA__</script><script>__JS__</script></body></html>

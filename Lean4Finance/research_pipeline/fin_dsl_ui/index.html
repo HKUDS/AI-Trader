@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>FinLean · 模型与验证</title><style>__CSS__</style></head><body>
+<header><div class="wrap bar"><a class="brand" href="review.html">FINLEAN</a><span class="ticker">NVDA / LANGUAGE &amp; EVALUATION</span><i></i><a href="portfolio_p0.html">单篇审计</a><a href="joint.html">联合验证</a></div></header>
+<main class="wrap">
+<div class="intro"><div><small>FINLEAN　 /　 真实材料复核</small><h1>英伟达研报中，哪些问题已经核实？</h1><p>核对原始披露、公司公告与已归档的早期版本。仅真实来源进入评测。</p></div><div id="stats"></div></div>
+<nav id="tabs"><button data-tab="issues">研报发现</button><button data-tab="program">原文输入</button><button data-tab="proofs">Lean 证明</button><button data-tab="blind">真实留出</button></nav>
+<section id="v-issues">
+<div class="summary"><div><small>DBS　/　英文 PDF 第 1 页</small><h2>季度收入创新高，与季度增量创新高是两个判断</h2><p>以下核对对象是研报对官方指引的描述。只用当时已经公布的数据，不用下一季的实际结果替代指引。</p></div><button class="btn" data-tab="proofs">查看数值证明</button></div>
+<div id="quarter" class="columns"></div>
+<div class="panel"><h2>版本、日期与财年</h2>
+<p><b>Phillip 2023 年 11 月</b>　<a href="https://www.stocksbnb.com/reports/nvidia-corporation-uncertainty-over-china-but-demand-still-robust/">侧栏为 6,685 美元，正文为 685 美元</a>。<a href="https://www.stocksbnb.com/reports/nvidia-corp-more-upside-from-ai-demand/">次期正文</a>引用 685 美元为旧目标。直接取侧栏会破坏修订序列。</p>
+<p><b>DBS 2026 年 11 月</b>　<a href="source_lean.html?report=dbs-nov#ngref_date">标题日 18 日，报价日 20 日</a>。不能把该报价用作标题日已知价格，尚未判定实际发布时间。</p>
+<p><b>DBS 2026 年 5 月</b>　<a href="source_lean.html?report=dbs-may#yoySales2027">表头 FY Apr</a> 与 11 月表头 FY Jan 不同。<a id="filing">公司 10-K</a> 显示财年截至一月最后一个周日，FY27 有 53 周。应先核对表头或口径，再比较跨期预测。</p></div>
+<div class="panel"><h2>24 项同口径下无法勾稽的关系</h2><p>金额单位为百万美元。同比按上期 → 本期，利润率以利润除以销售额。即使同时放宽金额 ±0.5 和百分比 ±0.05 个百分点，这些区间仍不相交。新增的两处正文问题与这张表分开计数。</p><div id="flags" class="scroll tall"></div><p class="fine">共享基数可能使多个关系同时冲突。会计调整、显示精度和来源版本仍需核实。四份 Phillip 主报告只有公开正文，缺少完整底稿和评级政策，不能借用 DBS 规则。</p></div></section>
+<section id="v-program" hidden><div class="panel"><div class="line"><h2>六份主报告原文绑定</h2><select id="pick" aria-label="选择报告"></select></div><div id="inputs"></div></div></section>
+<section id="v-proofs" hidden><div class="panel"><div class="line"><h2>原始数字与语言规格</h2><input id="search" type="search" placeholder="按定理名搜索"></div><p class="fine">前六条核验 DBS 原文及公告数字。其余为此前的程序等价性证明，不计入真实研报题数。</p><div id="proofList"></div></div></section>
+<section id="v-blind" hidden><div class="summary"><div><small>H1 / PUBLISHED　·　已退役</small><h2 id="score"></h2><p>唯一计分项为真实英文研报中已列示的历史销售增长率。没有全文理解准确率、目标价正确率或评级预测胜率。</p></div></div>
+<div class="panel"><h2>从报告到可计分的真实题</h2><div id="results"></div><p>同一机构的四份材料共有 20 个相邻期间候选。排除 13 个期间重叠项及 1 个重复项，剩下 6 个唯一期间对。由已封存的原表增长率独立核对，允许 ±0.005 个百分点。</p><p>这些样本已经使用，不再作为新题。19 份用于分析的研报不进入留出分母。没有可直接用于下一轮的真实保留题。</p><a href="verification/real_only.json">真实来源与数值记录 ↗</a></div></section>
+<footer>原始文档中的错误线索、口径疑问与分析系统的评测结果分开记录。</footer>
+</main><script type="application/json" id="data">__PAYLOAD__</script><script>__JS__</script></body></html>

@@ -1,0 +1,17 @@
+{
+  "name": "finlean-local",
+  "owner": {
+    "name": "FinLean project"
+  },
+  "plugins": [
+    {
+      "name": "finlean",
+      "source": "./plugins/finlean",
+      "version": "1.6.0",
+      "description": "Audit English NVIDIA company research in native Lean with versioned ResearchCore retrieval, verified extensions and kernel dependency evidence."
+    }
+  ],
+  "metadata": {
+    "description": "FinLean tools for source-linked NVIDIA company research audits."
+  }
+}

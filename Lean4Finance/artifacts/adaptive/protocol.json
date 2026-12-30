@@ -1,0 +1,150 @@
+{
+  "baseline": "73ffd1a234182471c6f331de7c53722d1607d7c5d77fd23164ce1f98e6cb6f8f",
+  "evaluation": "A, B and loc independent. Fixed 48 original reference topics; fixed default baseline vs all adaptive claims; item-level text changes not paired. D requires actual checked goal and final math review, never passive coverage.",
+  "formal": "Signed 4e baseline, shadow and separate 6 replay. Only proved or refuted nontrivial ground claims presented for D/R/N/B. Secondary conservative metric requires two judges and math review.",
+  "generation": "Separate source-only writer and numeric planner, independent evidence critique, up to two mechanical/semantic repair rounds. No score feedback. Sealed before assessment.",
+  "gold": "e26cc73eb2bc694d317c3d81ec1ba772ffa6c6e73b992c018396bfd9a92265ba",
+  "oldledger": "79b8532da615de46289b23dfbea98d05306e4587ffacf74e61647973addbbf5b",
+  "prior": "0458f0f2ba8e3d4324e50c7089a6bcc8818f1497705011fbeecacbd630a1b1f2",
+  "reports": {
+    "alba": {
+      "bytes": 595558,
+      "chars": 20086,
+      "doc": "a0da20d5642db2d9f73a0992c2fc369767a8c84e102898a6ed26d5e7e5ad94d7",
+      "exact": false,
+      "independent": "85fccaf26f431102ccff62d98fc4d5b3ba88f79e98767f43ceb8f05e082d60ec",
+      "maxOldOverlap": [
+        [
+          0.0,
+          "ff4c39f445b7288d5e71f16e396cfe1c15d51dc2f1fa6a8f44f78eec36eee9a0"
+        ],
+        [
+          0.0,
+          "f4ef23244ba00290e12acef3f72daeba49850b6ac1a7eafbb826b2edafaebb44"
+        ]
+      ],
+      "oldHashes": 1523,
+      "otherNew": [],
+      "packet": "bf0304d0bfd9150344ebed25a5e8514184f97bf81a7d23600d1d367e6d51a0c7",
+      "pages": 8,
+      "sha": "ccd0ec337d0783eb3e2b059e129578ee883dcac7849a269d1ac1bcbf10e083d6",
+      "url": "https://research.albaricg.com/wp-content/uploads/2025/06/NVIDIA-%E2%80%93-Buy-Initiation.pdf",
+      "words": 2701
+    },
+    "henry": {
+      "bytes": 1678840,
+      "chars": 129112,
+      "doc": "86e036876db84c553b1e7f4d38a4ac8a6e91360075d6c6bb63566ae4f20d1f1f",
+      "exact": false,
+      "independent": "bbf80c250f456e27a2405a8898d230273fe812edbea99cb61ab9d1920c06fd40",
+      "maxOldOverlap": [
+        [
+          0.0,
+          "ff4c39f445b7288d5e71f16e396cfe1c15d51dc2f1fa6a8f44f78eec36eee9a0"
+        ],
+        [
+          0.0,
+          "f4ef23244ba00290e12acef3f72daeba49850b6ac1a7eafbb826b2edafaebb44"
+        ]
+      ],
+      "oldHashes": 1523,
+      "otherNew": [
+        [
+          0.009216226860968886,
+          "iowa"
+        ],
+        [
+          0.0016276041666666667,
+          "alba"
+        ],
+        [
+          0.0,
+          "sigma"
+        ]
+      ],
+      "packet": "4be9c9795dc5d4570ad1dc58bca03262d42cc10fc7f36a42ef416664b8677128",
+      "pages": 33,
+      "sha": "2d45bd972b991891a5404eab7cc1e744e86f28832d9e12b67b29fcb62fb02ad9",
+      "url": "https://henryfund.tippie.uiowa.edu/sites/henryfund.tippie.uiowa.edu/files/2025-09/s25_NVDA.pdf",
+      "words": 15755
+    },
+    "iowa": {
+      "bytes": 1847655,
+      "chars": 80415,
+      "doc": "ce6ddfdc300554123c41619572ab677ad3d6a1b1982b6979cbdb6ba351b1d037",
+      "exact": false,
+      "independent": "8b70da6229a27193225a5db82968e996a6aee9d27b35b92dcf20850034d9ae70",
+      "maxOldOverlap": [
+        [
+          0.0,
+          "ff4c39f445b7288d5e71f16e396cfe1c15d51dc2f1fa6a8f44f78eec36eee9a0"
+        ],
+        [
+          0.0,
+          "f4ef23244ba00290e12acef3f72daeba49850b6ac1a7eafbb826b2edafaebb44"
+        ]
+      ],
+      "oldHashes": 1523,
+      "otherNew": [
+        [
+          0.007486979166666667,
+          "alba"
+        ]
+      ],
+      "packet": "90172756559fb24a89276f19fdb6648ec10b6559a30fd4c7f018c22c70c54581",
+      "pages": 28,
+      "sha": "97d136065186a83b2dd8ccee14ae6c2a376712eea3f58700654824db0d028456",
+      "url": "https://students.tippie.uiowa.edu/sites/students.tippie.uiowa.edu/files/2026-04/f25_NVDA.pdf",
+      "words": 10563
+    },
+    "sigma": {
+      "bytes": 2773549,
+      "chars": 156653,
+      "doc": "3a443267d86a34f5b33896468fd120344353b4b611cb5f7ca248cde95c85e221",
+      "exact": false,
+      "independent": "baad2f89e7e7ce7db210462dbcbb69077f83cacf5ae09e1e03ecac72c48f8486",
+      "maxOldOverlap": [
+        [
+          0.005272407732864675,
+          "d7bb41e56057ca22f0c3e092242130a7e9334a70a549b529118e119a0cc87ccd"
+        ],
+        [
+          0.005238649592549476,
+          "8f6812377797d47e61a7257d429c062ee230bcbf86a4074ee9abe4c63306ca20"
+        ]
+      ],
+      "oldHashes": 1523,
+      "otherNew": [
+        [
+          0.0,
+          "iowa"
+        ],
+        [
+          0.0,
+          "alba"
+        ]
+      ],
+      "packet": "ce2c2c4bc8eefec606890f0b19b881218cb8b6d529d5f1c673f2a80ec7bb78d0",
+      "pages": 71,
+      "sha": "21cf102acf027f68326e0c07f61ce2eef0a3a9286cc8afed523d6b95d9b866a1",
+      "url": "https://img1.wsimg.com/blobby/go/0162cc12-8477-4d1b-b6f7-0b8f1ffa38ad/downloads/73384363-62f2-4a76-ad06-91af812705c6/Nvidia_20Jun25_ssre_pub.pdf?ver=1755001873653",
+      "words": 21823
+    }
+  },
+  "stage": "6b.1 adaptive replay",
+  "textRows": "source driven",
+  "topics": [
+    "核心业务驱动",
+    "竞争优势与机制",
+    "收入预测与依据",
+    "盈利或利润率",
+    "现金流或资本需求",
+    "估值方法与取舍",
+    "核心估值参数",
+    "参数到估值的传导",
+    "目标价与时间口径",
+    "参考价与回报",
+    "评级及其理由",
+    "风险与制约"
+  ]
+}

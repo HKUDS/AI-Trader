@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>NVDA · 跨研报联合验证</title><style>__CSS__</style></head>
+<body><header><div class="wrap bar"><a class="brand" href="review.html">FINLEAN</a><span class="ticker">NVDA / CROSS-REPORT</span><i></i><a href="portfolio_p0.html">单篇验证</a><a href="source_audit.html">原文审计</a></div></header>
+<main class="wrap">
+<div class="intro"><div><small>NVIDIA　/　DBS × PHILLIP</small><h1>跨研报联合验证</h1><p>以六份报告为主样本，补入十三份英文对照记录，按版本核对投资判断。</p></div><div id="stats"></div></div>
+<nav id="tabs"></nav>
+<section id="p-compare">
+<div class="summary"><div><small>2026　/　同一家公司，两家机构</small><h2>两次都是 BUY，目标价相差 14% 和 12.5%</h2><p>以 DBS 价格目标为分母。5 月两份报告同日，11 月相隔 5 天。两家盈利期间、估值方法及评级规则并未全部对齐。</p></div><button class="btn" data-proof="comparative_targets">核对价差 ↗</button></div>
+<div class="columns" id="matches"></div>
+<div class="panel"><h2>目标价较高，收入预测也更高吗？</h2>
+<p>先假设 Phillip 使用英伟达公布的累计收入计算全年预测达成率，并按最接近的整数百分比展示。下表给出这些假设允许的最高收入预测，单位为百万美元。</p>
+<div class="scroll" id="compareSales"></div>
+<p class="fine">5 月上界还容许在 24% 达成率的分母上加一次最高 11.5% 修订。DBS 5 月表头写 FY Apr，无法直接确认同一会计期。11 月用 70% 对应的分母，不能假定它一定是最终预测。只有同期间、同分母和同收入定义时才可比较。结果不证明估值溢价的原因。</p>
+<div class="links"><button data-proof="may_sales_if_aligned">5 月条件证明</button><button data-proof="november_sales_if_aligned">11 月条件证明</button><button data-page="alignment">检查分母重建 →</button></div></div>
+<div class="panel"><h2>DBS 自身的变化</h2><div id="dbs"></div><p>11 月标题早于报价日。这里只比较两次留存快照，不能用 11 月 20 日价格做 18 日回测。11 月历史表列的 4 月 27 日目标价也是 250 美元，但日期不同，不能据此识别为 5 月 25 日报告。</p>
+<div class="links"><button data-proof="dbs_lower_tp_more_upside">涨幅与评级</button><button data-proof="cannot_use_later_close">时间限制</button><a href="source_lean.html?report=dbs-nov#ngref_history">历史表 ↗</a></div></div>
+<div class="panel"><h2>如果统一参考价和门槛</h2><p>仅作 5 月同日比较。假定两份目标都按零股息、统一的 10% 严格门槛考察。此处没有为 Phillip 指定真实评级规则。</p>
+<input type="range" min="180" max="300" step=".01" id="spot" aria-label="共同参考价" value="240"><div class="line"><span>180 美元</span><span>300 美元</span></div>
+<div id="spotResult" aria-live="polite"></div><div class="links"><button data-proof="same_day_price_region">判断分歧区间</button></div></div></section>
+<section id="p-history" hidden>
+<div class="panel"><h2>Phillip 的 17 期目标价与评级</h2><p>采用原文正文，统一到 2024 年 1 股拆为 10 股 后的每股尺度。点击图中节点或下方日期，查看当期原文依据和前值。</p>
+<div class="links" id="cutButtons"></div><div class="scroll" id="chart"></div><div id="selected"></div></div>
+<div class="panel"><h2>修订路径</h2><div class="columns" id="paths"></div><div class="links"><button data-proof="bridge_required">样本之间的缺期</button><button data-proof="split_link">拆股换算</button><button data-proof="sidebar_fails">侧栏核对</button><button data-proof="rating_labels">评级动作</button><button data-proof="higher_target_with_downgrade">提价与降级</button></div></div>
+<div class="panel"><h2>逐期前值核对</h2><p class="fine">前值按当期每股尺度，2025 年 1 月为正文明确维持，WACC 与 g 仅录入当期明确提到的数值。空缺不作自动继承。截止日期筛选只过滤历史序列，其他面板为全期资料的事后审计。</p><div class="scroll" id="history"></div></div></section>
+<section id="p-alignment" hidden>
+<div class="summary"><div><small>FY26 / FY27　·　年度预测分母</small><h2>FY26 能同时满足，FY27 对舍入方式敏感</h2>
+<p>以累计收入除以达成率重建全年预测。假定收入显示误差 ±0.5 百万美元，达成率及整数修订幅度误差各 ±0.5 个百分点，端点包含。</p></div><button class="btn" data-proof="enclose">区间证明 ↗</button></div>
+<div class="panel"><h2>7 个独立收入锚点</h2><div class="scroll" id="actuals"></div><p class="fine">金额单位为百万美元。采用公司累计列，避免把已舍入单季数相加。Phillip 的 44% 原句写作 2Q26，保留单季与累计两种解释。未以 GAAP 净利润替代 PATMI。</p></div>
+<div class="panel"><h2>FY26　哪种解释能接上？</h2><div id="fy26"></div><div class="links"><button data-proof="fy26_joint">共同见证</button><button data-proof="q2_only_impossible">单季读法</button><button data-proof="post_raise_impossible">上调后读法</button></div></div>
+<div class="panel"><h2>FY27　半年和九个月之间缺什么？</h2><div class="links" id="options"></div><div id="comparison"></div><div id="repairs"></div>
+<div class="links"><button data-proof="joint_gap">两种读法的无解证明</button><button data-proof="restored">允许后续更新</button><button data-proof="precision_sensitive">精度敏感性</button></div></div>
+<div class="panel"><h2>对照 DBS 的第四季度预测</h2><div id="q4"></div><div class="links"><button data-proof="q4_consistency">指引区间</button></div></div></section>
+<section id="p-drivers" hidden>
+<div class="panel"><h2>同财年修订能否连续复合？</h2><p>以下条件试验固定旧基准为 100。要求每次调整承接先前版本、指标定义未变、没有未记录的同年度修订。不同 FY 的增幅不串乘。</p>
+<div id="changes"></div><div class="links"><button data-proof="june_cut_iff">近似降幅的反推条件</button><button data-proof="fy26_margin">FY26 利润率方向</button><button data-proof="fy27_revisions">FY27 连乘</button></div></div>
+<div class="panel"><h2>2026 年 8 月至 11 月　提高 WACC 能否解释降价？</h2>
+<p>Phillip 报告把 WACC 从 8.4% 提至 10%，目标价从 300 降至 225 美元。下方只检验相同估值日、同一增长率、仅有永续现金流、净债务为零、股数不变的示例。</p><input id="growth" type="range" min="0" max="7.5" step=".1" value="4.2" aria-label="共同长期增长率"><div id="wacc"></div>
+<div class="links"><button data-proof="wacc_only">唯一匹配的 g</button><button data-proof="wacc_ambiguity">上下两种结果</button></div></div></section>
+<section id="p-matrix" hidden><div class="panel"><h2>六份主报告的 15 个配对</h2><p>表内仅计算按时间先后排列的目标价差，统一拆股尺度。跨机构、跨期或更换估值方法时，不当作同一模型修订。</p><div id="matrix" class="scroll"></div></div></section>
+<section id="p-proof" hidden><div class="panel"><div class="line"><h2>联合证明与复算</h2><input type="search" id="search" placeholder="搜索 Lean 定理" aria-label="搜索 Lean"></div><div id="cert"></div><div id="proofs"></div></div></section>
+<footer>仅对冻结样本与列明的共同口径假设负责。未验证各机构内部底稿、真实投资收益或留出表现。补充报告复核了关联字段，未纳入完整单篇审计。</footer>
+</main><script id="bundle" type="application/json">__DATA__</script><script>__APP__</script></body></html>

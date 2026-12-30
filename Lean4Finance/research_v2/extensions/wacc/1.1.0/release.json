@@ -1,0 +1,94 @@
+{
+  "proposal": {
+    "base": "1.0.0",
+    "version": "1.1.0",
+    "concept": {
+      "id": "change.wacc_bps",
+      "label": "加权平均资本成本修订幅度",
+      "group": "change",
+      "unit": "bps",
+      "aliases": [
+        "WACC change in bps",
+        "WACC revision (bp)"
+      ],
+      "definition": "同一报告明示的新旧 WACC 之差，保留正负方向，单位为基点。"
+    },
+    "operator": {
+      "id": "valuation.wacc_change",
+      "label": "WACC 修订基点",
+      "aliases": [
+        "waccChangeBps"
+      ],
+      "inputs": [
+        {
+          "name": "prior",
+          "type": "valuation.wacc"
+        },
+        {
+          "name": "current",
+          "type": "valuation.wacc"
+        }
+      ],
+      "output": "change.wacc_bps",
+      "domain": "同一报告同一估值模型，须明示前值、现值，输入单位为百分数。",
+      "lean": "ResearchCore.ReportBridge.waccBps",
+      "path": "ResearchCore/ReportBridge.lean",
+      "rule": "wacc_bps"
+    },
+    "properties": [
+      "wacc_recover",
+      "wacc_positive",
+      "wacc_chain"
+    ]
+  },
+  "review": {
+    "verdict": "approve",
+    "rationale": "The definition and order correctly express the source revision as current minus prior: 7.5% minus 7.9% equals -40 bps. The percentage-point inputs and multiplication by 100 correctly yield basis points, while preserving direction. The three proofs are valid over ℚ; recovery divides by 100, positivity preserves ordering, and chaining telescopes. The dedicated WACC-change concept is specific rather than duplicating generic change.points, and its domain appropriately requires comparable prior/current estimates.",
+    "host": "Claude Code",
+    "input": "2f3649b001b9a90bafec6d346475dede2e4f2f13b1da541377c42e8a63d7e749"
+  },
+  "related": [
+    "valuation.wacc",
+    "market.target_change"
+  ],
+  "baseHash": "84f642e31e6b612d3355e2b5fd6a594820bfdde1c5e3ab03c99ecbabaea31709",
+  "implementation": "b110d4cf74272d526f11c0b4f4941ffe9df72e73b505e83fd9b16b02b28c74d5",
+  "proofs": {
+    "ResearchCore.ReportBridge.bridge_requires": [
+      "propext"
+    ],
+    "ResearchCore.ReportBridge.excludes_future": [
+      "propext"
+    ],
+    "ResearchCore.ReportBridge.no_mirror": [
+      "propext"
+    ],
+    "ResearchCore.ReportBridge.no_unknown": [
+      "propext"
+    ],
+    "ResearchCore.ReportBridge.same_measure_change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ResearchCore.ReportBridge.wacc_recover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ResearchCore.ReportBridge.wacc_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ResearchCore.ReportBridge.wacc_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "logs": {
+    "extension_signature.log": "0b7ec70e590fd5c5e12aae29e370ce6eec95ac3d2efe3b59a42034c5a1b0aad5",
+    "extension_axioms.log": "f5d5d6e676d8b8a084286b877b954adefeede1affcfa00497a4e50090640a62e"
+  }
+}

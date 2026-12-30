@@ -1,0 +1,17 @@
+{
+  "name": "pdfjs-dist",
+  "version": "4.10.38",
+  "source": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-4.10.38.tgz",
+  "integrity": "sha512-/Y3fcFrXEAsMjJXeL9J8+ZG9U01LbuWaYypvDW2ycW1jL269L3js3DVBjDJ0Up9Np1uqDXsDrRihHANhZOlwdQ==",
+  "verified": true,
+  "license": "Apache-2.0",
+  "network": "Fetched on Mac; runtime bundle needs no external requests",
+  "files": {
+    "LICENSE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "pdf.worker.min.mjs": "1baa1844c89c80a5b2797c916e75ab29254be46d8e9cb53cb6364d7aad84be36",
+    "pdf_viewer.css": "f684e5c55f3baa4516519e8e0d4543726ab2c4223a0ded8c71ed9d5bf3782e7b",
+    "package.json": "5e6d65964f1d770b4976dedff1f739d08879032bb61a70d3ff692a1fe379cb49",
+    "pdf.min.mjs": "27fc2a057a00f92a4334ad06e17dbd7259912954e9fb7f76400bcca5fd190a9c",
+    "text_layer.d.ts": "d75b17155d1e8bac72b02f631131d2c014f66144d156cb9c08ea8f8d653ea4d3"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "verificationHost": "Claude Code",
+  "source": "d0b2232262db686df0235bb6506ae2421b74e5bc9ca06b4621bface40369495b",
+  "lean": "355ee0a6a49b3fc1ff95952be0b73edc72074c4f686a11b2a784896d09830a14",
+  "proofs": [
+    "amount_disjoint",
+    "net_sale_disjoint",
+    "quantity_disjoint",
+    "sum_overlap",
+    "bridge_and_nav",
+    "weight0",
+    "weight1",
+    "weight2",
+    "weight3",
+    "weight4",
+    "weight5",
+    "weight6",
+    "weight7",
+    "weight8",
+    "weight9",
+    "weight10",
+    "weight11",
+    "weight12",
+    "weight13",
+    "weight15"
+  ]
+}

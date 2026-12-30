@@ -1,0 +1,19 @@
+{
+  "name": "finlean",
+  "version": "1.3.0",
+  "description": "Plan and compile anchored English NVIDIA company reports in PDF or HTML to financial DSL and Lean. Compare report versions and inspect source-linked evidence.",
+  "author": {
+    "name": "FinLean project"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "FinLean",
+    "shortDescription": "Compile English NVIDIA research to Lean.",
+    "longDescription": "Plan and compile anchored English NVIDIA company reports in PDF or HTML to financial DSL and Lean. Compare report versions and inspect source-linked evidence.",
+    "developerName": "FinLean project",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Audit an English NVIDIA research report with FinLean."
+    ]
+  }
+}

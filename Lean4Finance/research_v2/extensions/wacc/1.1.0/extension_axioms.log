@@ -1,0 +1,8 @@
+'ResearchCore.ReportBridge.bridge_requires' depends on axioms: [propext]
+'ResearchCore.ReportBridge.excludes_future' depends on axioms: [propext]
+'ResearchCore.ReportBridge.no_mirror' depends on axioms: [propext]
+'ResearchCore.ReportBridge.no_unknown' depends on axioms: [propext]
+'ResearchCore.ReportBridge.same_measure_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchCore.ReportBridge.wacc_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchCore.ReportBridge.wacc_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchCore.ReportBridge.wacc_chain' depends on axioms: [propext, Classical.choice, Quot.sound]

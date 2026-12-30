@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>FinLean · 英伟达研报核验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f3;color:#183945;font:15px/1.6 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+header,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{padding:12px 2%;background:#133643;color:white}header b{letter-spacing:.13em}small{font-size:12px;color:#59717a}header small{color:#bde2df}button,select{border:1px solid #d4e1df;border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;color:#0d6359;background:#fff;cursor:pointer}button:hover{background:#ecf8f5}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin:16px auto;width:97%}
+.card{border:1px solid #d9e3e2;border-radius:12px;background:white;min-width:0;padding:18px}.paper{position:sticky;top:10px;height:calc(100vh - 86px);display:flex;flex-direction:column;padding:10px}.scroll{overflow:auto;background:#e6ebeb;margin-top:10px;flex:1}.viewer{margin:12px auto;position:relative;width:100%}
+canvas{display:block;width:100%;height:auto}.mark{position:absolute;background:#f8c33f66;outline:1px solid #d59217}.mark.ctx{background:#368ac51f;outline:1px dotted #2377b6}
+h1{font-size:24px;line-height:1.35;margin:5px 0}h2{font-size:16px;margin:18px 0 9px}p{margin:7px 0}.muted{color:#55707b;font-size:13px}.note{padding:10px;background:#fff3db;border-left:3px solid #c78419;font-size:13px}
+#facts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}#facts div{background:#eff6f4;border-radius:7px;padding:9px}#facts b{display:block;font-size:20px;color:#05665b}.list{max-height:270px;overflow:auto;border:1px solid #dae3e2;border-radius:7px}
+.list button{display:flex;justify-content:space-between;width:100%;padding:9px;border:0;border-bottom:1px solid #eaf0ef;border-radius:0;text-align:left;gap:6px;color:#234453}.list button[aria-pressed=true]{background:#dff2ee;box-shadow:inset 4px 0 #007a68}.ok{color:#047263}.bad{color:#a33c20}
+pre{font:13px/1.65 ui-monospace,monospace;padding:14px;color:#d1f5ea;background:#173746;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:9px}summary{cursor:pointer}details,p{overflow-wrap:anywhere}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:8px}.paper{height:42vh;top:0;z-index:2}.card{padding:12px}header{font-size:12px}h1{font-size:20px}.viewer{margin-top:0}}
+</style></head>
+<body><header><b>FINLEAN　/　NVDA</b><small id="status"></small><div><button id="pdf">下载原件</button> <button id="code">下载 Lean</button></div></header>
+<main><div class="card paper"><div class="line"><b>原始研报</b><div><select id="page" aria-label="页码"></select> <select id="zoom" aria-label="缩放"><option value="100">适合宽度</option><option value="135">135%</option><option value="175">175%</option></select></div></div><div id="scroll" class="scroll"><div id="viewer" class="viewer">正在加载内嵌 PDF…</div></div><small>橙色为数值，蓝色为行列语境。选择右侧项目联动定位。</small></div>
+<div class="card"><small id="info"></small><h1>数字勾稽与评级条件</h1><div id="facts"></div><div id="timing"></div><p class="muted">仅检查显示值的相容性、12 个月 BUY 数值门槛与日期顺序。冲突依赖同口径和舍入假设，不等同于券商出错。</p>
+<h2>目标价与收益门槛</h2><div id="rating"></div>
+<div class="line"><h2>逐项证据</h2><select id="filter" aria-label="查看范围"><option value="all">所有关系</option><option value="bad">只看冲突</option><option value="ok">只看相容</option></select></div>
+<div class="list" id="rows"></div><h2 id="name"></h2><p id="explain"></p><div class="line" id="pages"></div><pre id="proof"></pre><details><summary>回执与范围</summary><p class="muted" id="receipt"></p><p>报告原件、证明和 PDF.js 已内嵌。请用 finlean verify 对照服务器核验原始产物。</p><button id="license">PDF.js 许可</button></details></div></main>
+<script id="bundle" type="application/json">__BUNDLE__</script><script type="module">
+const el=k=>document.getElementById(k),B=JSON.parse(el('bundle').textContent),D=B.doc,A=D.anchors;
+const bin=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const url=(b,t)=>URL.createObjectURL(new Blob([b],{type:t}));
+function download(b,t,n){const a=document.createElement('a');a.href=url(b,t);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+el('pdf').onclick=()=>download(bin(B.pdf),'application/pdf','source.pdf');
+el('license').onclick=()=>download(bin(B.license),'text/plain','PDFJS-LICENSE.txt');
+el('code').onclick=()=>download(B.lean,'text/plain','Probe.lean');
+let pdf,epoch=0,current,anchors=[],pg=1;
+async function draw(){
+ if(!pdf)return;
+ const seq=++epoch,page=await pdf.getPage(pg),vp=page.getViewport({scale:2.5}),canvas=document.createElement('canvas');
+ canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
+ await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+ if(seq!==epoch)return;
+ const v=el('viewer');v.style.width=el('zoom').value+'%';v.replaceChildren(canvas);
+ for(const [i,a] of anchors.entries()){
+  if(a.page!==pg)continue;
+  const [l,t,r,b]=a.bbox,m=document.createElement('span');m.className='mark'+(i<anchors.length-3?' ctx':'');
+  m.style.cssText='left:'+250*l/vp.width+'%;top:'+250*t/vp.height+'%;width:'+250*(r-l)/vp.width+'%;height:'+250*(b-t)/vp.height+'%';v.append(m);
+ }
+ const hit=v.querySelector('.mark:not(.ctx)')||v.querySelector('.mark'),s=el('scroll');
+ s.scrollTop=hit?hit.offsetTop-s.clientHeight*.34:0;s.scrollLeft=hit?hit.offsetLeft-s.clientWidth*.45:0;
+}
+function focus(n){pg=n;el('page').value=String(n);draw()}
+function selection(id,title,note,source){
+ current=id;anchors=source;el('name').textContent=title;el('explain').textContent=note;
+ const lines=B.lean.split('\n'),i=lines.findIndex(t=>t.startsWith('theorem '+id+' '));
+ el('proof').textContent=lines.slice(i,i+3).join('\n');el('pages').replaceChildren();
+ for(const n of new Set(source.map(a=>a.page))){const b=document.createElement('button');b.textContent='原文第 '+n+' 页';b.onclick=()=>focus(n);el('pages').append(b)}
+ for(const b of el('rows').children)b.setAttribute('aria-pressed',String(b.dataset.id===id));
+ focus(source[0].page)
+}
+const late=D.quoteDate>D.title,blocked=B.asof&&B.asof<[D.quoteDate,D.title].sort().at(-1);
+el('info').textContent='DBS　/　'+D.title+'　/　'+A.header.text;
+el('status').textContent='内核核验完成 · '+(D.checks.length+3)+' 个命题';
+const conflicts=D.checks.filter(c=>c.query==='minimal_conflict').length;
+for(const [n,t] of [[D.checks.length,'表内关系'],[conflicts,'条件冲突'],[D.checks.length-conflicts,'局部相容']]){
+ const div=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small');b.textContent=n;s.textContent=t;div.append(b,s);el('facts').append(div)}
+el('receipt').textContent='运行编号 '+B.run+' · PDF '+D.source+' · 规格 '+B.contract;
+const clock=document.createElement('button');clock.textContent='收盘日 '+D.quoteDate+' · 查看日期证明';
+clock.onclick=()=>selection('timing','日期顺序',late?'报价晚于标题日，不应据此进行标题日回测。':'仅核对标题与报价的先后，未验证实际发布时刻。',[A.day,A.close]);el('timing').append(clock);
+if(late||blocked){const a=document.createElement('p');a.className='note';a.textContent=blocked?'超出截止日 '+B.asof+'，不输出时点评级。下方仅作事后核对。':'收盘价晚于报告标题日。只作存档快照核验。';el('timing').append(a)}
+const q=Number(A.spot[1].text),tp=Number(A.target[1].text);
+el('rating').textContent='报价 $'+q+'，目标 $'+tp+'，价格涨幅 '+((tp/q-1)*100).toFixed(2)+'%。 ';
+for(const [k,t] of [['large','大盘'],['small','小盘']]){
+ const ok=B.lean.includes('theorem '+k+' :'),x=document.createElement('button');
+ const note=ok?'同期股息非负时，数值条件成立。':'还需每股股息严格超过 $'+(q*(1+D.policy[k]/100)-tp).toFixed(4)+'。';
+ x.textContent=t+' > '+D.policy[k]+'% · '+(blocked?'仅复核':ok?'达标':'取决于股息');
+ x.onclick=()=>selection(ok?k:k+'DividendIff',t+'股 BUY 数值分支',note,[A.rule,A.dividend,...A.spot,...A.target]);el('rating').append(x)
+}
+function list(){
+ const r=el('rows');r.replaceChildren();
+ D.checks.forEach((c,i)=>{
+  const bad=c.query==='minimal_conflict',label=bad?'bad':'ok';
+  if(!['all',label].includes(el('filter').value))return;
+  const b=document.createElement('button'),s=document.createElement('span'),t=c.year+' · '+c.metric+(c.kind==='growth'?' 同比':' 利润率');
+  b.dataset.id='row'+i;b.textContent=t;s.textContent=bad?'条件冲突':'相容';s.className=label;b.append(s);r.append(b);
+  b.onclick=()=>{const [x,y,p]=c.source.slice(-3).map(a=>a.text);const val=100*Number(c.box[1])/Number(c.box[0])-(c.kind==='growth'?100:0);
+    selection(b.dataset.id,t,x+' 与 '+y+' 对应 '+val.toFixed(4)+'%，原表 '+p+'%。按显示末位半单位放宽后，'+(bad?'仍无法同时成立。':'存在相容组合。'),c.source)}
+ });
+ if(r.firstElementChild)r.firstElementChild.click()
+}
+el('filter').onchange=list;el('page').onchange=e=>focus(+e.target.value);el('zoom').onchange=draw;
+try{
+ const lib=await import(url(bin(B.pdfjs),'text/javascript'));globalThis.pdfjsWorker=await import(url(bin(B.worker),'text/javascript'));
+ pdf=await lib.getDocument({data:bin(B.pdf),isEvalSupported:false,useSystemFonts:true,useWorkerFetch:false}).promise;
+ for(let i=1;i<=pdf.numPages;i++)el('page').add(new Option('第 '+i+' 页',i));
+ list();
+}catch(e){el('viewer').textContent='PDF 暂时无法显示，请下载原件。'+e.message;list()}
+</script></body></html>

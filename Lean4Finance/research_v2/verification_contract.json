@@ -1,0 +1,92 @@
+{
+  "version": "0.1",
+  "status": "partially_implemented",
+  "layers": [
+    "document_structure",
+    "evidence_provenance",
+    "typed_claims_and_assumptions",
+    "derivation_graph",
+    "executable_models",
+    "independent_evaluation"
+  ],
+  "edge_types": [
+    "contains",
+    "cites",
+    "reports",
+    "supports",
+    "assumes",
+    "derives",
+    "contradicts",
+    "supersedes"
+  ],
+  "assurance_dimensions": [
+    "locator_checked",
+    "value_reconciled",
+    "semantic_reviewed",
+    "model_proved",
+    "empirically_tested"
+  ],
+  "assurance_states": [
+    "not_run",
+    "passed",
+    "failed",
+    "needs_review",
+    "not_applicable"
+  ],
+  "independent_references": [
+    "original_financial_disclosures",
+    "independent_calculation_engine",
+    "adjudicated_semantic_annotations",
+    "future_outcome_observations"
+  ],
+  "implemented_baseline": {
+    "numerical_and_conditional_theorems": 20,
+    "constructed_negative_regression_cases": 3,
+    "independent_full_report_heldout_results": 0,
+    "structural_source_records_checked": 36,
+    "encoded_structure_units_checked": 36342
+  },
+  "release_gates": [
+    "structure_and_evidence_graph_checks_implemented",
+    "proof_targets_bound_to_derivation_conclusions",
+    "external_fact_reconciliation_executed",
+    "independent_engine_comparison_executed",
+    "independent_semantic_evaluation_executed",
+    "heldout_protocol_frozen_and_executed"
+  ],
+  "universal_report_verified_boolean": false,
+  "reference_workflow": {
+    "name": "Lexifina law corpus + executable tax",
+    "plan": "PROJECT_PLAN.md",
+    "backlog": "BACKLOG.json",
+    "stages": [
+      "source_capture",
+      "structure_and_references",
+      "reading_and_review",
+      "typed_rules_and_lean_generation",
+      "shared_executable_models",
+      "findings_and_evidence_basis",
+      "independent_comparison",
+      "freeze_and_heldout_evaluation",
+      "counterexamples_and_version_regression"
+    ]
+  },
+  "implementation_evidence": [
+    "../corpus/nvidia/verification/structure_result.json",
+    "../references/lexifina/verification.json",
+    "semantic_review_protocol.json",
+    "../corpus/nvidia/verification/investment_chain_result.json",
+    "investment_chain_protocol.json"
+  ],
+  "implemented_baseline_note": "Historical baseline only. Current retained scope and proof status are in corpus/nvidia/coverage.json; the new conditional investment chain is tracked separately.",
+  "source_language_scope": "English research reports and English reference material only",
+  "investment_chain": {
+    "source_id": "dbs-nvidia-2026-11-18",
+    "source_only_forward_reproduction": false,
+    "conditional_forward_scenarios": 7,
+    "source_target_is_comparator_only": true,
+    "shared_core": "../ResearchCore/InvestmentChain.lean",
+    "independent_semantic_review": "pending",
+    "heldout": false
+  }
+}

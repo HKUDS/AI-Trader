@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>核验实例 · Lean4Finance</title>
+<link rel="canonical" href="https://tianyufan0504.github.io/Lean4Finance/">
+<script>
+const part = location.hash.slice(1)
+const route = part === 'filings' ? 'home/filings'
+  : ['case','proof','study','value','work'].includes(part) ? 'comparison/' + part
+  : part === 'lean' ? 'comparison/proof' : 'comparison'
+location.replace('index.html' + location.search + '#' + route)
+</script>
+<a href="index.html#comparison">进入 Lean4Finance 核验实例</a>
+</html>

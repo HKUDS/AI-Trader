@@ -1,0 +1,3 @@
+sha256 c8891c0d77466c60b68969737496e10e859f5b60cdb198ca8e26b577fc6b63e5
+'Bounds.conflict0' depends on axioms: [propext, Classical.choice, Quot.sound]
+

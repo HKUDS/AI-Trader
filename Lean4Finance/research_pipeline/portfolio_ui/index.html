@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>六份英伟达研报 · 投资论证</title><style>__CSS__</style></head>
+<body><header><div class="wrap bar"><a class="brand" href="review.html">FINLEAN</a><span class="ticker">NVDA / INVESTMENT RESEARCH</span><i></i><a href="joint.html">联合验证</a><a id="local">逐项审计</a><a id="reader">原文 × Lean ↗</a></div></header>
+<main class="wrap">
+<div class="intro"><div><small>英伟达　/　公司研究　/　英文原文</small><h1>投资论证的证据与条件</h1><p>按报告切换原文、缺失依据、经营模型与估值检验。</p></div><div id="stats"></div></div>
+<div class="reports" id="reports" role="group" aria-label="切换研报"></div>
+<div class="summary"><div><small id="meta"></small><h2 id="question"></h2><p id="summary"></p></div><a class="btn" id="driver">核对原文 ↗</a></div>
+<nav id="tabs"></nav>
+<section id="panel-evidence" hidden>
+<div class="panel"><div class="line"><h2>从原文到可检验结论</h2><button class="reset" id="reset">清空补充条件</button></div><div id="goals" class="links"></div><p class="fine" id="method"></p></div>
+<div class="grid"><div class="panel"><h3>最少还要补足哪些条件？</h3><p class="fine">勾选只模拟已取得证据。最小性限于已编码的充分路径，覆盖路径不代表评级正确。</p><div id="paths"></div><div class="result" id="reach" aria-live="polite"></div></div>
+<div class="panel" id="inspector"><div id="inspect"></div><div id="source"></div></div></div>
+<div class="panel"><h3>所有路径都要核实的条件</h3><p id="common"></p><div class="links" id="branchProof"></div></div></section>
+<section id="panel-policy" hidden>
+<div class="panel"><h2>口径与来源限制</h2><p id="limits"></p><div class="links" id="diagnostics"></div></div>
+<div class="panel"><div class="line"><h3>原始输入及待检结论</h3><input id="search" type="search" placeholder="搜索原文或期间" aria-label="搜索指标"></div><div class="scroll tall" id="metrics"></div></div></section>
+<section id="panel-business" hidden>
+<div class="panel"><h2>业务机制与条件证明</h2><p id="mechanism"></p><div class="eq" id="opsEq"></div><p id="calib"></p><div id="opsLinks" class="links"></div></div>
+<div class="panel"><h3>单项干预</h3><p class="fine">每项仅改变一个构造参数。可用来核验公式传导，不能视作满足全篇原始前提的反例。</p><div id="trials" class="links"></div>
+<div id="trace" class="scroll"></div><div id="conclusion"></div><div id="parameters"></div></div></section>
+<section id="panel-robust" hidden><div class="panel"><h2 id="vtitle"></h2><div id="result"></div><div class="links" id="variantLinks"></div></div>
+<div class="panel"><h3>比较不同解释</h3><p id="rule"></p><div id="variantTable" class="scroll"></div><p id="note" class="fine"></p></div>
+<div class="panel"><h3 id="boundTitle"></h3><div id="bounds"></div></div></section>
+<section id="panel-lean" hidden><div class="panel"><div class="line"><h2>本报告及共享规则</h2><button class="reset" id="expandAll">查看全部新定理</button></div><p class="fine" id="proofStatus"></p><div class="links"><a href="verification/portfolio_p0_result.json">核验记录</a><a href="portfolio_p0.json">五份报告账本</a><a href="verification/portfolio_invalid.log">类型错误测试</a></div><div id="proofs"></div></div></section>
+<footer>两份 DBS 英文 PDF 与四份 Phillip 英文公开正文。11 月的详细模型保留独立入口。各条件模型按自身假设解释，未进行独立语义验收或留出评测。<div id="digest"></div></footer></main>
+<script type="application/json" id="bundle">__JSON__</script><script>__APP__</script></body></html>
