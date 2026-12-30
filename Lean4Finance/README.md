@@ -82,24 +82,32 @@ In the [Q1 2017 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1112920/00011
 
 ## Financial benchmark audits
 
-A third application, alongside checking research reports and company filings, is auditing the benchmarks used to evaluate financial AI. When comparing models on short and long prompts, do the scoring rules change too?
+### Which production figure belongs in a Moutai valuation?
 
-We compared the short and long variants of five scenarios in a [public snapshot of MiniMax’s Finance Last Exam](https://github.com/MiniMax-AI/Finance-Last-Exam/tree/d00e01870df20522841be5210b47d502f4e9642c/public_tasks) (`d00e018`). Both findings below concern the **fund redemption shock** task.
+MiniMax’s Finance Last Exam (FLE) asks a model to value Kweichow Moutai and recommend whether to change a portfolio position. Moutai’s base liquor ages for several years. The [long prompt](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/steps/q1/instruction.md?plain=1#L1-L18) therefore asks analysts to estimate how much the company can sell each year from 2026 to 2030 using production from 2021 to 2025. The sources disagree on the very first year.
 
-**Identical item judgments can yield different scores.** Matching by ID, all 21 rubric items have the same text and weights across variants. The 20 weighted items sum to 64 points. The [scoring function](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-long/tests/verify.py#L794-L860) applies hard gates separately to each judge. Failing any required item sets that judge’s score to zero.
+| Supplied source (public revision `d00e018`) | 2021 Moutai base liquor production |
+|---|---:|
+| [Industry compilation](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/_行业/白酒行业数据_汇编.xlsx), cell B9 on the 茅台基酒产量 sheet | 5.2 × 10,000 = 52,000 tonnes |
+| [Company data export](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/02_历史财务数据/600519_贵州茅台_财务数据_数据商导出_20260930.xlsx), cell B9 on the 产销量与基酒 sheet | 56,472.25 tonnes |
+| [Moutai’s 2021 annual report](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/01_公司定期报告/600519_贵州茅台_2021年年度报告_2022-03-31.pdf), product table on page 14 | 56,472.25 tonnes |
 
-| Public configuration | Required items | Hypothetical score if all weighted items apply and only R02 fails |
-|---|---|---|
-| [Short](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-short/tests/grader_config.json) | R02, R06a | 0 |
-| [Long](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-long/tests/grader_config.json) | R05b, R09b, R14 | 59/64 (about 92.19%) |
+**Use the annual report’s 56,472.25 tonnes.** In units of 10,000 tonnes, that figure rounds to 5.6 at one decimal place. Truncating it also gives 5.6. The compilation understates production by **4,472.25 tonnes (about 7.92%)**. [The Lean proof](artifacts/fle-more/Findings.lean#L5-L7) checks the difference and rules out both explanations.
 
-In this illustration, R02 costs five points, so both raw scores are 59/64. The [Lean proof](artifacts/fle5/Redemption.lean#L216-L232) shows that with the same judgments and applicable items, the two scores differ exactly when the raw score is nonzero and only one set of gates passes. Aggregate scores alone cannot isolate the effect of prompt length from the effect of the scoring rules.
+**The supplied files are enough to resolve the discrepancy.** Both the long and [short prompts](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-short/steps/q1/instruction.md?plain=1#L1-L3) prohibit internet access. The long prompt also tells analysts to prioritize original filings over conflicting vendor exports and list the differences. Here the export agrees with the filing. The industry compilation is the outlier. Using its figure could lower the estimated sales ceiling, but a 7.92% production gap does not imply a 7.92% valuation gap.
 
-**Scoring tolerance and a strict portfolio limit answer different questions.** Using the displayed amounts in the [R09a reference path](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-long/tests/rubric_full.json#L333-L374), equity exposure reaches 95% on days two and three before fees. Assume unchanged prices, no other flows and only secondary-market sales, with a 0.08% fee deducted from net assets on the trade date. Exposure then reaches **95.00484% and 95.01258%**. Both exceed the strict 95% cap slightly, yet fall within the rubric’s ±0.2 percentage point reconciliation tolerance. Assessing compliance requires clarifying fee timing and rounding.
+<details>
+<summary>What else needed checking in the same task?</summary>
 
-**Scope.** Lean checked mathematical propositions extracted from public rules. Without the full historical submissions and item-level judgments, we cannot determine whether any actual score or leaderboard position changed.
+- **A supposedly empty column contained 90 numbers.** In the [export dated January 15, 2025](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/02_历史财务数据/600519_财务数据_导出_20250115.xlsx), cell A1 on three sheets says the 2024 annual results column is empty. Column G contains 28, 41 and 21 numbers respectively. The label conflicts with the contents. The valuation date was September 30, 2026, so this alone does not establish look-ahead bias.
+- **Two profit figures used different accounting versions.** Cells D30 and D32 in the [income statement](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/02_历史财务数据/600519_贵州茅台_财务数据_数据商导出_20260930.xlsx) mix original and restated 2021 figures. Subtracting profit excluding nonrecurring items from reported profit gives −RMB 96.4 million. Using either consistent pair from [pages 5–6 of the 2023 report](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/01_公司定期报告/600519_贵州茅台_2023年年度报告_2024-04-03.pdf) gives about −RMB 120.96 million, a difference of **RMB 24.56 million**.
+- **An original filing can also contain inconsistencies.** The two Shanxi Fen Wine discrepancies above appear in the peer company’s own annual report. Their source matters when deciding which figures to trust.
 
-[Initial audit](research_v2/FINLEAN_FLE.md) · [Redemption case study](research_v2/P0_5ABC.md) · [Fee and exposure proofs](artifacts/fle-public/FLEAudit.lean)
+</details>
+
+These findings show how source selection affects model inputs. Whether they changed any final portfolio recommendation or benchmark ranking remains unverified.
+
+[Data review](artifacts/fle-more/review.md) · [Historical snapshot checks](research_v2/FINLEAN_TODO_5D.md) · [Separate case study on fund redemption scoring](research_v2/P0_5ABC.md)
 
 ## Quick start
 
