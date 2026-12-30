@@ -71,7 +71,7 @@ Lean4Finance 帮助读者追溯原始数据，列明假设，再用 Lean 4 检�
 | [山西汾酒 2024 年报](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#review/fen-example) | 2022 年调整后归母净资产为 262.14 亿元，总资产却只有 80.96 亿元。 | 按权益调整表复算，归母净资产约为 213.21 亿元。结合上年资产负债表复算，总资产约为 366.91 亿元。 |
 | [GlobalSCAPE 2017 年一季报](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#review/gs-example) | 五项资产金额全部错列，合计仍是 3,063.2 万美元。 | 仅凭季报和附注仍有两种排列。上年年报中的商誉金额排除了其中一种，结果与发行人的更正一致。 |
 
-[MiniMax Finance Last Exam 的茅台估值题](./Lean4Finance/README.zh-CN.md#金融基准审计)中，两份材料给出的基酒产量相差 4,472.25 吨。答题者能否只用题包里的资料判断该用哪个数字？
+[MiniMax Finance Last Exam 的茅台估值题](./Lean4Finance/README.zh-CN.md#金融基准审计)中，行业汇编列出的 2021 年茅台酒基酒产量为 **52,000 吨**，贵州茅台年报披露的产量为 **56,472.25 吨**。汇编比年报少列 4,472.25 吨，约低 **7.92%**。
 
 [财报案例](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#review/examples) · [本地复核证明](./Lean4Finance/README.zh-CN.md#快速开始)
 
