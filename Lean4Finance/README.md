@@ -14,7 +14,7 @@ Lean4Finance is an open-source toolkit for checking financial research and model
 
 [![Lean4Finance · The calculated and reported expense ratios do not overlap even after allowing for rounding](docs/cover.svg)](https://tianyufan0504.github.io/Lean4Finance/?lang=en#comparison)
 
-[Case studies](#case-studies) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Install the plugin](#install-the-plugin) · [Contributing](#contributing)
+[Case studies](#case-studies) · [Benchmark audits](#financial-benchmark-audits) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Install the plugin](#install-the-plugin) · [Contributing](#contributing)
 
 ## Case studies
 
@@ -79,6 +79,27 @@ In the [Q1 2017 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1112920/00011
 - [How much does the cash flow assumption matter?](experiments/nvda20/proofs/hf-c2.lean#L52-L57) Check why two cash flow figures imply a difference of more than $12.90 per share under the Henry Fund report’s timing, discounting and share-count assumptions.
 
 </details>
+
+## Financial benchmark audits
+
+A third application, alongside checking research reports and company filings, is auditing the benchmarks used to evaluate financial AI. When comparing models on short and long prompts, do the scoring rules change too?
+
+We compared the short and long variants of five scenarios in a [public snapshot of MiniMax’s Finance Last Exam](https://github.com/MiniMax-AI/Finance-Last-Exam/tree/d00e01870df20522841be5210b47d502f4e9642c/public_tasks) (`d00e018`). Both findings below concern the **fund redemption shock** task.
+
+**Identical item judgments can yield different scores.** Matching by ID, all 21 rubric items have the same text and weights across variants. The 20 weighted items sum to 64 points. The [scoring function](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-long/tests/verify.py#L794-L860) applies hard gates separately to each judge. Failing any required item sets that judge’s score to zero.
+
+| Public configuration | Required items | Hypothetical score if all weighted items apply and only R02 fails |
+|---|---|---|
+| [Short](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-short/tests/grader_config.json) | R02, R06a | 0 |
+| [Long](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-long/tests/grader_config.json) | R05b, R09b, R14 | 59/64 (about 92.19%) |
+
+In this illustration, R02 costs five points, so both raw scores are 59/64. The [Lean proof](artifacts/fle5/Redemption.lean#L216-L232) shows that with the same judgments and applicable items, the two scores differ exactly when the raw score is nonzero and only one set of gates passes. Aggregate scores alone cannot isolate the effect of prompt length from the effect of the scoring rules.
+
+**Scoring tolerance and a strict portfolio limit answer different questions.** Using the displayed amounts in the [R09a reference path](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-long/tests/rubric_full.json#L333-L374), equity exposure reaches 95% on days two and three before fees. Assume unchanged prices, no other flows and only secondary-market sales, with a 0.08% fee deducted from net assets on the trade date. Exposure then reaches **95.00484% and 95.01258%**. Both exceed the strict 95% cap slightly, yet fall within the rubric’s ±0.2 percentage point reconciliation tolerance. Assessing compliance requires clarifying fee timing and rounding.
+
+**Scope.** Lean checked mathematical propositions extracted from public rules. Without the full historical submissions and item-level judgments, we cannot determine whether any actual score or leaderboard position changed.
+
+[Initial audit](research_v2/FINLEAN_FLE.md) · [Redemption case study](research_v2/P0_5ABC.md) · [Fee and exposure proofs](artifacts/fle-public/FLEAudit.lean)
 
 ## Quick start
 
