@@ -6,7 +6,8 @@ for(let width of [1440,390]){
  const p=await browser.newPage({viewport:{width,height:935}});const errors=[];p.on('pageerror',e=>errors.push(String(e)));p.setDefaultTimeout(3500)
  await p.goto(require('url').pathToFileURL(process.cwd()+'/index.html').href)
  const body=()=>p.locator('#body').innerText(),fit=async()=>assert(await p.evaluate(()=>document.body.scrollWidth<=window.innerWidth))
- assert.equal(await p.locator('#list button').count(),20,JSON.stringify(errors))
+ assert.equal(await p.locator('#list button').count(),19,JSON.stringify(errors))
+ assert.equal(await p.locator('#topic-count').innerText(),'19')
  await p.click('[data-id="M02"]');assert((await body()).includes('12 个相关公式'));await p.click('#detail summary');assert.equal(await p.locator('tbody tr').count(),12)
  await p.fill('#query','Q3_RESIDUAL');assert.equal(await p.locator('#list button').count(),1);await fit()
  for(let t=1;t<5;t++){

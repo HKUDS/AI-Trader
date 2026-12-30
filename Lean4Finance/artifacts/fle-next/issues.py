@@ -10,7 +10,7 @@ def provenance():
     if x.get('blob'):
         b=(S/x['key']).read_bytes()
         assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==x['blob']
- deps=[FUN/p for p in ['daily.csv','liquidity.json','positions.json','transactions.json','verified.json','sources.json','Reconcile.log','Reconcile.lean']]
+ deps=[FUN/p for p in ['liquidity.json','positions.json','transactions.json','verified.json','sources.json','Reconcile.log','Reconcile.lean']]
  deps+=[MA/'evidence'/p for p in ['hf.json','all.json','inventory.json','sources.json','audit.json','supplement.json','bridge.json']]
  deps+=[MA/'evidence'/(k+'.graph.json') for k in ('a041eb032','127dc5b6b','f1e959807','dd78fcdb8','925735adf','fb98970c9','2499a519c')]
  deps+=[MA/'verified.json',MA/'Workbook.log',MA/'Workbook.lean']
@@ -62,8 +62,6 @@ def registry():
             tags=['N01' if cache in ('#VALUE!','#REF!') else 'N02' if st=='双侧未得数值' else 'N03' if st=='仅第三方受阻' else 'N04']
         engine[h+'|'+k]=dict(groups=tags,status=st,observedPath=k in upstream,cache=cells[k].get('cache'),formula=cells[k]['raw'],local=cells[k].get('value'),external=x['cells'][k]['val'])
  assert len(engine)==437
- assert '大族数控' in next((FUN/'source').glob('05_第二轮*/7月*.md')).read_text()
- assert 'every day at the daily cap' in (FUN/'source/english/july-reduction-plan-and-execution-record_EN.md').read_text()
  assert sum(not x['within'] for x in w['expert'])==1
  assert all(not D(x['residual']) for x in w['ledger']) and all(not D(x['diff']) for x in q['eps'])
  assert len(w['ledger'])==90 and len(q['eps'])==6
@@ -77,7 +75,6 @@ def registry():
  emit('M05','待解释','固定利润与未接入的销量','H8 固定为 98,000 百万元。销量没有驱动营收，左右公式平移后与 H8 不同。','H8 仅影响 H9、H10，未进入每股估值。','查人工覆盖说明，不推定数值抄错。','模型 H8、H9、H10 及 G5:K8')
  emit('M06','口径错位','旧稿估值期与题目时点不同','旧模型止于 2030，B28 仅含终值现值和净现金。题目要求 2026 半年实际加下半年预测，2031–32 过渡，2032 起算终值。','原档只能参考。缺少显性期现金流和过渡期，4.5 年折现缺起算依据。','保留原档。新作业不能直接移用这条估值链。','第一问第 7、11、22 行，模型 B24:B28、G5:K5')
  emit('M07','缺证','增长假设期限','1 月交接说明的 15% 只涉及三年，旧模型延用五年。3 月和 5 月采用历史增速。','增长外推影响 K8 和终值，历史增速可复算不能证明预测。','索取渠道原始纪要及后两年依据。','模型说明第 3–5 行，B15 及 G5:K5')
- emit('F01','条件冲突','大族数控每日卖满的读法','25 日按成交额 10% 应约 3,982.36 万元，披露成交中心值 3,800 万元。股数下界也不相容。英文镜像亦写按上限卖出。','合并金额、股数与双语表述。仅否定每天恰好成交至上限的读法，不足以认定违规。','需逐笔委托、成交、撤单和组合额度记录。','执行记录第 7、21、25 行，大族数控日线 100–124，Reconcile.lean')
  emit('F02','缺证','股利入账跨期','烽火 7 月 11 日登记、12 日发放，期初为 12 日收盘。工业富联 8 月 14 日登记、15 日发放。中金核查的是分红安排。','若期初已含烽火且只计入工业富联，按 0.08% 费率，卖出总额仍有与净值和 15 项权重相容的区间。不能确定实际到账。','取得 7 月 11 日权益持仓、托管流水、应收明细。','fiber、fii 第 1 页，cicc 核查意见，持仓表与执行记录')
  emit('F03','舍入相容','金额、净值与权重显示','成交分项与合计相差 0.01 亿元，净值中心值与三个权重的差可由共同精度区间解释。','不记为交易差错。','保留未舍入 NAV 与现金候选范围。','liquidity.json、Reconcile.log、cash.json')
  emit('F04','舍入相容','成交均价精度','沃尔核材 3 月 22 日差 0.19 元。','不计行情录入错误。','无。','liquidity.json priceNoise')

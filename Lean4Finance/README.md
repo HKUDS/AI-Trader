@@ -82,9 +82,34 @@ In the [Q1 2017 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1112920/00011
 
 ## Financial benchmark audits
 
-### Which production figure belongs in a Moutai valuation?
+### How mixing original and restated figures understates Moutai’s loss by ¥24.56 million
 
-MiniMax’s Finance Last Exam (FLE) asks a model to value Kweichow Moutai and recommend whether to change a portfolio position. Moutai’s base liquor ages for several years. The [long prompt](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/steps/q1/instruction.md?plain=1#L1-L18) therefore asks analysts to estimate how much the company can sell each year from 2026 to 2030 using production from 2021 to 2025. The sources disagree on the very first year.
+The Kweichow Moutai valuation task in MiniMax’s Finance Last Exam (FLE) includes several annual reports and a [financial data export](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/02_历史财务数据/600519_贵州茅台_财务数据_数据商导出_20260930.xlsx). In the 2021 column of the income statement (利润表), subtracting profit excluding nonrecurring items (D32) from profit attributable to shareholders (D30) gives the net effect of nonrecurring items.
+
+**D30 matches the original figure. D32 matches the restated figure.** The table converts the spreadsheet’s millions of yuan to yuan so the two versions can be compared directly.
+
+| Source for FY2021 | Attributable profit (¥) | Excluding nonrecurring items (¥) | Net nonrecurring items (¥) |
+|---|---:|---:|---:|
+| [2022 annual report, p. 5](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/01_公司定期报告/600519_贵州茅台_2022年年度报告_2023-03-31.pdf), original | 52,460,144,378.16 | 52,581,102,656.24 | −120,958,278.08 |
+| [2023 annual report, p. 5](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/01_公司定期报告/600519_贵州茅台_2023年年度报告_2024-04-03.pdf), restated | 52,435,506,622.16 | 52,556,464,900.24 | −120,958,278.08 |
+| Supplied export, D30 and D32 | **52,460,100,000** | **52,556,500,000** | **−96,400,000** |
+
+The restatement reduced both figures by ¥24,637,756, leaving their difference unchanged. Page 6 of the 2023 report independently lists that same loss. At the export’s precision, rounding can move each input by at most ¥50,000. Even together they cannot explain the **¥24,558,278.08** gap. [See the Lean checks for both versions and the rounding bound](artifacts/fle-more/Findings.lean#L8-L22).
+
+**Which figures should an analyst use?** Cell A1 says to take comparative figures from the following year’s report. That means using both figures from the 2022 report, with D32 at ¥52,581.1 million. An analyst using the 2023 restatement instead would set D30 to ¥52,435.5 million and identify the new basis.
+
+### Where did the discrepancies appear?
+
+| Source | What the records show |
+|---|---|
+| Financial exports in the task | The 2021 profit figures mix two versions. In a [separate export dated January 15, 2025](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/02_历史财务数据/600519_财务数据_导出_20250115.xlsx), cell A1 on three sheets says the 2024 annual column is empty. Column G contains 28, 41 and 21 numbers, 90 in total. The valuation date was September 30, 2026, so this discrepancy alone does not establish look-ahead bias. |
+| Industry compilation in the task | Cell B9 understates Moutai’s base liquor production by 4,472.25 tonnes. See the calculation below. |
+| Issuer filing | Page 5 of [Shanxi Fen Wine’s 2024 annual report](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/山西汾酒_600809/01_公司定期报告/600809_山西汾酒_2024年年度报告_2025-04-30.pdf) misstates adjusted 2022 parent equity and total assets. Both figures appear in the issuer’s full report and summary. The filing example above reconstructs the balances. |
+
+**Benchmark design.** No design flaw has been established. Both the [long](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/steps/q1/instruction.md?plain=1#L1-L18) and [short](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-short/steps/q1/instruction.md?plain=1#L1-L3) prompts require offline work. The long prompt directs analysts to prefer original filings when vendor figures disagree and to list the discrepancies. The evidence identifies the affected documents. It does not establish who introduced the discrepancies, whether anyone retained them deliberately, or whether they changed the portfolio recommendation or benchmark ranking.
+
+<details>
+<summary>Additional example · Moutai’s 2021 base liquor production</summary>
 
 | Supplied source (public revision `d00e018`) | 2021 Moutai base liquor production |
 |---|---:|
@@ -92,20 +117,9 @@ MiniMax’s Finance Last Exam (FLE) asks a model to value Kweichow Moutai and re
 | [Company data export](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/02_历史财务数据/600519_贵州茅台_财务数据_数据商导出_20260930.xlsx), cell B9 on the 产销量与基酒 sheet | 56,472.25 tonnes |
 | [Moutai’s 2021 annual report](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/01_公司定期报告/600519_贵州茅台_2021年年度报告_2022-03-31.pdf), product table on page 14 | 56,472.25 tonnes |
 
-**Use the annual report’s 56,472.25 tonnes.** In units of 10,000 tonnes, that figure rounds to 5.6 at one decimal place. Truncating it also gives 5.6. The compilation understates production by **4,472.25 tonnes (about 7.92%)**. [The Lean proof](artifacts/fle-more/Findings.lean#L5-L7) checks the difference and rules out both explanations.
-
-**The supplied files are enough to resolve the discrepancy.** Both the long and [short prompts](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-short/steps/q1/instruction.md?plain=1#L1-L3) prohibit internet access. The long prompt also tells analysts to prioritize original filings over conflicting vendor exports and list the differences. Here the export agrees with the filing. The industry compilation is the outlier. Using its figure could lower the estimated sales ceiling, but a 7.92% production gap does not imply a 7.92% valuation gap.
-
-<details>
-<summary>What else needed checking in the same task?</summary>
-
-- **A supposedly empty column contained 90 numbers.** In the [export dated January 15, 2025](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/02_历史财务数据/600519_财务数据_导出_20250115.xlsx), cell A1 on three sheets says the 2024 annual results column is empty. Column G contains 28, 41 and 21 numbers respectively. The label conflicts with the contents. The valuation date was September 30, 2026, so this alone does not establish look-ahead bias.
-- **Two profit figures used different accounting versions.** Cells D30 and D32 in the [income statement](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/02_历史财务数据/600519_贵州茅台_财务数据_数据商导出_20260930.xlsx) mix original and restated 2021 figures. Subtracting profit excluding nonrecurring items from reported profit gives −RMB 96.4 million. Using either consistent pair from [pages 5–6 of the 2023 report](https://github.com/MiniMax-AI/Finance-Last-Exam/blob/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/maotai-valuation-long/environment/茅台_任务环境/食品饮料行业组/贵州茅台_600519/01_公司定期报告/600519_贵州茅台_2023年年度报告_2024-04-03.pdf) gives about −RMB 120.96 million, a difference of **RMB 24.56 million**.
-- **An original filing can also contain inconsistencies.** The two Shanxi Fen Wine discrepancies above appear in the peer company’s own annual report. Their source matters when deciding which figures to trust.
+In the compilation’s unit of 10,000 tonnes, the filing gives 5.647225. Rounding or truncating to one decimal place gives 5.6 in either case. [Lean checks both bounds](artifacts/fle-more/Findings.lean#L5-L7). The compilation’s 7.92% understatement could lower the estimated sales ceiling. Its effect on valuation depends on inventory, blending and release assumptions.
 
 </details>
-
-These findings show how source selection affects model inputs. Whether they changed any final portfolio recommendation or benchmark ranking remains unverified.
 
 [Data review](artifacts/fle-more/review.md) · [Historical snapshot checks](research_v2/FINLEAN_TODO_5D.md) · [Separate case study on fund redemption scoring](research_v2/P0_5ABC.md)
 

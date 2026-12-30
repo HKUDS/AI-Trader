@@ -44,7 +44,7 @@ def check():
  assert D(q['actual']['N'][0])-D(q['actual']['N'][1])==D(q['delta'])==D('168633074.71')
  assert q['rounded']=='1.7' and q['expert']==q['residual']=='1.8'
  assert sum(len(x) for x in src['moutai']['oldCells'].values())==90
- g=read(R/'groups.json');assert len(g['models'])==3 and len(g['groups'])==20 and len(g['engine'])==437
+ g=read(R/'groups.json');assert len(g['models'])==3 and len(g['groups'])==19 and len(g['engine'])==437
  for x in g['models'].values():
     a,b=[set(x['affected'][r])|{r} for r in ['F5','B27']]
     assert len(a|b)==33 and len(a&b)==3 and len(x['blocked'])==33
