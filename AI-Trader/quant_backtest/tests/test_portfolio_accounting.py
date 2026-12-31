@@ -1,13 +1,50 @@
-import math
 import unittest
 from datetime import datetime
 
+from quant_backtest.core import BacktestEngine
 from quant_backtest.core.metrics import PerformanceMetrics
 from quant_backtest.core.order import Order, OrderSide
 from quant_backtest.core.portfolio import Portfolio
+from quant_backtest.strategies.base_strategy import BaseStrategy
 
 
 class TestPortfolioAccounting(unittest.TestCase):
+    def test_engine_preserves_weighted_basis_across_partial_and_final_sales(self):
+        class ScaleInAndOut(BaseStrategy):
+            def on_bar(self, data):
+                quantity = [2, 3, -1, -4][data.timestamp.day - 1]
+                if quantity > 0:
+                    self.buy("AAA", quantity=quantity)
+                else:
+                    self.sell("AAA", quantity=-quantity)
+
+        engine = BacktestEngine(initial_cash=10000, commission_rate=0, slippage_rate=0)
+        engine.load_data({"AAA": [
+            {"date": datetime(2026, 1, day), "close": price}
+            for day, price in enumerate([100, 120, 140, 105], start=1)
+        ]})
+        engine.set_strategy(ScaleInAndOut())
+        result = engine.run()
+        # The first sale earns 28 and the last loses 4 * 7 on a basis of 112.
+        self.assertEqual([t["avg_cost"] for t in result.get_trades()[2:]], [112, 112])
+        self.assertEqual(result.portfolio.positions, {})
+        self.assertEqual(result.portfolio.cash, 10000)
+        self.assertEqual(result.get_summary()["portfolio"]["total_realized_pnl"], 0)
+        self.assertEqual(result.metrics.win_rate, 50)
+        self.assertEqual(result.metrics.profit_factor, 1)
+        self.assertAlmostEqual(result.metrics.avg_trade_return, 9.375)
+
+    def test_cash_reconciles_with_net_fills_and_commissions(self):
+        portfolio = Portfolio(initial_cash=10000, commission_rate=0.001, slippage_rate=0.0005)
+        self.assertTrue(portfolio.execute_order(Order(symbol="AAA", side=OrderSide.BUY, quantity=10), 100))
+        self.assertTrue(portfolio.execute_order(Order(symbol="AAA", side=OrderSide.SELL, quantity=10), 120))
+        buy, sell = portfolio.get_trade_history_df()
+        self.assertAlmostEqual(sell["avg_cost"], buy["filled_price"])
+        self.assertAlmostEqual(portfolio.to_dict()["total_realized_pnl"], 198.90)
+        self.assertAlmostEqual(portfolio.cash, 10000 + 198.90 - 1.0005 - 1.1994)
+        self.assertAlmostEqual(portfolio.cash - portfolio.initial_cash,
+                               portfolio.total_realized_pnl - buy["commission"] - sell["commission"])
+
     def test_slippage_not_double_counted_on_buy_and_sell(self):
         portfolio = Portfolio(initial_cash=10000.0, commission_rate=0.0, slippage_rate=0.0005)
         buy = Order(symbol="AAA", side=OrderSide.BUY, quantity=10)

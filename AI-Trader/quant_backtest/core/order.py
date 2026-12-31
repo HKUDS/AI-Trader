@@ -54,6 +54,7 @@ class Order:
         order_id: Unique identifier
         commission: Trading commission/fee
         slippage: Price slippage from expected
+        avg_cost: Average entry price per share immediately before a sale
     """
     symbol: str
     side: OrderSide
@@ -97,7 +98,7 @@ class Order:
         Fill the order at the specified price.
 
         Args:
-            price: Execution price
+            price: Market price before applying signed per-share slippage
             quantity: Quantity filled (defaults to full order)
             commission: Trading commission
             slippage: Price slippage

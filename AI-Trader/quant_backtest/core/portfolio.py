@@ -140,7 +140,7 @@ class Portfolio:
     equity_curve: List[Tuple[datetime, float]] = field(default_factory=list)
     commission_rate: float = 0.001  # 0.1% default commission
     slippage_rate: float = 0.0005  # 0.05% default slippage
-    _closed_realized_pnl: float = 0.0
+    _closed_realized_pnl: float = field(default=0.0, init=False, repr=False)
 
     def __post_init__(self):
         if self.cash is None:
@@ -163,7 +163,7 @@ class Portfolio:
 
     @property
     def total_realized_pnl(self) -> float:
-        """Calculate total realized P&L from all trades."""
+        """Realized P&L from open and closed positions, before commissions."""
         return self._closed_realized_pnl + sum(pos.realized_pnl for pos in self.positions.values())
 
     @property

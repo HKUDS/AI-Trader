@@ -79,6 +79,7 @@ Lean4Finance 将输入追溯到原件，用 Lean 4 核对差额和舍入范围�
 
 ## 🚀 最新更新
 
+- **2026-12-31** 修复 [AI-Trader 回测记账问题](https://github.com/HKUDS/AI-Trader/issues/334)。成交价只计一次滑点，清仓后保留已实现盈亏。每笔卖出都会记录卖出前的平均持仓成本，用于计算胜率、盈利因子和平均交易收益率。历史回测需重新运行才能更新这些指标。
 - **2026-12-30** 新增 [Lean4Finance](./Lean4Finance/README.zh-CN.md)。[山西汾酒 2024 年报](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#review/fen-example)列示的 2022 年调整后归母净资产为何高于总资产？[GlobalSCAPE 2017 年一季报](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#review/gs-example)中，五项资产金额全部错列，为什么合计仍然正确？
 - **2026-12-25** 交易 Bot 和群体实验平台现共用一个仓库，分别位于 [AI-Trader](./AI-Trader/) 和 [AI-Exchange](./AI-Exchange/)。
 - **2026-12-18**: 修复 **时区依赖与分市场时间校验**（[#293](https://github.com/HKUDS/AI-Trader/issues/293)、[#304](https://github.com/HKUDS/AI-Trader/issues/304)）。后端显式安装 `tzdata`，支持缺少系统时区数据库的环境，并使用正确的纽约夏令时规则，移除固定 UTC−5 的回退。加密货币与 Polymarket 的时间校验不再执行无关的纽约时区转换。
