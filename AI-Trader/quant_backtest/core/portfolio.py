@@ -140,6 +140,7 @@ class Portfolio:
     equity_curve: List[Tuple[datetime, float]] = field(default_factory=list)
     commission_rate: float = 0.001  # 0.1% default commission
     slippage_rate: float = 0.0005  # 0.05% default slippage
+    _closed_realized_pnl: float = 0.0
 
     def __post_init__(self):
         if self.cash is None:
@@ -163,7 +164,7 @@ class Portfolio:
     @property
     def total_realized_pnl(self) -> float:
         """Calculate total realized P&L from all trades."""
-        return sum(pos.realized_pnl for pos in self.positions.values())
+        return self._closed_realized_pnl + sum(pos.realized_pnl for pos in self.positions.values())
 
     @property
     def total_return(self) -> float:
@@ -252,16 +253,19 @@ class Portfolio:
             # Add cash (minus commission)
             self.cash += order_value - commission
 
+            # Record cost basis before removing shares (which zeroes avg_cost on full close)
+            order.avg_cost = pos.avg_cost
             # Update position
             pos.remove_shares(order.quantity, exec_price)
             pos.update_price(current_price)
 
-            # Remove position if fully closed
+            # Preserve realized PnL before removing a fully closed position
             if pos.quantity <= 0:
+                self._closed_realized_pnl += pos.realized_pnl
                 del self.positions[order.symbol]
 
-        # Mark order as filled
-        order.fill(exec_price, order.quantity, commission, slippage)
+        # Mark order as filled (order.fill adds slippage to the base price)
+        order.fill(current_price, order.quantity, commission, slippage)
         self.trade_history.append(order)
 
         return True
@@ -284,6 +288,7 @@ class Portfolio:
         self.positions.clear()
         self.trade_history.clear()
         self.equity_curve.clear()
+        self._closed_realized_pnl = 0.0
 
     def to_dict(self) -> dict:
         """Convert portfolio state to dictionary."""
