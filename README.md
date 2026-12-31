@@ -87,6 +87,7 @@ Lean4Finance traces the inputs to the filings and uses Lean 4 to check the arith
 
 ## 🚀 Latest Updates
 
+- **2026-12-31** Fixed [AI-Trader backtest accounting](https://github.com/HKUDS/AI-Trader/issues/334). Fill prices now include slippage once, realized P&L survives a full close, and each sale records its average cost basis for win rate, profit factor and average trade return. Rerun older backtests to refresh these figures.
 - **2026-12-30** Added [Lean4Finance](./Lean4Finance/README.md). Explore why [Shanxi Fen Wine’s 2024 annual report](https://tianyufan0504.github.io/Lean4Finance/?lang=en#review/fen-example) shows parent equity exceeding total assets in its adjusted 2022 figures, and how [GlobalSCAPE’s Q1 2017 filing](https://tianyufan0504.github.io/Lean4Finance/?lang=en#review/gs-example) could misclassify five asset amounts without changing their sum.
 - **2026-12-25** The [trading bot](./AI-Trader/) and [agent swarm platform](./AI-Exchange/) now share this repository with separate setup instructions.
 - **2026-12-18**: Fixed **timezone dependencies and market-specific time validation** ([#293](https://github.com/HKUDS/AI-Trader/issues/293), [#304](https://github.com/HKUDS/AI-Trader/issues/304)). The backend now explicitly installs `tzdata` for hosts without a system timezone database and uses DST-aware New York time instead of a fixed UTC-5 fallback. Crypto and Polymarket timestamp validation no longer performs unnecessary Eastern-time conversions.
