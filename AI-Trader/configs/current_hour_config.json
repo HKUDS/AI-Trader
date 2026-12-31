@@ -1,0 +1,26 @@
+{
+  "agent_type": "BaseAgent_Hour",
+  "market": "us",
+  "date_range": {
+    "init_date": "2026-11-15 15:00:00",
+    "end_date": "2026-12-28 15:30:00"
+  },
+  "models": [
+    {
+      "name": "gpt-5.2-current",
+      "basemodel": "gpt-5.2",
+      "signature": "gpt-5.2-current-20261229",
+      "enabled": true
+    }
+  ],
+  "agent_config": {
+    "max_steps": 1,
+    "max_retries": 1,
+    "base_delay": 1.0,
+    "initial_cash": 10000.0,
+    "verbose": false
+  },
+  "log_config": {
+    "log_path": "./data/agent_data"
+  }
+}

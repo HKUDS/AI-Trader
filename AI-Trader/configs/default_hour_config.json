@@ -32,9 +32,9 @@
       "enabled": false
     },
     {
-      "name": "gpt-5",
-      "basemodel": "openai/gpt-5",
-      "signature": "gpt-5",
+      "name": "gpt-5.2",
+      "basemodel": "gpt-5.2",
+      "signature": "gpt-5.2",
       "enabled": true
     }
   ],

@@ -154,18 +154,20 @@ async def main(config_path=None):
     # Support both YYYY-MM-DD and YYYY-MM-DD HH:MM:SS formats
     if ' ' in INIT_DATE:
         INIT_DATE_obj = datetime.strptime(INIT_DATE, "%Y-%m-%d %H:%M:%S")
+        INIT_DATE = INIT_DATE_obj.strftime("%Y-%m-%d %H:%M:%S")
     else:
         INIT_DATE_obj = datetime.strptime(INIT_DATE, "%Y-%m-%d")
-    INIT_DATE = INIT_DATE_obj.strftime("%Y-%m-%d")
+        INIT_DATE = INIT_DATE_obj.strftime("%Y-%m-%d")
     if ' ' in END_DATE:
         END_DATE_obj = datetime.strptime(END_DATE, "%Y-%m-%d %H:%M:%S")
+        END_DATE = END_DATE_obj.strftime("%Y-%m-%d %H:%M:%S")
     else:
         END_DATE_obj = datetime.strptime(END_DATE, "%Y-%m-%d")
+        END_DATE = END_DATE_obj.strftime("%Y-%m-%d")
 
     if INIT_DATE_obj > END_DATE_obj:
         print("❌ INIT_DATE is greater than END_DATE")
         exit(1)
-    END_DATE = END_DATE_obj.strftime("%Y-%m-%d")
     # Get model list from configuration file (only select enabled models)
     enabled_models = [model for model in config["models"] if model.get("enabled", True)]
 
