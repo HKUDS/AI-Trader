@@ -56,11 +56,30 @@ def _validate_date_daily(date_str: str) -> None:
     except ValueError as exc:
         raise ValueError("date must be in YYYY-MM-DD format") from exc
 
+
+def _normalize_date_hourly(date_str: str) -> str:
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S"):
+        try:
+            return datetime.strptime(date_str, fmt).strftime("%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            continue
+    raise ValueError("date must be in YYYY-MM-DD HH:MM:SS format")
+
+
 def _validate_date_hourly(date_str: str) -> None:
+    _normalize_date_hourly(date_str)
+
+
+def _validate_date(date_str: str) -> None:
     try:
-        datetime.strptime(date_str, "%Y-%m-%d %H:%M:%S")
-    except ValueError as exc:
-        raise ValueError("date must be in YYYY-MM-DD HH:MM:SS format") from exc
+        _validate_date_daily(date_str)
+    except ValueError:
+        try:
+            _validate_date_hourly(date_str)
+        except ValueError as exc:
+            raise ValueError(
+                "date must be in YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format"
+            ) from exc
 
 @mcp.tool()
 def get_price_local(symbol: str, date: str) -> Dict[str, Any]:
@@ -124,7 +143,12 @@ def get_price_local_daily(symbol: str, date: str) -> Dict[str, Any]:
         for line in f:
             if not line.strip():
                 continue
-            doc = json.loads(line)
+            try:
+                doc = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(doc, dict):
+                continue
             meta = doc.get("Meta Data", {})
             if meta.get("2. Symbol") != symbol:
                 continue
@@ -171,18 +195,18 @@ def get_price_local_hourly(symbol: str, date: str) -> Dict[str, Any]:
 
     Args:
         symbol: Stock symbol, e.g. 'IBM' or '600243.SHH'.
-        date: Date in 'YYYY-MM-DD' format.
+        date: Date in 'YYYY-MM-DD HH:MM:SS' or 'YYYY-MM-DDTHH:MM:SS' format.
 
     Returns:
         Dictionary containing symbol, date and ohlcv data.
     """
     filename = "merged.jsonl"
     try:
-        _validate_date_hourly(date)
+        lookup_date = _normalize_date_hourly(date)
     except ValueError as e:
         return {"error": str(e), "symbol": symbol, "date": date}
 
-    data_path = _workspace_data_path(filename)
+    data_path = _workspace_data_path(filename, symbol)
     if not data_path.exists():
         return {"error": f"Data file not found: {data_path}", "symbol": symbol, "date": date}
 
@@ -190,12 +214,17 @@ def get_price_local_hourly(symbol: str, date: str) -> Dict[str, Any]:
         for line in f:
             if not line.strip():
                 continue
-            doc = json.loads(line)
+            try:
+                doc = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(doc, dict):
+                continue
             meta = doc.get("Meta Data", {})
             if meta.get("2. Symbol") != symbol:
                 continue
             series = doc.get("Time Series (60min)", {})
-            day = series.get(date)
+            day = series.get(lookup_date)
             if day is None:
                 sample_dates = sorted(series.keys(), reverse=True)[:5]
                 return {
@@ -203,7 +232,7 @@ def get_price_local_hourly(symbol: str, date: str) -> Dict[str, Any]:
                     "symbol": symbol,
                     "date": date
                 }
-            if date == get_config_value("TODAY_DATE"):
+            if lookup_date == get_config_value("TODAY_DATE"):
                 return {
                     "symbol": symbol,
                     "date": date,
@@ -255,7 +284,12 @@ def get_price_local_function(symbol: str, date: str, filename: str = "merged.jso
         for line in f:
             if not line.strip():
                 continue
-            doc = json.loads(line)
+            try:
+                doc = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(doc, dict):
+                continue
             meta = doc.get("Meta Data", {})
             if meta.get("2. Symbol") != symbol:
                 continue
