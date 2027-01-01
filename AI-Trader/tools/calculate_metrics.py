@@ -33,6 +33,13 @@ def load_price_data(price_file):
     return data
 
 
+def _parse_price_value(price_str):
+    """Convert a price value to float, preserving 0.0 and returning None if absent."""
+    if price_str is None or price_str == "":
+        return None
+    return float(price_str)
+
+
 def get_price_at_date(price_data, symbol, date_str, is_crypto=False):
     """
     Get the price for a symbol at a specific date/datetime.
@@ -62,38 +69,35 @@ def get_price_at_date(price_data, symbol, date_str, is_crypto=False):
         return None
 
     time_series = symbol_data[time_series_key]
+    price_field = '4. sell price' if is_crypto else '4. close'
 
     # For hourly data, try exact timestamp match first
     if 'min' in time_series_key or 'Hourly' in time_series_key:
         if date_str in time_series:
-            price_str = time_series[date_str].get('4. sell price' if is_crypto else '4. close',
-                                                    time_series[date_str].get('4. close'))
-            return float(price_str) if price_str else None
+            price_str = time_series[date_str].get(price_field, time_series[date_str].get('4. close'))
+            return _parse_price_value(price_str)
 
         # Try to find the closest previous timestamp
         available_dates = sorted([d for d in time_series.keys() if d <= date_str], reverse=True)
         if available_dates:
             closest_date = available_dates[0]
-            price_str = time_series[closest_date].get('4. sell price' if is_crypto else '4. close',
-                                                        time_series[closest_date].get('4. close'))
-            return float(price_str) if price_str else None
+            price_str = time_series[closest_date].get(price_field, time_series[closest_date].get('4. close'))
+            return _parse_price_value(price_str)
     else:
         # For daily data, extract just the date part
         date_only = date_str.split(' ')[0]
 
         # Try exact match first
         if date_only in time_series:
-            price_str = time_series[date_only].get('4. sell price' if is_crypto else '4. close',
-                                                     time_series[date_only].get('4. close'))
-            return float(price_str) if price_str else None
+            price_str = time_series[date_only].get(price_field, time_series[date_only].get('4. close'))
+            return _parse_price_value(price_str)
 
         # Try to find the closest previous date
         available_dates = sorted([d for d in time_series.keys() if d <= date_only], reverse=True)
         if available_dates:
             closest_date = available_dates[0]
-            price_str = time_series[closest_date].get('4. sell price' if is_crypto else '4. close',
-                                                        time_series[closest_date].get('4. close'))
-            return float(price_str) if price_str else None
+            price_str = time_series[closest_date].get(price_field, time_series[closest_date].get('4. close'))
+            return _parse_price_value(price_str)
 
     return None
 
@@ -182,6 +186,9 @@ def calculate_portfolio_values(positions, price_data, is_crypto=False, verbose=T
             'total_value': total_value
         })
 
+    if not portfolio_values:
+        return pd.DataFrame(columns=['date', 'cash', 'stock_value', 'total_value'])
+
     df = pd.DataFrame(portfolio_values)
     df['date'] = pd.to_datetime(df['date'])
 
@@ -203,54 +210,97 @@ def calculate_metrics(portfolio_df, periods_per_year=252, risk_free_rate=0.0):
     Returns:
         Dict with metrics
     """
-    values = portfolio_df['total_value'].values
+    if len(portfolio_df) == 0:
+        return {
+            'CR': 0.0,
+            'Annualized Return': 0.0,
+            'SR': 0.0,
+            'Sharpe Ratio': 0.0,
+            'Vol': 0.0,
+            'MDD': 0.0,
+            'Calmar Ratio': 0.0,
+            'Win Rate': 0.0,
+            'Average Win': 0.0,
+            'Average Loss': 0.0,
+            'Initial Value': 0.0,
+            'Final Value': 0.0,
+            'Total Positions': 0,
+            'Number of Trades': 0,
+            'Date Range': ''
+        }
 
-    # Calculate returns
-    returns = np.diff(values) / values[:-1]
+    values = np.asarray(portfolio_df['total_value'].values, dtype=float)
+
+    # Calculate period-over-period returns safely (avoiding division by zero)
+    if len(values) >= 2:
+        prev_values = values[:-1]
+        returns = np.divide(
+            np.diff(values),
+            prev_values,
+            out=np.zeros(len(prev_values), dtype=float),
+            where=prev_values > 0,
+        )
+    else:
+        returns = np.array([], dtype=float)
 
     # Cumulative Return
-    cr = (values[-1] - values[0]) / values[0]
+    cr = float((values[-1] - values[0]) / values[0]) if values[0] > 0 else 0.0
 
     # Annualized Return
     num_periods = len(returns)
     years = num_periods / periods_per_year
-    annualized_return = (1 + cr) ** (1 / years) - 1 if years > 0 else 0
+    if years > 0 and values[0] > 0:
+        annualized_return = -1.0 if values[-1] <= 0 else float((1 + cr) ** (1 / years) - 1)
+    else:
+        annualized_return = 0.0
 
     # Volatility (annualized)
-    vol = np.std(returns) * np.sqrt(periods_per_year) if len(returns) > 1 else 0
+    vol = float(np.std(returns) * np.sqrt(periods_per_year)) if len(returns) > 1 else 0.0
 
     # Sharpe Ratio
-    excess_return = np.mean(returns) - (risk_free_rate / periods_per_year)
-    sharpe = (excess_return / np.std(returns) * np.sqrt(periods_per_year)) if np.std(returns) > 0 else 0
+    mean_return = float(np.mean(returns)) if len(returns) > 0 else 0.0
+    returns_std = float(np.std(returns)) if len(returns) > 0 else 0.0
+    excess_return = mean_return - (risk_free_rate / periods_per_year)
+    sharpe = (excess_return / returns_std * np.sqrt(periods_per_year)) if returns_std > 0 else 0.0
 
     # Sortino Ratio
     negative_returns = returns[returns < 0]
     if len(negative_returns) > 0:
-        downside_std = np.std(negative_returns)
-        sortino = excess_return / downside_std * np.sqrt(periods_per_year) if downside_std > 0 else 0
+        downside_std = float(np.std(negative_returns))
+        sortino = excess_return / downside_std * np.sqrt(periods_per_year) if downside_std > 0 else 0.0
     else:
-        sortino = float('inf') if np.mean(returns) > 0 else 0
+        sortino = float('inf') if len(returns) > 0 and mean_return > 0 else 0.0
 
-    # Maximum Drawdown
-    cumulative = np.cumprod(1 + returns)
-    running_max = np.maximum.accumulate(cumulative)
-    drawdown = (cumulative - running_max) / running_max
-    mdd = np.min(drawdown)
+    # Maximum Drawdown (anchor cumulative wealth at 1.0 for initial equity)
+    if len(returns) > 0:
+        cumulative = np.concatenate(([1.0], np.cumprod(1 + returns)))
+        running_max = np.maximum.accumulate(cumulative)
+        drawdown = (cumulative - running_max) / running_max
+        mdd = float(np.min(drawdown))
+    else:
+        mdd = 0.0
 
     # Calmar Ratio (Annualized Return / Abs(MDD))
-    calmar = annualized_return / abs(mdd) if mdd != 0 else 0
+    calmar = float(annualized_return / abs(mdd)) if mdd != 0 else 0.0
 
-    # Win Rate and Average Win/Loss
+    # Win Rate and Average Win/Loss (exclude flat 0.0-return periods from losses)
     winning_periods = returns > 0
-    win_rate = np.mean(winning_periods) if len(returns) > 0 else 0
-    avg_win = np.mean(returns[winning_periods]) if np.any(winning_periods) else 0
-    avg_loss = np.mean(returns[~winning_periods]) if np.any(~winning_periods) else 0
+    losing_periods = returns < 0
+    win_rate = float(np.mean(winning_periods)) if len(returns) > 0 else 0.0
+    avg_win = float(np.mean(returns[winning_periods])) if np.any(winning_periods) else 0.0
+    avg_loss = float(np.mean(returns[losing_periods])) if np.any(losing_periods) else 0.0
 
     # Calculate number of trades (excluding no_trade actions)
     num_trades = 0
     for i in range(1, len(portfolio_df)):
         if portfolio_df.iloc[i]['total_value'] != portfolio_df.iloc[i-1]['total_value']:
             num_trades += 1
+
+    date_range = (
+        f"{portfolio_df['date'].iloc[0]} to {portfolio_df['date'].iloc[-1]}"
+        if 'date' in portfolio_df.columns
+        else ''
+    )
 
     return {
         'CR': cr,
@@ -263,11 +313,11 @@ def calculate_metrics(portfolio_df, periods_per_year=252, risk_free_rate=0.0):
         'Win Rate': win_rate,
         'Average Win': avg_win,
         'Average Loss': avg_loss,
-        'Initial Value': values[0],
-        'Final Value': values[-1],
+        'Initial Value': float(values[0]),
+        'Final Value': float(values[-1]),
         'Total Positions': len(portfolio_df),
         'Number of Trades': num_trades,
-        'Date Range': f"{portfolio_df['date'].iloc[0]} to {portfolio_df['date'].iloc[-1]}"
+        'Date Range': date_range
     }
 
 
