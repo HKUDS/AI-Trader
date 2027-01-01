@@ -85,6 +85,9 @@ class PerformanceMetrics:
         if years <= 0:
             return self.total_return
 
+        if final <= 0:
+            return -100.0
+
         total_return_decimal = (final - initial) / initial
         annualized = ((1 + total_return_decimal) ** (1 / years)) - 1
         return annualized * 100
@@ -97,16 +100,20 @@ class PerformanceMetrics:
 
         monthly = defaultdict(lambda: {"start": None, "end": None})
 
+        prev_end = None
         for ts, eq in self.equity_curve:
             month_key = ts.strftime("%Y-%m")
             if monthly[month_key]["start"] is None:
-                monthly[month_key]["start"] = eq
+                monthly[month_key]["start"] = eq if prev_end is None else prev_end
             monthly[month_key]["end"] = eq
+            prev_end = eq
 
         returns = {}
         for month, values in monthly.items():
-            if values["start"] and values["end"] and values["start"] > 0:
-                ret = ((values["end"] - values["start"]) / values["start"]) * 100
+            start = values["start"]
+            end = values["end"]
+            if start is not None and end is not None and start > 0:
+                ret = ((end - start) / start) * 100
                 returns[month] = round(ret, 2)
 
         return dict(sorted(returns.items()))

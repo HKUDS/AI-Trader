@@ -9,7 +9,7 @@ This module provides a complete backtesting framework including:
 """
 
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Dict, List, Optional, Type, Callable, Any
 import json
 from pathlib import Path
@@ -130,6 +130,80 @@ class BacktestEngine:
         self._pending_orders: List[Order] = []
         self._signals: List[dict] = []
 
+    @staticmethod
+    def _coerce_float(value: Any) -> float:
+        """Convert numeric value to float, treating None/NaN as 0.0."""
+        if value is None or value != value:
+            return 0.0
+        return float(value)
+
+    @staticmethod
+    def _to_naive_utc(dt: datetime) -> datetime:
+        """Convert a timezone-aware datetime to naive UTC for safe comparison."""
+        if dt.tzinfo is not None:
+            return dt.astimezone(timezone.utc).replace(tzinfo=None)
+        return dt
+
+    def _parse_symbol_records(
+        self,
+        records: List[dict],
+        date_column: str = "date",
+        date_format: str = "%Y-%m-%d",
+    ) -> List[dict]:
+        """Parse and chronologically sort OHLCV records for a single symbol."""
+        parsed = []
+        for record in records:
+            date_val = record.get(date_column)
+            if date_val is None and "timestamp" in record:
+                date_val = record["timestamp"]
+
+            if isinstance(date_val, str):
+                try:
+                    dt = datetime.strptime(date_val, date_format)
+                except ValueError:
+                    dt = datetime.fromisoformat(date_val.replace("Z", "+00:00"))
+            elif isinstance(date_val, datetime):
+                dt = date_val
+            elif isinstance(date_val, date):
+                dt = datetime(date_val.year, date_val.month, date_val.day)
+            else:
+                continue
+
+            parsed.append({
+                "timestamp": dt,
+                "open": self._coerce_float(record.get("open", 0)),
+                "high": self._coerce_float(record.get("high", 0)),
+                "low": self._coerce_float(record.get("low", 0)),
+                "close": self._coerce_float(record.get("close", 0)),
+                "volume": self._coerce_float(record.get("volume", 0)),
+            })
+
+        return parsed
+
+    def _rebuild_timestamps(self) -> None:
+        """Rebuild unified sorted timestamps across all loaded symbols."""
+        has_naive = any(
+            bar["timestamp"].tzinfo is None
+            for bars in self.data.values()
+            for bar in bars
+        )
+        has_aware = any(
+            bar["timestamp"].tzinfo is not None
+            for bars in self.data.values()
+            for bar in bars
+        )
+        normalize_tz = has_naive and has_aware
+
+        all_dates = set()
+        for bars in self.data.values():
+            for bar in bars:
+                if normalize_tz and bar["timestamp"].tzinfo is not None:
+                    bar["timestamp"] = self._to_naive_utc(bar["timestamp"])
+                all_dates.add(bar["timestamp"])
+            bars.sort(key=lambda x: x["timestamp"])
+
+        self.timestamps = sorted(all_dates)
+
     def load_data(
         self,
         data: Dict[str, List[dict]],
@@ -155,40 +229,11 @@ class BacktestEngine:
                 "GOOGL": [...],
             }
         """
-        self.data = {}
-        all_dates = set()
-
-        for symbol, records in data.items():
-            self.data[symbol] = []
-            for record in records:
-                # Parse date
-                date_val = record.get(date_column)
-                if isinstance(date_val, str):
-                    try:
-                        dt = datetime.strptime(date_val, date_format)
-                    except ValueError:
-                        # Try ISO format
-                        dt = datetime.fromisoformat(date_val.replace("Z", "+00:00"))
-                elif isinstance(date_val, datetime):
-                    dt = date_val
-                else:
-                    continue
-
-                all_dates.add(dt)
-                self.data[symbol].append({
-                    "timestamp": dt,
-                    "open": float(record.get("open", 0)),
-                    "high": float(record.get("high", 0)),
-                    "low": float(record.get("low", 0)),
-                    "close": float(record.get("close", 0)),
-                    "volume": float(record.get("volume", 0)),
-                })
-
-            # Sort by date
-            self.data[symbol].sort(key=lambda x: x["timestamp"])
-
-        # Create unified timestamp list
-        self.timestamps = sorted(list(all_dates))
+        self.data = {
+            symbol: self._parse_symbol_records(records, date_column, date_format)
+            for symbol, records in data.items()
+        }
+        self._rebuild_timestamps()
 
     def load_data_from_df(self, df, symbol: str) -> None:
         """
@@ -202,14 +247,14 @@ class BacktestEngine:
         records = []
 
         # Handle different column naming conventions
-        date_cols = ["date", "Date", "datetime", "Datetime", "timestamp"]
+        date_cols = ["date", "Date", "DATE", "datetime", "Datetime", "DATETIME", "timestamp", "Timestamp", "TIMESTAMP"]
         date_col = next((c for c in date_cols if c in df.columns), None)
 
         if date_col is None and hasattr(df, 'index'):
             # Use index as date
             for idx, row in df.iterrows():
                 record = {
-                    "date": idx if isinstance(idx, (str, datetime)) else str(idx),
+                    "date": idx if isinstance(idx, (str, datetime, date)) else str(idx),
                     "open": row.get("open", row.get("Open", 0)),
                     "high": row.get("high", row.get("High", 0)),
                     "low": row.get("low", row.get("Low", 0)),
@@ -229,12 +274,8 @@ class BacktestEngine:
                 }
                 records.append(record)
 
-        if symbol not in self.data:
-            self.data = {symbol: records}
-        else:
-            self.data[symbol] = records
-
-        self.load_data(self.data)
+        self.data[symbol] = self._parse_symbol_records(records)
+        self._rebuild_timestamps()
 
     def set_strategy(self, strategy: "BaseStrategy") -> None:
         """
@@ -460,6 +501,9 @@ class BacktestEngine:
         # Reset state
         self.portfolio.reset()
         self._signals.clear()
+        self._pending_orders.clear()
+        self._current_data = None
+        self._current_idx = 0
 
         # Initialize strategy
         self.strategy.initialize()
