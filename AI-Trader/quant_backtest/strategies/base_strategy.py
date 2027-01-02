@@ -55,14 +55,22 @@ class BaseStrategy(ABC):
             symbols: List of symbols to trade (if None, trades all available)
         """
         self._engine: Optional["BacktestEngine"] = None
-        self.symbols = symbols or []
+        self.symbols = list(symbols) if symbols else []
+        self._auto_symbols: bool = False
+        self._last_auto_symbols: Optional[List[str]] = None
         self._initialized = False
 
     def set_engine(self, engine: "BacktestEngine") -> None:
         """Set the backtesting engine (called internally)."""
         self._engine = engine
-        if not self.symbols:
+        if not self.symbols or (
+            self._auto_symbols and self.symbols == self._last_auto_symbols
+        ):
             self.symbols = list(engine.data.keys())
+            self._last_auto_symbols = list(self.symbols)
+            self._auto_symbols = True
+        else:
+            self._auto_symbols = False
 
     @property
     def engine(self) -> "BacktestEngine":
@@ -233,6 +241,8 @@ class BaseStrategy(ABC):
 
 def calculate_sma(prices: List[float], period: int) -> Optional[float]:
     """Calculate Simple Moving Average."""
+    if period <= 0:
+        raise ValueError("period must be positive")
     if len(prices) < period:
         return None
     return sum(prices[-period:]) / period
@@ -240,46 +250,48 @@ def calculate_sma(prices: List[float], period: int) -> Optional[float]:
 
 def calculate_ema(prices: List[float], period: int) -> Optional[float]:
     """Calculate Exponential Moving Average."""
-    if len(prices) < period:
+    if period <= 0:
+        raise ValueError("period must be positive")
+    n = len(prices)
+    if n < period:
         return None
 
-    multiplier = 2 / (period + 1)
+    multiplier = 2.0 / (period + 1)
     ema = sum(prices[:period]) / period  # Start with SMA
 
-    for price in prices[period:]:
-        ema = (price - ema) * multiplier + ema
+    for i in range(period, n):
+        ema = (prices[i] - ema) * multiplier + ema
 
     return ema
 
 
 def calculate_rsi(prices: List[float], period: int = 14) -> Optional[float]:
     """Calculate Relative Strength Index."""
-    if len(prices) < period + 1:
+    if period <= 0:
+        raise ValueError("period must be positive")
+    n = len(prices)
+    if n < period + 1:
         return None
 
-    gains = []
-    losses = []
+    total_gain = 0.0
+    total_loss = 0.0
+    prev = prices[n - period - 1]
+    for cur in prices[n - period:]:
+        change = cur - prev
+        if change > 0.0:
+            total_gain += change
+        elif change < 0.0:
+            total_loss -= change
+        prev = cur
 
-    for i in range(1, len(prices)):
-        change = prices[i] - prices[i - 1]
-        if change >= 0:
-            gains.append(change)
-            losses.append(0)
-        else:
-            gains.append(0)
-            losses.append(abs(change))
+    avg_gain = total_gain / period
+    avg_loss = total_loss / period
 
-    if len(gains) < period:
-        return None
-
-    avg_gain = sum(gains[-period:]) / period
-    avg_loss = sum(losses[-period:]) / period
-
-    if avg_loss == 0:
+    if avg_loss == 0.0:
         return 100.0
 
     rs = avg_gain / avg_loss
-    rsi = 100 - (100 / (1 + rs))
+    rsi = 100.0 - (100.0 / (1.0 + rs))
 
     return rsi
 
@@ -296,20 +308,46 @@ def calculate_macd(
     Returns:
         Tuple of (macd_line, signal_line, histogram)
     """
-    if len(prices) < slow_period + signal_period:
+    if fast_period <= 0 or slow_period <= 0 or signal_period <= 0:
+        raise ValueError("fast_period, slow_period, and signal_period must be positive")
+    if fast_period >= slow_period:
+        raise ValueError("fast_period must be less than slow_period")
+
+    n = len(prices)
+    if n < slow_period + signal_period:
         return None, None, None
 
-    fast_ema = calculate_ema(prices, fast_period)
-    slow_ema = calculate_ema(prices, slow_period)
+    fast_mult = 2.0 / (fast_period + 1)
+    slow_mult = 2.0 / (slow_period + 1)
+    signal_mult = 2.0 / (signal_period + 1)
 
-    if fast_ema is None or slow_ema is None:
-        return None, None, None
+    # Seed fast EMA at fast_period, then advance through slow_period - 1
+    fast_ema = sum(prices[:fast_period]) / fast_period
+    for i in range(fast_period, slow_period):
+        fast_ema = (prices[i] - fast_ema) * fast_mult + fast_ema
 
+    # At index slow_period - 1, slow EMA starts as SMA of first slow_period prices
+    slow_ema = sum(prices[:slow_period]) / slow_period
     macd_line = fast_ema - slow_ema
 
-    # Calculate signal line (EMA of MACD values)
-    # Simplified: using current MACD as approximation
-    signal_line = macd_line * 0.9  # Approximation
+    # Seed signal EMA with the SMA of the first signal_period MACD values
+    signal_sum = macd_line
+    for i in range(slow_period, slow_period + signal_period - 1):
+        price = prices[i]
+        fast_ema = (price - fast_ema) * fast_mult + fast_ema
+        slow_ema = (price - slow_ema) * slow_mult + slow_ema
+        macd_line = fast_ema - slow_ema
+        signal_sum += macd_line
+
+    signal_line = signal_sum / signal_period
+
+    # Update MACD and signal EMA through the latest price
+    for i in range(slow_period + signal_period - 1, n):
+        price = prices[i]
+        fast_ema = (price - fast_ema) * fast_mult + fast_ema
+        slow_ema = (price - slow_ema) * slow_mult + slow_ema
+        macd_line = fast_ema - slow_ema
+        signal_line = (macd_line - signal_line) * signal_mult + signal_line
 
     histogram = macd_line - signal_line
 
@@ -327,13 +365,16 @@ def calculate_bollinger_bands(
     Returns:
         Tuple of (upper_band, middle_band, lower_band)
     """
+    if period <= 0:
+        raise ValueError("period must be positive")
     if len(prices) < period:
         return None, None, None
 
-    sma = sum(prices[-period:]) / period
+    window = prices[-period:]
+    sma = sum(window) / period
 
     # Calculate standard deviation
-    variance = sum((p - sma) ** 2 for p in prices[-period:]) / period
+    variance = sum((p - sma) ** 2 for p in window) / period
     std = variance ** 0.5
 
     upper = sma + (std_dev * std)
@@ -349,18 +390,22 @@ def calculate_atr(
     period: int = 14,
 ) -> Optional[float]:
     """Calculate Average True Range."""
-    if len(highs) < period + 1:
+    if period <= 0:
+        raise ValueError("period must be positive")
+    n = len(highs)
+    if not (n == len(lows) == len(closes)):
+        raise ValueError("highs, lows, and closes must have the same length")
+    if n < period + 1:
         return None
 
-    true_ranges = []
+    total_tr = 0.0
+    for i in range(n - period, n):
+        high = highs[i]
+        low = lows[i]
+        prev_close = closes[i - 1]
+        high_low = high - low
+        high_close = abs(high - prev_close)
+        low_close = abs(low - prev_close)
+        total_tr += max(high_low, high_close, low_close)
 
-    for i in range(1, len(highs)):
-        high_low = highs[i] - lows[i]
-        high_close = abs(highs[i] - closes[i - 1])
-        low_close = abs(lows[i] - closes[i - 1])
-        true_ranges.append(max(high_low, high_close, low_close))
-
-    if len(true_ranges) < period:
-        return None
-
-    return sum(true_ranges[-period:]) / period
+    return total_tr / period
