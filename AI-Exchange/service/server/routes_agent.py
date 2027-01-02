@@ -638,7 +638,7 @@ def register_agent_routes(app: FastAPI, ctx: RouteContext) -> None:
                         'token_id': token_id,
                         'outcome': outcome,
                         'side': side,
-                        'quantity': quantity,
+                        'quantity': -quantity if side == 'short' else quantity,
                         'entry_price': entry_price,
                     })
 

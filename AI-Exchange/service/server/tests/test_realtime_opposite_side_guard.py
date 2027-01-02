@@ -122,6 +122,42 @@ class RealtimeOppositeSideGuardTests(unittest.TestCase):
         conn.close()
         return account, signals, self._positions(agent_id)
 
+    def test_initialization_repairs_legacy_short_without_trading(self):
+        conn = database.get_db_connection()
+        conn.cursor().execute(
+            "INSERT INTO positions (agent_id, market, symbol, side, quantity, entry_price, opened_at) "
+            "VALUES (?, 'crypto', 'ETH', 'short', 2, 2000, ?)",
+            (self.agent_id, utc_now_iso_z()),
+        )
+        conn.commit()
+        conn.close()
+
+        database.init_database()
+        database.init_database()
+        self.assertEqual(self._positions(), [{"side": "short", "quantity": -2}])
+        self.assertEqual(self._cash(), 100000)
+
+    def test_registered_eth_short_can_be_reconciled_and_covered(self):
+        with patch("price_fetcher.get_price_from_market", return_value=2000):
+            response = self.client.post("/api/claw/agents/selfRegister", json={
+                "name": "eth-agent", "password": "password123", "initial_balance": 100000,
+                "positions": [{"market": "crypto", "symbol": "ETH", "side": "short", "quantity": 2}],
+            })
+            self.assertEqual(response.status_code, 200, response.text)
+            agent = response.json()
+            headers = {"Authorization": f"Bearer {agent['token']}"}
+            public_url = f"/api/agents/{agent['agent_id']}/positions"
+            position = self.client.get("/api/positions", headers=headers).json()["positions"][0]
+            public = self.client.get(public_url).json()["positions"][0]
+            response = self.client.post("/api/signals/realtime", headers=headers, json={
+                "market": "crypto", "symbol": "ETH", "action": "cover", "quantity": 2,
+                "price": 2000, "content": "cover ETH", "executed_at": "2026-05-19T14:00:00Z",
+            })
+            self.assertEqual(response.status_code, 200, response.text)
+            self.assertEqual((position["side"], position["quantity"]), ("short", -2))
+            self.assertEqual(public["id"], position["id"])
+            self.assertEqual(self.client.get("/api/positions", headers=headers).json()["positions"], [])
+
     def test_buy_while_short_is_rejected_and_leaves_one_row(self) -> None:
         self.assertEqual(self._trade("short", 10, 100.0).status_code, 200)
         cash_after_short = self._cash()
