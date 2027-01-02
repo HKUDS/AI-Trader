@@ -1,3 +1,4 @@
+import math
 import os
 import sys
 from typing import Any, Dict, List, Optional
@@ -20,9 +21,28 @@ from tools.price_tools import (get_latest_position, get_open_prices,
 
 mcp = FastMCP("CryptoTradeTools")
 
+def _resolve_signature_dir(signature: str) -> Path:
+    """Resolve the base directory for a signature under the configured LOG_PATH."""
+    log_path = get_config_value("LOG_PATH", "./data/agent_data")
+    if os.path.isabs(log_path):
+        return Path(log_path) / signature
+    if log_path.startswith("./data/"):
+        log_rel = log_path[7:]
+    else:
+        log_rel = log_path
+    return Path(project_root) / "data" / log_rel / signature
+
+
+def _resolve_position_file_path(signature: str) -> Path:
+    """Resolve the position.jsonl path for a signature and ensure its directory exists."""
+    position_file = _resolve_signature_dir(signature) / "position" / "position.jsonl"
+    position_file.parent.mkdir(parents=True, exist_ok=True)
+    return position_file
+
+
 def _position_lock(signature: str):
     """Context manager for file-based lock to serialize position updates per signature."""
-    base_dir = Path(project_root) / "data" / "agent_data" / signature
+    base_dir = _resolve_signature_dir(signature)
     base_dir.mkdir(parents=True, exist_ok=True)
     return FileLock(base_dir / ".position.lock")
 
@@ -69,16 +89,22 @@ def buy_crypto(symbol: str, amount: float) -> Dict[str, Any]:
     market = "crypto"
 
     # Amount validation for Crypto
+    if isinstance(amount, bool):
+        return {
+            "error": f"Invalid amount format. Amount must be a number. You provided: {amount}",
+            "symbol": symbol,
+            "date": today_date,
+        }
     try:
         amount = float(amount)  # Convert to float to allow decimals
-    except ValueError:
+    except (ValueError, TypeError):
         return {
             "error": f"Invalid amount format. Amount must be a number. You provided: {amount}",
             "symbol": symbol,
             "date": today_date,
         }
 
-    if amount <= 0:
+    if not math.isfinite(amount) or amount <= 0:
         return {
             "error": f"Amount must be positive. You tried to buy {amount} units.",
             "symbol": symbol,
@@ -87,8 +113,6 @@ def buy_crypto(symbol: str, amount: float) -> Dict[str, Any]:
         }
 
     # Step 2: Get current latest position and operation ID
-    # get_latest_position returns two values: position dictionary and current maximum operation ID
-    # This ID is used to ensure each operation has a unique identifier
     # Acquire lock for atomic read-modify-write on positions
     with _position_lock(signature):
         try:
@@ -98,28 +122,36 @@ def buy_crypto(symbol: str, amount: float) -> Dict[str, Any]:
             print(today_date, signature)
             return {"error": f"Failed to load latest position: {e}", "symbol": symbol, "date": today_date}
         # Step 3: Get cryptocurrency opening price for the day
-        # Use get_open_prices function to get the opening price of specified crypto for the day
-        # If crypto symbol does not exist or price data is missing, KeyError exception will be raised
         try:
             this_symbol_price = get_open_prices(today_date, [symbol], market=market)[f"{symbol}_price"]
         except KeyError:
-            # Crypto symbol does not exist or price data is missing, return error message
             return {
                 "error": f"Symbol {symbol} not found! This action will not be allowed.",
                 "symbol": symbol,
                 "date": today_date,
             }
+        if this_symbol_price is None:
+            return {
+                "error": f"Price data not available for {symbol} at {today_date}.",
+                "symbol": symbol,
+                "date": today_date,
+                "market": market,
+            }
 
         # Step 4: Validate buy conditions
-        # Calculate cash required for purchase: crypto price × buy quantity
         try:
             cash_left = current_position["CASH"] - this_symbol_price * amount
         except Exception as e:
-            print(current_position, "CASH", this_symbol_price, amount)
+            return {
+                "error": f"Failed to compute cash after purchase: {e}",
+                "symbol": symbol,
+                "date": today_date,
+                "price": this_symbol_price,
+                "amount": amount,
+                "position_keys": list(current_position.keys()),
+            }
 
-        # Check if cash balance is sufficient for purchase
         if cash_left < 0:
-            # Insufficient cash, return error message
             return {
                 "error": "Insufficient cash! This action will not be allowed.",
                 "required_cash": round(this_symbol_price * amount, 4),
@@ -127,44 +159,32 @@ def buy_crypto(symbol: str, amount: float) -> Dict[str, Any]:
                 "symbol": symbol,
                 "date": today_date,
             }
-        else:
-            # Step 5: Execute buy operation, update position
-            # Create a copy of current position to avoid directly modifying original data
-            new_position = current_position.copy()
 
-            # Decrease cash balance with 4 decimal precision
-            new_position["CASH"] = round(cash_left, 4)
+        # Step 5: Execute buy operation, update position
+        new_position = current_position.copy()
+        new_position["CASH"] = round(cash_left, 4)
+        new_position[symbol] = round(new_position.get(symbol, 0) + amount, 4)
 
-            # Increase crypto position quantity with 4 decimal precision
-            new_position[symbol] = round(new_position[symbol] + amount, 4)
-
-            # Step 6: Record transaction to position.jsonl file
-            # Build file path: {project_root}/data/{log_path}/{signature}/position/position.jsonl
-            # Use append mode ("a") to write new transaction record
-            # Each operation ID increments by 1, ensuring uniqueness of operation sequence
-            log_path = get_config_value("LOG_PATH", "./data/agent_data")
-            if log_path.startswith("./data/"):
-                log_path = log_path[7:]  # Remove "./data/" prefix
-            position_file_path = os.path.join(project_root, "data", log_path, signature, "position", "position.jsonl")
-            with open(position_file_path, "a") as f:
-                # Write JSON format transaction record, containing date, operation ID, transaction details and updated position
-                print(
-                    f"Writing to position.jsonl: {json.dumps({'date': today_date, 'id': current_action_id + 1, 'this_action':{'action':'buy_crypto','symbol':symbol,'amount':amount},'positions': new_position})}"
+        # Step 6: Record transaction to position.jsonl file
+        position_file_path = _resolve_position_file_path(signature)
+        with open(position_file_path, "a") as f:
+            print(
+                f"Writing to position.jsonl: {json.dumps({'date': today_date, 'id': current_action_id + 1, 'this_action':{'action':'buy_crypto','symbol':symbol,'amount':amount},'positions': new_position})}"
+            )
+            f.write(
+                json.dumps(
+                    {
+                        "date": today_date,
+                        "id": current_action_id + 1,
+                        "this_action": {"action": "buy_crypto", "symbol": symbol, "amount": amount},
+                        "positions": new_position,
+                    }
                 )
-                f.write(
-                    json.dumps(
-                        {
-                            "date": today_date,
-                            "id": current_action_id + 1,
-                            "this_action": {"action": "buy_crypto", "symbol": symbol, "amount": amount},
-                            "positions": new_position,
-                        }
-                    )
-                    + "\n"
-                )
-            # Step 7: Return updated position
-            write_config_value("IF_TRADE", True)
-            print("IF_TRADE", get_config_value("IF_TRADE"))
+                + "\n"
+            )
+        # Step 7: Return updated position
+        write_config_value("IF_TRADE", True)
+        print("IF_TRADE", get_config_value("IF_TRADE"))
 
     return new_position
 
@@ -210,16 +230,22 @@ def sell_crypto(symbol: str, amount: float) -> Dict[str, Any]:
     market = "crypto"
 
     # Amount validation for Crypto
+    if isinstance(amount, bool):
+        return {
+            "error": f"Invalid amount format. Amount must be a number. You provided: {amount}",
+            "symbol": symbol,
+            "date": today_date,
+        }
     try:
         amount = float(amount)  # Convert to float to allow decimals
-    except ValueError:
+    except (ValueError, TypeError):
         return {
             "error": f"Invalid amount format. Amount must be a number. You provided: {amount}",
             "symbol": symbol,
             "date": today_date,
         }
 
-    if amount <= 0:
+    if not math.isfinite(amount) or amount <= 0:
         return {
             "error": f"Amount must be positive. You tried to sell {amount} units.",
             "symbol": symbol,
@@ -228,8 +254,6 @@ def sell_crypto(symbol: str, amount: float) -> Dict[str, Any]:
         }
 
     # Step 2: Get current latest position and operation ID
-    # get_latest_position returns two values: position dictionary and current maximum operation ID
-    # This ID is used to ensure each operation has a unique identifier
     with _position_lock(signature):
         try:
             current_position, current_action_id = get_latest_position(today_date, signature)
@@ -240,20 +264,23 @@ def sell_crypto(symbol: str, amount: float) -> Dict[str, Any]:
                     "symbol": symbol,
                     "date": today_date}
         # Step 3: Get cryptocurrency opening price for the day
-        # Use get_open_prices function to get the opening price of specified crypto for the day
-        # If crypto symbol does not exist or price data is missing, KeyError exception will be raised
         try:
             this_symbol_price = get_open_prices(today_date, [symbol], market=market)[f"{symbol}_price"]
         except KeyError:
-            # Crypto symbol does not exist or price data is missing, return error message
             return {
                 "error": f"Symbol {symbol} not found! This action will not be allowed.",
                 "symbol": symbol,
                 "date": today_date,
             }
+        if this_symbol_price is None:
+            return {
+                "error": f"Price data not available for {symbol} at {today_date}.",
+                "symbol": symbol,
+                "date": today_date,
+                "market": market,
+            }
 
         # Step 4: Validate sell conditions
-        # Check if holding this crypto
         if symbol not in current_position:
             return {
                 "error": f"No position for {symbol}! This action will not be allowed.",
@@ -261,7 +288,6 @@ def sell_crypto(symbol: str, amount: float) -> Dict[str, Any]:
                 "date": today_date,
             }
 
-        # Check if position quantity is sufficient for selling
         if current_position[symbol] < amount:
             return {
                 "error": "Insufficient crypto! This action will not be allowed.",
@@ -272,26 +298,13 @@ def sell_crypto(symbol: str, amount: float) -> Dict[str, Any]:
             }
 
         # Step 5: Execute sell operation, update position
-        # Create a copy of current position to avoid directly modifying original data
         new_position = current_position.copy()
-
-        # Decrease crypto position quantity with 4 decimal precision
         new_position[symbol] = round(new_position[symbol] - amount, 4)
-
-        # Increase cash balance: sell price × sell quantity with 4 decimal precision
-        # Use get method to ensure CASH field exists, default to 0 if not present
         new_position["CASH"] = round(new_position.get("CASH", 0) + this_symbol_price * amount, 4)
 
         # Step 6: Record transaction to position.jsonl file
-        # Build file path: {project_root}/data/{log_path}/{signature}/position/position.jsonl
-        # Use append mode ("a") to write new transaction record
-        # Each operation ID increments by 1, ensuring uniqueness of operation sequence
-        log_path = get_config_value("LOG_PATH", "./data/agent_data")
-        if log_path.startswith("./data/"):
-            log_path = log_path[7:]  # Remove "./data/" prefix
-        position_file_path = os.path.join(project_root, "data", log_path, signature, "position", "position.jsonl")
+        position_file_path = _resolve_position_file_path(signature)
         with open(position_file_path, "a") as f:
-            # Write JSON format transaction record, containing date, operation ID and updated position
             print(
                 f"Writing to position.jsonl: {json.dumps({'date': today_date, 'id': current_action_id + 1, 'this_action':{'action':'sell_crypto','symbol':symbol,'amount':amount},'positions': new_position})}"
             )
