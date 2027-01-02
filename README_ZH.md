@@ -79,6 +79,7 @@ Lean4Finance 将输入追溯到原件，用 Lean 4 核对差额和舍入范围�
 
 ## 🚀 最新更新
 
+- **2027-01-02** [股票与加密货币交易工具](https://github.com/HKUDS/AI-Trader/pull/355)会按智能体依次写入持仓，拒绝数量无效或缺少报价的交易。[本地行情查询](https://github.com/HKUDS/AI-Trader/pull/356)支持用空格或 `T` 分隔日期与时间，并优先读取 A 股小时线专用文件。[回测](https://github.com/HKUDS/AI-Trader/pull/359)在判断资金是否充足时计入滑点和手续费，同时修正了空头回补和由空转多的记账逻辑。
 - **2026-12-31** 修复 [AI-Trader 回测记账问题](https://github.com/HKUDS/AI-Trader/issues/334)。成交价只计一次滑点，清仓后保留已实现盈亏。每笔卖出都会记录卖出前的平均持仓成本，用于计算胜率、盈利因子和平均交易收益率。历史回测需重新运行才能更新这些指标。
 - **2026-12-30** 新增 [Lean4Finance](./Lean4Finance/README.zh-CN.md)。[山西汾酒 2024 年报](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#review/fen-example)列示的 2022 年调整后归母净资产为何高于总资产？[GlobalSCAPE 2017 年一季报](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#review/gs-example)中，五项资产金额全部错列，为什么合计仍然正确？
 - **2026-12-25** 交易 Bot 和群体实验平台现共用一个仓库，分别位于 [AI-Trader](./AI-Trader/) 和 [AI-Exchange](./AI-Exchange/)。
