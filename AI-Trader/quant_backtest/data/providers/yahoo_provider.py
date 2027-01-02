@@ -8,10 +8,195 @@ Data: OHLCV, Dividends, Splits, Financials
 This is the RECOMMENDED provider for most use cases.
 """
 
+import itertools
 import time
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Union
 from dataclasses import dataclass
+
+_DAILY_INTERVALS = frozenset({"1d", "5d", "1wk", "1mo"})
+_MIN_4DIGIT_YEAR_SEC = -62135596800   # 0001-01-01T00:00:00
+_MAX_4DIGIT_YEAR_SEC = 253402300799   # 9999-12-31T23:59:59
+
+
+def _round2_series(series) -> List[float]:
+    """Vectorized 2-decimal rounding bit-identical to Python's round(float(x), 2)."""
+    import numpy as np
+
+    f64 = series.to_numpy(dtype=np.float64, copy=False, na_value=np.nan)
+    if f64.size == 0:
+        return []
+
+    rounded = np.round(f64, 2)
+    abs_x = np.abs(f64)
+    with np.errstate(invalid="ignore"):
+        over = abs_x > 1e12
+        in_mid = (abs_x >= 1e-4) & (~over)
+        suspect = over
+        if np.any(in_mid):
+            mid_vals = f64[in_mid] * 100.0
+            frac = np.abs(mid_vals - np.floor(mid_vals))
+            suspect_mid = np.abs(frac - 0.5) < 1e-6
+            if np.any(suspect_mid):
+                suspect = in_mid
+                suspect[in_mid] = suspect_mid
+
+    out = rounded.tolist()
+    if np.any(suspect):
+        for idx in np.flatnonzero(suspect).tolist():
+            out[idx] = round(float(f64[idx]), 2)
+    return out
+
+
+def _format_dates_fast(index, daily: bool) -> List[str]:
+    """Format DatetimeIndex timestamps as YYYY-MM-DD or YYYY-MM-DD HH:MM:SS."""
+    n = len(index)
+    if n == 0:
+        return []
+
+    fmt = "%Y-%m-%d" if daily else "%Y-%m-%d %H:%M:%S"
+    try:
+        import numpy as np
+        import pandas as pd
+    except ImportError:
+        return [ts.strftime(fmt) for ts in index]
+
+    if not isinstance(index, pd.DatetimeIndex) or index.hasnans:
+        if hasattr(index, "strftime"):
+            return index.strftime(fmt).tolist()
+        return [ts.strftime(fmt) for ts in index]
+
+    naive = index.tz_localize(None) if index.tz is not None else index
+    secs = naive.as_unit("s").to_numpy().view(np.int64)
+    if int(secs.min()) < _MIN_4DIGIT_YEAR_SEC or int(secs.max()) > _MAX_4DIGIT_YEAR_SEC:
+        return naive.strftime(fmt).tolist()
+
+    # Proleptic Gregorian civil date from Unix days (Hinnant algorithm)
+    days = secs // 86400
+    z = days + 719468
+    era = np.where(z >= 0, z, z - 146096) // 146097
+    doe = z - era * 146097
+    yoe = (doe - doe // 1460 + doe // 36524 - doe // 146096) // 365
+    y = yoe + era * 400
+    doy = doe - (365 * yoe + yoe // 4 - yoe // 100)
+    mp = (5 * doy + 2) // 153
+    d = doy - (153 * mp + 2) // 5 + 1
+    m = mp + np.where(mp < 10, 3, -9)
+    y = y + (m <= 2)
+
+    if daily:
+        buf = np.empty((n, 10), dtype=np.uint8)
+        buf[:, 0] = 48 + (y // 1000)
+        buf[:, 1] = 48 + ((y // 100) % 10)
+        buf[:, 2] = 48 + ((y // 10) % 10)
+        buf[:, 3] = 48 + (y % 10)
+        buf[:, 4] = 45
+        buf[:, 5] = 48 + (m // 10)
+        buf[:, 6] = 48 + (m % 10)
+        buf[:, 7] = 45
+        buf[:, 8] = 48 + (d // 10)
+        buf[:, 9] = 48 + (d % 10)
+        return list(map(bytes.decode, buf.view("S10").ravel().tolist()))
+
+    rem = secs - days * 86400
+    hours = rem // 3600
+    mins = (rem % 3600) // 60
+    sec = rem % 60
+
+    buf = np.empty((n, 19), dtype=np.uint8)
+    buf[:, 0] = 48 + (y // 1000)
+    buf[:, 1] = 48 + ((y // 100) % 10)
+    buf[:, 2] = 48 + ((y // 10) % 10)
+    buf[:, 3] = 48 + (y % 10)
+    buf[:, 4] = 45
+    buf[:, 5] = 48 + (m // 10)
+    buf[:, 6] = 48 + (m % 10)
+    buf[:, 7] = 45
+    buf[:, 8] = 48 + (d // 10)
+    buf[:, 9] = 48 + (d % 10)
+    buf[:, 10] = 32
+    buf[:, 11] = 48 + (hours // 10)
+    buf[:, 12] = 48 + (hours % 10)
+    buf[:, 13] = 58
+    buf[:, 14] = 48 + (mins // 10)
+    buf[:, 15] = 48 + (mins % 10)
+    buf[:, 16] = 58
+    buf[:, 17] = 48 + (sec // 10)
+    buf[:, 18] = 48 + (sec % 10)
+    return list(map(bytes.decode, buf.view("S19").ravel().tolist()))
+
+
+def _dataframe_to_records(
+    df,
+    date_key: str,
+    daily: bool,
+    include_actions: bool = False,
+) -> List[dict]:
+    """Convert an OHLCV DataFrame to records using column-level extraction."""
+    if df.empty:
+        return []
+
+    import numpy as np
+
+    dates = _format_dates_fast(df.index, daily=daily)
+    n = len(dates)
+    opens = _round2_series(df["Open"])
+    highs = _round2_series(df["High"])
+    lows = _round2_series(df["Low"])
+    closes = _round2_series(df["Close"])
+
+    vol_arr = df["Volume"].to_numpy(copy=False)
+    if vol_arr.dtype == np.int64:
+        vols = vol_arr.tolist()
+    else:
+        vols = vol_arr.astype(np.int64).tolist()
+
+    if include_actions:
+        cols = df.columns
+        if "Dividends" in cols:
+            divs = (
+                df["Dividends"]
+                .to_numpy(dtype=np.float64, copy=False, na_value=np.nan)
+                .tolist()
+            )
+        else:
+            divs = itertools.repeat(0.0, n)
+
+        if "Stock Splits" in cols:
+            splits = (
+                df["Stock Splits"]
+                .to_numpy(dtype=np.float64, copy=False, na_value=np.nan)
+                .tolist()
+            )
+        else:
+            splits = itertools.repeat(0.0, n)
+        return [
+            {
+                "date": dt,
+                "open": op,
+                "high": hi,
+                "low": lo,
+                "close": cl,
+                "volume": vol,
+                "dividends": dv,
+                "stock_splits": sp,
+            }
+            for dt, op, hi, lo, cl, vol, dv, sp in zip(
+                dates, opens, highs, lows, closes, vols, divs, splits
+            )
+        ]
+
+    return [
+        {
+            "datetime": dt,
+            "open": op,
+            "high": hi,
+            "low": lo,
+            "close": cl,
+            "volume": vol,
+        }
+        for dt, op, hi, lo, cl, vol in zip(dates, opens, highs, lows, closes, vols)
+    ]
 
 
 @dataclass
@@ -93,24 +278,12 @@ class YahooFinanceProvider:
         ticker = self._yf.Ticker(symbol)
         df = ticker.history(start=start_date, end=end_date, interval=interval)
 
-        if df.empty:
-            return []
-
-        records = []
-        for idx, row in df.iterrows():
-            records.append({
-                "date": idx.strftime("%Y-%m-%d") if interval in ["1d", "5d", "1wk", "1mo"]
-                        else idx.strftime("%Y-%m-%d %H:%M:%S"),
-                "open": round(float(row["Open"]), 2),
-                "high": round(float(row["High"]), 2),
-                "low": round(float(row["Low"]), 2),
-                "close": round(float(row["Close"]), 2),
-                "volume": int(row["Volume"]),
-                "dividends": float(row.get("Dividends", 0)),
-                "stock_splits": float(row.get("Stock Splits", 0)),
-            })
-
-        return records
+        return _dataframe_to_records(
+            df,
+            date_key="date",
+            daily=interval in _DAILY_INTERVALS,
+            include_actions=True,
+        )
 
     def get_intraday(
         self,
@@ -132,21 +305,12 @@ class YahooFinanceProvider:
         ticker = self._yf.Ticker(symbol)
         df = ticker.history(period=period, interval=interval)
 
-        if df.empty:
-            return []
-
-        records = []
-        for idx, row in df.iterrows():
-            records.append({
-                "datetime": idx.strftime("%Y-%m-%d %H:%M:%S"),
-                "open": round(float(row["Open"]), 2),
-                "high": round(float(row["High"]), 2),
-                "low": round(float(row["Low"]), 2),
-                "close": round(float(row["Close"]), 2),
-                "volume": int(row["Volume"]),
-            })
-
-        return records
+        return _dataframe_to_records(
+            df,
+            date_key="datetime",
+            daily=False,
+            include_actions=False,
+        )
 
     def get_quote(self, symbol: str) -> dict:
         """
