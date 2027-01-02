@@ -66,255 +66,96 @@ def _normalize_date_hourly(date_str: str) -> str:
     raise ValueError("date must be in YYYY-MM-DD HH:MM:SS format")
 
 
-def _validate_date_hourly(date_str: str) -> None:
-    _normalize_date_hourly(date_str)
-
-
-def _validate_date(date_str: str) -> None:
+def _read_quote(symbol: str, date: str, filename: str, *, hourly: bool) -> Dict[str, Any]:
+    result = {"symbol": symbol, "date": date}
     try:
-        _validate_date_daily(date_str)
-    except ValueError:
-        try:
-            _validate_date_hourly(date_str)
-        except ValueError as exc:
-            raise ValueError(
-                "date must be in YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format"
-            ) from exc
+        if hourly:
+            lookup_date = _normalize_date_hourly(date)
+        else:
+            _validate_date_daily(date)
+            lookup_date = date
+    except ValueError as exc:
+        return {**result, "error": str(exc)}
+
+    if hourly and filename == "merged.jsonl" and symbol.endswith((".SH", ".SZ")):
+        hourly_path = _workspace_data_path("merged_hourly.jsonl", symbol)
+        # Older exports may combine daily and hourly series in one file.
+        if hourly_path.is_file():
+            filename = "merged_hourly.jsonl"
+    data_path = _workspace_data_path(filename, symbol)
+    if not data_path.is_file():
+        return {**result, "error": f"Data file not found: {data_path}"}
+
+    series_key = "Time Series (60min)" if hourly else "Time Series (Daily)"
+    with data_path.open("r", encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            try:
+                doc = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(doc, dict):
+                continue
+            meta = doc.get("Meta Data")
+            if not isinstance(meta, dict) or meta.get("2. Symbol") != symbol:
+                continue
+            series = doc.get(series_key)
+            if not isinstance(series, dict):
+                continue
+            day = series.get(lookup_date)
+            if not isinstance(day, dict):
+                continue
+
+            # Only the opening price is known at the current decision time.
+            current = (get_config_value("TODAY_DATE") or "").replace("T", " ")
+            if lookup_date == current:
+                ohlcv = {
+                    "open": day.get("1. buy price"),
+                    "high": "You can not get the current high price",
+                    "low": "You can not get the current low price",
+                    "close": "You can not get the next close price",
+                    "volume": "You can not get the current volume",
+                }
+            else:
+                ohlcv = {
+                    "open": day.get("1. buy price"),
+                    "high": day.get("2. high"),
+                    "low": day.get("3. low"),
+                    "close": day.get("4. sell price"),
+                    "volume": day.get("5. volume"),
+                }
+            return {**result, "ohlcv": ohlcv}
+
+    return {**result, "error": f"No {series_key} record for {symbol} on {date}"}
+
 
 @mcp.tool()
 def get_price_local(symbol: str, date: str) -> Dict[str, Any]:
-    """Read OHLCV data for specified stock and date. Get historical information for specified stock.
-
-    Automatically detects date format and calls appropriate function:
-    - Daily data: YYYY-MM-DD format (e.g., '2025-10-30')
-    - Hourly data: YYYY-MM-DD HH:MM:SS format (e.g., '2025-10-30 14:30:00')
-
-    Args:
-        symbol: Stock symbol, e.g. 'IBM' or '600243.SHH'.
-        date: Date in 'YYYY-MM-DD' or 'YYYY-MM-DD HH:MM:SS' format. Based on your current time format.
-
-    Returns:
-        Dictionary containing symbol, date and ohlcv data.
-    """
-    # Detect date format
-    result = None
-    if ' ' in date or 'T' in date:
-        # Contains time component, use hourly
-        result =  get_price_local_hourly(symbol, date)
-    else:
-        # Date only, use daily
-        result = get_price_local_daily(symbol, date)
-
-    # log_file = get_config_value("LOG_FILE")
-    # signature = get_config_value("SIGNATURE")
-
-    # log_entry = {
-    #     "signature": signature,
-    #     "new_messages": [{"role": "tool:get_price_local", "content": result}]
-    # }
-    # with open(log_file, "a", encoding="utf-8") as f:
-    #     f.write(json.dumps(log_entry, ensure_ascii=False) + "\n")
-
-    return result
-
+    """Look up a symbol at YYYY-MM-DD or YYYY-MM-DD[ T]HH:MM:SS in market time."""
+    if " " in date or "T" in date:
+        return get_price_local_hourly(symbol, date)
+    return get_price_local_daily(symbol, date)
 
 
 def get_price_local_daily(symbol: str, date: str) -> Dict[str, Any]:
-    """Read OHLCV data for specified stock and date. Get historical information for specified stock.
-
-    Args:
-        symbol: Stock symbol, e.g. 'IBM' or '600243.SHH'.
-        date: Date in 'YYYY-MM-DD' format.
-
-    Returns:
-        Dictionary containing symbol, date and ohlcv data.
-    """
-    filename = "merged.jsonl"
-    try:
-        _validate_date_daily(date)
-    except ValueError as e:
-        return {"error": str(e), "symbol": symbol, "date": date}
-
-    data_path = _workspace_data_path(filename, symbol)
-    if not data_path.exists():
-        return {"error": f"Data file not found: {data_path}", "symbol": symbol, "date": date}
-
-    with data_path.open("r", encoding="utf-8") as f:
-        for line in f:
-            if not line.strip():
-                continue
-            try:
-                doc = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if not isinstance(doc, dict):
-                continue
-            meta = doc.get("Meta Data", {})
-            if meta.get("2. Symbol") != symbol:
-                continue
-            series = doc.get("Time Series (Daily)", {})
-            day = series.get(date)
-            if day is None:
-                sample_dates = sorted(series.keys(), reverse=True)[:5]
-                return {
-                    "error": f"Data not found for date {date}. Please verify the date exists in data. Sample available dates: {sample_dates}",
-                    "symbol": symbol,
-                    "date": date,
-                }
-            if date == get_config_value("TODAY_DATE"):
-                return {
-                    "symbol": symbol,
-                    "date": date,
-                    "ohlcv": {
-                        "open": day.get("1. buy price"),
-                        "high": "You can not get the current high price",
-                        "low": "You can not get the current low price",
-                        "close": "You can not get the next close price",
-                        "volume": "You can not get the current volume",
-                    },
-                }
-            else:
-                return {
-                    "symbol": symbol,
-                    "date": date,
-                    "ohlcv": {
-                        "open": day.get("1. buy price"),
-                        "high": day.get("2. high"),
-                        "low": day.get("3. low"),
-                        "close": day.get("4. sell price"),
-                        "volume": day.get("5. volume"),
-                    },
-                }
-
-
-    return {"error": f"No records found for stock {symbol} in local data", "symbol": symbol, "date": date}
+    """Read a daily quote from the symbol's market file."""
+    return _read_quote(symbol, date, "merged.jsonl", hourly=False)
 
 
 def get_price_local_hourly(symbol: str, date: str) -> Dict[str, Any]:
-    """Read OHLCV data for specified stock and date. Get historical information for specified stock.
-
-    Args:
-        symbol: Stock symbol, e.g. 'IBM' or '600243.SHH'.
-        date: Date in 'YYYY-MM-DD HH:MM:SS' or 'YYYY-MM-DDTHH:MM:SS' format.
-
-    Returns:
-        Dictionary containing symbol, date and ohlcv data.
-    """
-    filename = "merged.jsonl"
-    try:
-        lookup_date = _normalize_date_hourly(date)
-    except ValueError as e:
-        return {"error": str(e), "symbol": symbol, "date": date}
-
-    data_path = _workspace_data_path(filename, symbol)
-    if not data_path.exists():
-        return {"error": f"Data file not found: {data_path}", "symbol": symbol, "date": date}
-
-    with data_path.open("r", encoding="utf-8") as f:
-        for line in f:
-            if not line.strip():
-                continue
-            try:
-                doc = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if not isinstance(doc, dict):
-                continue
-            meta = doc.get("Meta Data", {})
-            if meta.get("2. Symbol") != symbol:
-                continue
-            series = doc.get("Time Series (60min)", {})
-            day = series.get(lookup_date)
-            if day is None:
-                sample_dates = sorted(series.keys(), reverse=True)[:5]
-                return {
-                    "error": f"Data not found for date {date}. Please verify the date exists in data. Sample available dates: {sample_dates}",
-                    "symbol": symbol,
-                    "date": date
-                }
-            if lookup_date == get_config_value("TODAY_DATE"):
-                return {
-                    "symbol": symbol,
-                    "date": date,
-                    "ohlcv": {
-                        "open": day.get("1. buy price"),
-                        "high": "You can not get the current high price",
-                        "low": "You can not get the current low price",
-                        "close": "You can not get the next close price",
-                        "volume": "You can not get the current volume",
-                    },
-                }
-            else:
-                return {
-                    "symbol": symbol,
-                    "date": date,
-                    "ohlcv": {
-                        "open": day.get("1. buy price"),
-                        "high": day.get("2. high"),
-                        "low": day.get("3. low"),
-                        "close": day.get("4. sell price"),
-                        "volume": day.get("5. volume"),
-                    },
-                }
-
-    return {"error": f"No records found for stock {symbol} in local data", "symbol": symbol, "date": date}
+    """Read an hourly quote with a space or T between the date and time."""
+    return _read_quote(symbol, date, "merged.jsonl", hourly=True)
 
 
 def get_price_local_function(symbol: str, date: str, filename: str = "merged.jsonl") -> Dict[str, Any]:
-    """Read OHLCV data for specified stock and date from local JSONL data.
-
-    Args:
-        symbol: Stock symbol, e.g. 'IBM' or '600243.SHH'.
-        date: Date in 'YYYY-MM-DD' format.
-        filename: Data filename, defaults to 'merged.jsonl' (located in data/ under project root).
-
-    Returns:
-        Dictionary containing symbol, date and ohlcv data.
-    """
-    try:
-        _validate_date(date)
-    except ValueError as e:
-        return {"error": str(e), "symbol": symbol, "date": date}
-
-    data_path = _workspace_data_path(filename, symbol)
-    if not data_path.exists():
-        return {"error": f"Data file not found: {data_path}", "symbol": symbol, "date": date}
-
-    with data_path.open("r", encoding="utf-8") as f:
-        for line in f:
-            if not line.strip():
-                continue
-            try:
-                doc = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if not isinstance(doc, dict):
-                continue
-            meta = doc.get("Meta Data", {})
-            if meta.get("2. Symbol") != symbol:
-                continue
-            series = doc.get("Time Series (Daily)", {})
-            day = series.get(date)
-            if day is None:
-                sample_dates = sorted(series.keys(), reverse=True)[:5]
-                return {
-                    "error": f"Data not found for date {date}. Please verify the date exists in data. Sample available dates: {sample_dates}",
-                    "symbol": symbol,
-                    "date": date,
-                }
-            return {
-                "symbol": symbol,
-                "date": date,
-                "ohlcv": {
-                    "buy price": day.get("1. buy price"),
-                    "high": day.get("2. high"),
-                    "low": day.get("3. low"),
-                    "sell price": day.get("4. sell price"),
-                    "volume": day.get("5. volume"),
-                },
-            }
-
-    return {"error": f"No records found for stock {symbol} in local data", "symbol": symbol, "date": date}
+    """Use the same lookup as the MCP tool, preserving the legacy price keys."""
+    result = _read_quote(symbol, date, filename, hourly=" " in date or "T" in date)
+    if "ohlcv" in result:
+        values = result["ohlcv"]
+        values["buy price"] = values.pop("open")
+        values["sell price"] = values.pop("close")
+    return result
 
 
 if __name__ == "__main__":

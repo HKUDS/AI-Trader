@@ -146,6 +146,15 @@ class TestPositionAccounting:
 
 
 class TestExecuteOrderValidation:
+    def test_overflowing_sell_leaves_account_unchanged(self):
+        pf = Portfolio(initial_cash=1000.0)
+        assert pf.execute_order(Order(symbol="AAA", side=OrderSide.BUY, quantity=2), 10)
+        before = pf.to_dict()
+        sell = Order(symbol="AAA", side=OrderSide.SELL, quantity=2)
+        assert not pf.execute_order(sell, 1e308)
+        assert sell.status == OrderStatus.REJECTED
+        assert pf.to_dict() == before
+
     @pytest.mark.parametrize(
         "qty,price",
         [

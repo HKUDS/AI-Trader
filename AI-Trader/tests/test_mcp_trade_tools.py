@@ -1,3 +1,4 @@
+import asyncio
 import json
 import os
 import tempfile
@@ -6,6 +7,7 @@ import unittest
 from contextlib import contextmanager
 from pathlib import Path
 from unittest.mock import patch
+from pydantic import ValidationError
 
 from agent_tools import tool_crypto_trade, tool_trade
 
@@ -110,11 +112,35 @@ class TestMCPTradeTools(unittest.TestCase):
 
     def test_stock_buy_and_sell_reject_invalid_and_non_finite_amounts(self):
         self._write_initial_position({"CASH": 10000.0, "AAPL": 10})
-        for bad_amount in (None, True, False, "abc", float("nan"), float("inf"), -5, 0):
+        for bad_amount in (None, True, False, "abc", 1.5, float("nan"), float("inf"), -5, 0):
             res_buy = tool_trade.buy.fn("AAPL", bad_amount)
             res_sell = tool_trade.sell.fn("AAPL", bad_amount)
             self.assertIn("error", res_buy, f"buy should reject {bad_amount!r}")
             self.assertIn("error", res_sell, f"sell should reject {bad_amount!r}")
+
+    def test_mcp_rejects_boolean_before_numeric_coercion(self):
+        self._write_initial_position({"CASH": 5000.0, "AAPL": 10, "BTC-USDT": 10})
+        before = self.pos_file.read_bytes()
+        for tool, symbol in [
+            (tool_trade.buy, "AAPL"), (tool_trade.sell, "AAPL"),
+            (tool_crypto_trade.buy_crypto, "BTC-USDT"), (tool_crypto_trade.sell_crypto, "BTC-USDT"),
+        ]:
+            with self.subTest(tool=tool.name), self.assertRaises(ValidationError):
+                asyncio.run(tool.run({"symbol": symbol, "amount": True}))
+        self.assertEqual(self.pos_file.read_bytes(), before)
+
+    def test_bad_quotes_cannot_change_stock_or_crypto_positions(self):
+        self._write_initial_position({"CASH": 5000.0, "AAPL": 10, "BTC-USDT": 10})
+        before = self.pos_file.read_bytes()
+        for module, symbol, actions in [
+            (tool_trade, "AAPL", (tool_trade.buy, tool_trade.sell)),
+            (tool_crypto_trade, "BTC-USDT", (tool_crypto_trade.buy_crypto, tool_crypto_trade.sell_crypto)),
+        ]:
+            for price in (float("nan"), float("inf"), -1.0, 1e308):
+                with patch.object(module, "get_open_prices", return_value={f"{symbol}_price": price}):
+                    for action in actions:
+                        self.assertIn("error", action.fn(symbol, 2))
+                        self.assertEqual(self.pos_file.read_bytes(), before)
 
     def test_crypto_buy_new_symbol_and_missing_cash_and_none_price(self):
         # Symbol not yet present in positions dict must not raise KeyError.

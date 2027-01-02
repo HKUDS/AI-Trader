@@ -5,7 +5,7 @@ from typing import Any, Dict, List, Optional
 
 from fastmcp import FastMCP
 
-from typing import Dict, List, Optional, Any
+from pydantic import StrictInt
 from filelock import FileLock
 from pathlib import Path
 # Add project root directory to Python path
@@ -50,7 +50,7 @@ def _position_lock(signature: str):
 
 
 @mcp.tool()
-def buy(symbol: str, amount: int) -> Dict[str, Any]:
+def buy(symbol: str, amount: StrictInt) -> Dict[str, Any]:
     """
     Buy stock function
 
@@ -103,8 +103,8 @@ def buy(symbol: str, amount: int) -> Dict[str, Any]:
             "date": today_date,
         }
     try:
-        if isinstance(amount, float) and not math.isfinite(amount):
-            raise ValueError("non-finite amount")
+        if isinstance(amount, float) and not amount.is_integer():
+            raise ValueError("expected whole shares")
         amount = int(amount)  # Convert to int for stocks
     except (ValueError, TypeError):
         return {
@@ -150,7 +150,7 @@ def buy(symbol: str, amount: int) -> Dict[str, Any]:
                 "symbol": symbol,
                 "date": today_date,
             }
-        if this_symbol_price is None:
+        if this_symbol_price is None or not math.isfinite(this_symbol_price) or this_symbol_price < 0:
             return {
                 "error": f"Price data not available for {symbol} at {today_date}.",
                 "symbol": symbol,
@@ -186,6 +186,8 @@ def buy(symbol: str, amount: int) -> Dict[str, Any]:
         new_position[symbol] = new_position.get(symbol, 0) + amount
 
         # Step 6: Record transaction to position.jsonl file
+        if not math.isfinite(new_position["CASH"]) or not math.isfinite(new_position[symbol]):
+            return {"error": "Non-finite trade result", "symbol": symbol, "date": today_date}
         position_file_path = _resolve_position_file_path(signature)
         with open(position_file_path, "a") as f:
             print(
@@ -246,7 +248,7 @@ def _get_today_buy_amount(symbol: str, today_date: str, signature: str) -> int:
 
 
 @mcp.tool()
-def sell(symbol: str, amount: int) -> Dict[str, Any]:
+def sell(symbol: str, amount: StrictInt) -> Dict[str, Any]:
     """
     Sell stock function
 
@@ -300,8 +302,8 @@ def sell(symbol: str, amount: int) -> Dict[str, Any]:
             "date": today_date,
         }
     try:
-        if isinstance(amount, float) and not math.isfinite(amount):
-            raise ValueError("non-finite amount")
+        if isinstance(amount, float) and not amount.is_integer():
+            raise ValueError("expected whole shares")
         amount = int(amount)  # Convert to int for stocks
     except (ValueError, TypeError):
         return {
@@ -342,7 +344,7 @@ def sell(symbol: str, amount: int) -> Dict[str, Any]:
                 "symbol": symbol,
                 "date": today_date,
             }
-        if this_symbol_price is None:
+        if this_symbol_price is None or not math.isfinite(this_symbol_price) or this_symbol_price < 0:
             return {
                 "error": f"Price data not available for {symbol} at {today_date}.",
                 "symbol": symbol,
@@ -389,6 +391,8 @@ def sell(symbol: str, amount: int) -> Dict[str, Any]:
         new_position["CASH"] = new_position.get("CASH", 0) + this_symbol_price * amount
 
         # Step 6: Record transaction to position.jsonl file
+        if not math.isfinite(new_position["CASH"]) or not math.isfinite(new_position[symbol]):
+            return {"error": "Non-finite trade result", "symbol": symbol, "date": today_date}
         position_file_path = _resolve_position_file_path(signature)
         with open(position_file_path, "a") as f:
             print(

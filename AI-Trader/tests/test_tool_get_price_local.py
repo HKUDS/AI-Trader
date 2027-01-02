@@ -117,6 +117,19 @@ class TestLocalPriceTool(unittest.TestCase):
         self.assertEqual(res["ohlcv"]["open"], "1505.0")
         self.assertEqual(res["ohlcv"]["close"], "1510.0")
 
+    def test_separate_astock_hourly_file_and_current_bar_mask(self):
+        hourly = self.astock_file.with_name("merged_hourly.jsonl")
+        self.astock_file.rename(hourly)
+        self.astock_file.write_text("{}\n", encoding="utf-8")
+        with patch.object(mod, "__file__", str(self.root / "agent_tools" / "tool_get_price_local.py")), \
+             patch.object(mod, "get_config_value", return_value="2025-10-30T14:30:00"):
+            result = mod.get_price_local.fn("600519.SH", "2025-10-30 14:30:00")
+            legacy = mod.get_price_local_function("600519.SH", "2025-10-30T14:30:00")
+        self.assertEqual(result["ohlcv"]["open"], "1505.0")
+        self.assertEqual(legacy["ohlcv"]["buy price"], "1505.0")
+        self.assertIn("can not", result["ohlcv"]["close"])
+        self.assertIn("can not", legacy["ohlcv"]["sell price"])
+
     def test_malformed_jsonl_lines_are_skipped_in_daily_and_hourly_lookups(self):
         with patch.object(
             mod, "_workspace_data_path", side_effect=self._fake_workspace_path

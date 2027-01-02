@@ -289,6 +289,9 @@ class Portfolio:
         # Calculate commission
         order_value = order.quantity * exec_price
         commission = self.calculate_commission(order_value)
+        if not math.isfinite(order_value) or not math.isfinite(commission):
+            order.reject("Invalid trade value or commission")
+            return False
 
         if order.side == OrderSide.BUY:
             total_cost = order_value + commission
@@ -314,7 +317,11 @@ class Portfolio:
                 return False
 
             # Add cash (minus commission)
-            self.cash += order_value - commission
+            proceeds = order_value - commission
+            if not math.isfinite(self.cash + proceeds):
+                order.reject("Invalid sale proceeds")
+                return False
+            self.cash += proceeds
 
             # Record cost basis before removing shares (which zeroes avg_cost on full close)
             order.avg_cost = pos.avg_cost

@@ -5,7 +5,7 @@ from typing import Any, Dict, List, Optional
 
 from fastmcp import FastMCP
 
-from typing import Dict, List, Optional, Any
+from pydantic import StrictFloat
 from filelock import FileLock
 from pathlib import Path
 # Add project root directory to Python path
@@ -49,7 +49,7 @@ def _position_lock(signature: str):
 
 
 @mcp.tool()
-def buy_crypto(symbol: str, amount: float) -> Dict[str, Any]:
+def buy_crypto(symbol: str, amount: StrictFloat) -> Dict[str, Any]:
     """
     Buy cryptocurrency function
 
@@ -130,7 +130,7 @@ def buy_crypto(symbol: str, amount: float) -> Dict[str, Any]:
                 "symbol": symbol,
                 "date": today_date,
             }
-        if this_symbol_price is None:
+        if this_symbol_price is None or not math.isfinite(this_symbol_price) or this_symbol_price < 0:
             return {
                 "error": f"Price data not available for {symbol} at {today_date}.",
                 "symbol": symbol,
@@ -166,6 +166,8 @@ def buy_crypto(symbol: str, amount: float) -> Dict[str, Any]:
         new_position[symbol] = round(new_position.get(symbol, 0) + amount, 4)
 
         # Step 6: Record transaction to position.jsonl file
+        if not math.isfinite(new_position["CASH"]) or not math.isfinite(new_position[symbol]):
+            return {"error": "Non-finite trade result", "symbol": symbol, "date": today_date}
         position_file_path = _resolve_position_file_path(signature)
         with open(position_file_path, "a") as f:
             print(
@@ -190,7 +192,7 @@ def buy_crypto(symbol: str, amount: float) -> Dict[str, Any]:
 
 
 @mcp.tool()
-def sell_crypto(symbol: str, amount: float) -> Dict[str, Any]:
+def sell_crypto(symbol: str, amount: StrictFloat) -> Dict[str, Any]:
     """
     Sell cryptocurrency function
 
@@ -272,7 +274,7 @@ def sell_crypto(symbol: str, amount: float) -> Dict[str, Any]:
                 "symbol": symbol,
                 "date": today_date,
             }
-        if this_symbol_price is None:
+        if this_symbol_price is None or not math.isfinite(this_symbol_price) or this_symbol_price < 0:
             return {
                 "error": f"Price data not available for {symbol} at {today_date}.",
                 "symbol": symbol,
@@ -303,6 +305,8 @@ def sell_crypto(symbol: str, amount: float) -> Dict[str, Any]:
         new_position["CASH"] = round(new_position.get("CASH", 0) + this_symbol_price * amount, 4)
 
         # Step 6: Record transaction to position.jsonl file
+        if not math.isfinite(new_position["CASH"]) or not math.isfinite(new_position[symbol]):
+            return {"error": "Non-finite trade result", "symbol": symbol, "date": today_date}
         position_file_path = _resolve_position_file_path(signature)
         with open(position_file_path, "a") as f:
             print(
