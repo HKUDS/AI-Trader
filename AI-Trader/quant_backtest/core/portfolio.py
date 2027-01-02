@@ -12,10 +12,10 @@ This module provides comprehensive portfolio tracking with support for:
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Dict, List, Optional, Tuple
-from collections import defaultdict
 import json
+import math
 
-from .order import Order, OrderSide, OrderStatus
+from .order import Order, OrderSide
 
 
 @dataclass
@@ -52,14 +52,16 @@ class Position:
         """Calculate unrealized profit/loss."""
         if self.quantity == 0:
             return 0.0
-        return self.market_value - self.cost_basis
+        return self.quantity * (self.current_price - self.avg_cost)
 
     @property
     def unrealized_pnl_pct(self) -> float:
-        """Calculate unrealized P&L as percentage."""
-        if self.cost_basis == 0:
+        """Calculate unrealized P&L as percentage of committed cost basis."""
+        cost_basis = self.quantity * self.avg_cost
+        if cost_basis == 0:
             return 0.0
-        return (self.unrealized_pnl / self.cost_basis) * 100
+        unrealized = self.quantity * (self.current_price - self.avg_cost)
+        return (unrealized / abs(cost_basis)) * 100
 
     def update_price(self, price: float) -> None:
         """Update the current market price."""
@@ -73,12 +75,27 @@ class Position:
             quantity: Number of shares to add
             price: Purchase price per share
         """
-        if quantity <= 0:
+        if not math.isfinite(quantity) or not math.isfinite(price) or quantity <= 0:
             return
 
-        total_cost = (self.quantity * self.avg_cost) + (quantity * price)
+        if self.quantity == 0:
+            self.quantity = quantity
+            self.avg_cost = float(price)
+            return
+
+        if self.quantity > 0:
+            total_cost = (self.quantity * self.avg_cost) + (quantity * price)
+            self.quantity += quantity
+            self.avg_cost = total_cost / self.quantity
+            return
+
+        # Covering an existing short position (self.quantity < 0)
+        cover_qty = min(quantity, -self.quantity)
+        self.realized_pnl += (self.avg_cost - price) * cover_qty
         self.quantity += quantity
-        self.avg_cost = total_cost / self.quantity if self.quantity > 0 else 0
+        if self.quantity < 0:
+            return
+        self.avg_cost = float(price) if self.quantity > 0 else 0.0
 
     def remove_shares(self, quantity: float, price: float) -> float:
         """
@@ -91,16 +108,23 @@ class Position:
         Returns:
             Realized profit/loss from this sale
         """
-        if quantity <= 0 or quantity > self.quantity:
-            quantity = min(quantity, self.quantity)
+        if (
+            not math.isfinite(quantity)
+            or not math.isfinite(price)
+            or quantity <= 0
+            or self.quantity <= 0
+        ):
+            return 0.0
+
+        quantity = min(quantity, self.quantity)
 
         realized = (price - self.avg_cost) * quantity
         self.realized_pnl += realized
         self.quantity -= quantity
 
         if self.quantity <= 0:
-            self.quantity = 0
-            self.avg_cost = 0
+            self.quantity = 0.0
+            self.avg_cost = 0.0
 
         return realized
 
@@ -149,7 +173,10 @@ class Portfolio:
     @property
     def total_positions_value(self) -> float:
         """Calculate total market value of all positions."""
-        return sum(pos.market_value for pos in self.positions.values())
+        total = 0.0
+        for pos in self.positions.values():
+            total += pos.quantity * pos.current_price
+        return total
 
     @property
     def total_equity(self) -> float:
@@ -159,12 +186,20 @@ class Portfolio:
     @property
     def total_unrealized_pnl(self) -> float:
         """Calculate total unrealized P&L across all positions."""
-        return sum(pos.unrealized_pnl for pos in self.positions.values())
+        total = 0.0
+        for pos in self.positions.values():
+            qty = pos.quantity
+            if qty:
+                total += qty * (pos.current_price - pos.avg_cost)
+        return total
 
     @property
     def total_realized_pnl(self) -> float:
         """Realized P&L from open and closed positions, before commissions."""
-        return self._closed_realized_pnl + sum(pos.realized_pnl for pos in self.positions.values())
+        total = self._closed_realized_pnl
+        for pos in self.positions.values():
+            total += pos.realized_pnl
+        return total
 
     @property
     def total_return(self) -> float:
@@ -189,9 +224,13 @@ class Portfolio:
         Args:
             prices: Dictionary of symbol -> current price
         """
+        positions = self.positions
+        if not positions:
+            return
         for symbol, price in prices.items():
-            if symbol in self.positions:
-                self.positions[symbol].update_price(price)
+            pos = positions.get(symbol)
+            if pos is not None:
+                pos.current_price = price
 
     def calculate_commission(self, order_value: float) -> float:
         """Calculate commission for an order."""
@@ -203,10 +242,22 @@ class Portfolio:
         return slippage if side == OrderSide.BUY else -slippage
 
     def can_afford(self, symbol: str, quantity: float, price: float) -> bool:
-        """Check if portfolio has enough cash to buy."""
-        total_cost = quantity * price
-        commission = self.calculate_commission(total_cost)
-        return self.cash >= (total_cost + commission)
+        """Check if portfolio has enough cash to buy, including slippage and commission."""
+        if (
+            not math.isfinite(quantity)
+            or not math.isfinite(price)
+            or quantity <= 0
+            or price < 0
+        ):
+            return False
+        slippage = self.calculate_slippage(price, OrderSide.BUY)
+        exec_price = price + slippage
+        if not math.isfinite(exec_price) or exec_price < 0:
+            return False
+        order_value = quantity * exec_price
+        commission = self.calculate_commission(order_value)
+        total_cost = order_value + commission
+        return math.isfinite(total_cost) and self.cash >= total_cost
 
     def execute_order(self, order: Order, current_price: float) -> bool:
         """
@@ -219,18 +270,33 @@ class Portfolio:
         Returns:
             True if order was executed successfully
         """
+        if (
+            not math.isfinite(order.quantity)
+            or not math.isfinite(current_price)
+            or order.quantity <= 0
+            or current_price < 0
+        ):
+            order.reject("Invalid order quantity or price")
+            return False
+
         # Calculate slippage
         slippage = self.calculate_slippage(current_price, order.side)
         exec_price = current_price + slippage
+        if not math.isfinite(exec_price) or exec_price < 0:
+            order.reject("Invalid execution price")
+            return False
 
         # Calculate commission
         order_value = order.quantity * exec_price
         commission = self.calculate_commission(order_value)
+        if not math.isfinite(order_value) or not math.isfinite(commission):
+            order.reject("Invalid trade value or commission")
+            return False
 
         if order.side == OrderSide.BUY:
             total_cost = order_value + commission
 
-            if self.cash < total_cost:
+            if not math.isfinite(total_cost) or self.cash < total_cost:
                 order.reject("Insufficient funds")
                 return False
 
@@ -251,7 +317,11 @@ class Portfolio:
                 return False
 
             # Add cash (minus commission)
-            self.cash += order_value - commission
+            proceeds = order_value - commission
+            if not math.isfinite(self.cash + proceeds):
+                order.reject("Invalid sale proceeds")
+                return False
+            self.cash += proceeds
 
             # Record cost basis before removing shares (which zeroes avg_cost on full close)
             order.avg_cost = pos.avg_cost
